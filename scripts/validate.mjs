@@ -120,17 +120,39 @@ writeFileSync(
   JSON.stringify(nationsList, null, 1) + "\n"
 );
 
-// Career timeline bouts (v2, frozen in v3). The timelines were built for
-// the 50 highest Prestige fighters of the v2 roster. The v3 expansion
-// added fighters who may outrank some of them on Prestige; the timeline
-// set deliberately stays the v2 fifty rather than churning with every
-// roster change. So the checks here are: the set still holds exactly 50
-// fighters, every one of them exists in the roster, and every timeline
-// is internally sound (fields, chronology, years inside the career, and
-// W/L/D counts that never exceed the man's real record).
+// Career timeline bouts (v2, extended in v3.1). The timelines were built
+// for the 50 highest Prestige fighters of the v2 roster. The v3 expansion
+// pushed new fighters into the Prestige top 50, and v3.1 added timelines
+// for every one of them without removing any of the original fifty, so
+// the set now holds 62 fighters. So the checks here are: the set holds
+// exactly 62 fighters, every fighter in the current Prestige top 50 has
+// a timeline (Prestige computed with the same formula as
+// src/lib/derived.ts), every timeline fighter exists in the roster, and
+// every timeline is internally sound (fields, chronology, years inside
+// the career, and W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-if (Object.keys(bouts).length !== 50)
-  fail(`bouts: expected the frozen set of 50 timeline fighters, found ${Object.keys(bouts).length}`);
+if (Object.keys(bouts).length !== 62)
+  fail(`bouts: expected 62 timeline fighters, found ${Object.keys(bouts).length}`);
+const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
+const prestigeOf = (f) => {
+  const totalBouts = f.wins + f.losses + f.draws;
+  const longevity = Math.max(1, f.careerEnd - f.careerStart + 1);
+  const namedWins = f.notableWins.filter((n) => byFighterName.has(n)).length;
+  return clamp99(
+    f.titleDefenses * 2.1 +
+      namedWins * 7 +
+      f.wins * 0.22 +
+      (f.losses === 0 && totalBouts >= 15 ? 12 : 0) +
+      Math.min(10, longevity * 0.35)
+  );
+};
+const top50Names = [...fighters]
+  .sort((a, b) => prestigeOf(b) - prestigeOf(a))
+  .slice(0, 50)
+  .map((f) => f.name);
+for (const name of top50Names) {
+  if (!(name in bouts)) fail(`bouts: top 50 Prestige fighter ${name} has no timeline`);
+}
 for (const name of Object.keys(bouts)) {
   if (!byFighterName.has(name)) fail(`bouts: ${name} is not a fighter in the dataset`);
 }

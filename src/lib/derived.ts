@@ -55,13 +55,15 @@ export const FIGHTS = fightsRaw as Fight[];
 export const GYMS = gymsRaw as Gym[];
 
 /* --------------------- career timeline bouts ---------------------- */
-/* Key bouts only for the fifty fighters given timelines in v2: the   */
-/* top 50 by Prestige on the v2 roster. The set is frozen; the v3     */
-/* roster expansion does not add or remove timelines, even where a    */
-/* new fighter now outranks a timeline fighter on Prestige. These are */
-/* NOT complete records. From widely published bout summaries. Method */
-/* and rounds are included only where they are firmly published;      */
-/* where they are not, the fields are null rather than guessed.       */
+/* Key bouts for the current top 50 by Prestige. The first timelines   */
+/* were built in v2 for that roster's top 50; the v3 roster expansion  */
+/* pushed new fighters into the top 50, and v3.1 added timelines for   */
+/* them, so coverage again matches the current top 50. Fighters who    */
+/* dropped out of the top 50 keep their timelines, so 62 fighters      */
+/* carry one. These are NOT complete records. From widely published    */
+/* bout summaries. Method and rounds are included only where they are  */
+/* firmly published; where they are not, the fields are null rather    */
+/* than guessed.                                                       */
 
 export interface Bout {
   year: number;

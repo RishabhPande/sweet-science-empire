@@ -318,8 +318,8 @@ export default function Compare({
           <h4 className="poster-title text-lg text-gold">Two careers, interleaved</h4>
           <p className="mt-1 text-sm text-faded">
             {!timelineA && !timelineB
-              ? `Neither ${a.name} nor ${b.name} carries a career timeline yet. Timelines cover the fifty fighters given them in v2.`
-              : `${timelineA ? b.name : a.name} does not carry a career timeline yet, so the two careers cannot be interleaved. Timelines cover the fifty fighters given them in v2; ${timelineA ? a.name : b.name} has one on his fighter card.`}
+              ? `Neither ${a.name} nor ${b.name} carries a career timeline yet. Timelines cover the current Prestige top 50.`
+              : `${timelineA ? b.name : a.name} does not carry a career timeline yet, so the two careers cannot be interleaved. Timelines cover the current Prestige top 50; ${timelineA ? a.name : b.name} has one on his fighter card.`}
           </p>
         </div>
       )}

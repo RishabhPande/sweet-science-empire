@@ -106,15 +106,16 @@ export function Methodology() {
       <section>
         <h4 className="poster-title text-lg text-gold">Career timelines (new in v2)</h4>
         <p className="mt-1">
-          Fifty fighters carry a career timeline on their cards: the debut, title wins and losses, the
-          famous nights, and the final bout, roughly ten key bouts each, taken from widely published
-          bout summaries. The fifty are the highest Prestige fighters of the v2 roster, and the set is
-          frozen: the v3 expansion added fighters, some of whom now outrank timeline fighters on
-          Prestige, but no timelines were added or removed. These are key bouts only, not complete
-          records: a fighter with 107 professional fights has a dozen entries here, chosen for what
-          they decided. Method and rounds are shown only where they are firmly published; where the
-          record is not certain, the bout appears with year, opponent, and result alone rather than a
-          guessed detail.
+          Sixty-two fighters carry a career timeline on their cards: the debut, title wins and losses,
+          the famous nights, and the final bout, roughly ten key bouts each, taken from widely
+          published bout summaries. The first fifty were the highest Prestige fighters of the v2
+          roster. The v3 expansion added fighters, some of whom outrank timeline fighters on
+          Prestige, and v3.1 added timelines for every fighter who had moved into the top 50, so
+          the timelines again cover the current Prestige top 50; the fighters who dropped out keep
+          theirs. These are key bouts only, not complete records: a fighter with 107 professional
+          fights has a dozen entries here, chosen for what they decided. Method and rounds are
+          shown only where they are firmly published; where the record is not certain, the bout
+          appears with year, opponent, and result alone rather than a guessed detail.
         </p>
       </section>
 
