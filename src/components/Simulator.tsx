@@ -43,9 +43,9 @@ function ProbBar({ label, value, color }: { label: string; value: number; color:
   );
 }
 
-export default function Simulator({ preset }: { preset: Fighter | null }) {
-  const [aName, setAName] = useState(preset?.name ?? "Muhammad Ali");
-  const [bName, setBName] = useState("Mike Tyson");
+export default function Simulator({ preset }: { preset: { a: Fighter; b: Fighter | null } | null }) {
+  const [aName, setAName] = useState(preset?.a.name ?? "Muhammad Ali");
+  const [bName, setBName] = useState(preset?.b?.name ?? "Mike Tyson");
   const [ran, setRan] = useState(0);
 
   const a = FIGHTERS.find((f) => f.name === aName) ?? FIGHTERS[0];

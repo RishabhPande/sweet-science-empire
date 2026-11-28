@@ -5,6 +5,8 @@ import FighterCard from "./components/FighterCard";
 import Explorer from "./components/Explorer";
 import Simulator from "./components/Simulator";
 import Tournament from "./components/Tournament";
+import Compare from "./components/Compare";
+import GoatIndex from "./components/GoatIndex";
 import Advisors from "./components/Advisors";
 import Timeline from "./components/Timeline";
 import Wonders from "./components/Wonders";
@@ -23,6 +25,8 @@ type View =
   | "explorer"
   | "simulator"
   | "tournament"
+  | "compare"
+  | "goat"
   | "advisors"
   | "timeline"
   | "wonders"
@@ -35,6 +39,8 @@ const NAV: { key: View; label: string }[] = [
   { key: "explorer", label: "Explorer" },
   { key: "simulator", label: "Simulator" },
   { key: "tournament", label: "Tournament" },
+  { key: "compare", label: "Compare" },
+  { key: "goat", label: "GOAT Index" },
   { key: "advisors", label: "Advisors" },
   { key: "timeline", label: "Timeline" },
   { key: "wonders", label: "Wonders" },
@@ -51,7 +57,7 @@ export default function App() {
   const [country, setCountry] = useState<string | null>(null);
   const [year, setYear] = useState(1975);
   const [showHubs, setShowHubs] = useState(true);
-  const [simPreset, setSimPreset] = useState<Fighter | null>(null);
+  const [simPreset, setSimPreset] = useState<{ a: Fighter; b: Fighter | null } | null>(null);
 
   const lens = LENSES.find((l) => l.key === lensKey)!;
   const rankings = useMemo(() => countryAggregates(lens), [lens]);
@@ -69,7 +75,12 @@ export default function App() {
   }
 
   const goSimulate = (f: Fighter) => {
-    setSimPreset(f);
+    setSimPreset({ a: f, b: null });
+    setView("simulator");
+  };
+
+  const goSimulatePair = (a: Fighter, b: Fighter) => {
+    setSimPreset({ a, b });
     setView("simulator");
   };
 
@@ -212,6 +223,10 @@ export default function App() {
 
         {view === "tournament" && <Tournament />}
 
+        {view === "compare" && <Compare onSimulatePair={goSimulatePair} />}
+
+        {view === "goat" && <GoatIndex onSelect={setSelected} />}
+
         {view === "advisors" && (
           <Advisors lens={lens} rankings={rankings} year={year} selected={selected} />
         )}
@@ -253,7 +268,7 @@ export default function App() {
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}
 
-        {(view === "timeline" || view === "wonders" || view === "advisors") && selected && (
+        {(view === "timeline" || view === "wonders" || view === "advisors" || view === "goat") && selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
             <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
           </div>

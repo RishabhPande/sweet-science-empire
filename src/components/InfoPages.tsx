@@ -59,6 +59,17 @@ export function Methodology() {
       </section>
 
       <section>
+        <h4 className="poster-title text-lg text-gold">Resume</h4>
+        <p className="mt-1">
+          Resume = title defenses x 2.4 + total wins x 0.28 + wins over other dataset fighters x 4,
+          clamped to 1 to 99. It prices the championship body of work on its own: how long a man held
+          titles, how much he won, and how much of it came against the other names in this dataset. It
+          is kept separate from Prestige so the GOAT index can weight the two differently. Like the
+          other ratings it has an era-adjusted form, computed the same way as the rest.
+        </p>
+      </section>
+
+      <section>
         <h4 className="poster-title text-lg text-gold">The simulator</h4>
         <p className="mt-1">
           Win probability is a logistic curve on the gap between composite ratings (Power 24 percent, Ring
@@ -83,8 +94,8 @@ export function Methodology() {
           standard deviation above his era scores 65, two above scores 80.
         </p>
         <p className="mt-1">
-          Why era bands and not decades: the 1920s cohort holds 3 fighters and the 2020s holds 2, and a
-          z-score over two or three men is noise. The era bands hold 18 to 46 fighters each. The limits
+          Why era bands and not decades: the 1910s cohort holds 3 fighters and the 1920s holds 8, and a
+          z-score over a handful of men is noise. The era bands hold 39 to 74 fighters each. The limits
           matter as much as the formula: adjustment rescales within an era, it does not prove the eras
           were equal in strength. A high era-adjusted score in a thin era is a claim about dominance over
           contemporaries, not proof the man beats a high raw score from a deep era. Raw ratings stay the
@@ -95,12 +106,57 @@ export function Methodology() {
       <section>
         <h4 className="poster-title text-lg text-gold">Career timelines (new in v2)</h4>
         <p className="mt-1">
-          The fifty highest Prestige fighters carry a career timeline on their cards: the debut, title
-          wins and losses, the famous nights, and the final bout, roughly ten key bouts each, taken from
-          widely published bout summaries. These are key bouts only, not complete records: a fighter with
-          107 professional fights has a dozen entries here, chosen for what they decided. Method and
-          rounds are shown only where they are firmly published; where the record is not certain, the
-          bout appears with year, opponent, and result alone rather than a guessed detail.
+          Fifty fighters carry a career timeline on their cards: the debut, title wins and losses, the
+          famous nights, and the final bout, roughly ten key bouts each, taken from widely published
+          bout summaries. The fifty are the highest Prestige fighters of the v2 roster, and the set is
+          frozen: the v3 expansion added fighters, some of whom now outrank timeline fighters on
+          Prestige, but no timelines were added or removed. These are key bouts only, not complete
+          records: a fighter with 107 professional fights has a dozen entries here, chosen for what
+          they decided. Method and rounds are shown only where they are firmly published; where the
+          record is not certain, the bout appears with year, opponent, and result alone rather than a
+          guessed detail.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Compare mode (new in v3)</h4>
+        <p className="mt-1">
+          Compare mode puts any two fighters side by side: a radar chart of the six ratings (Power,
+          Chin, Ring IQ, Heart, Prestige, and the Overall mean of the five), the recorded numbers in a
+          table, and a verdict line that simply counts who leads in how many of the six categories.
+          The count is arithmetic, not a judgment: a man can lead four categories narrowly and trail
+          two by a mile. When both fighters carry a career timeline, the two timelines are merged by
+          year so the careers can be read against each other. The Simulate button hands the exact
+          pairing to the Simulator, preselected, so the argument can continue there.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">The GOAT index (new in v3)</h4>
+        <p className="mt-1">
+          The GOAT index ranks the whole roster by one composite: a weighted mean of six components,
+          Prestige, Power, Chin, Ring IQ, Heart, and Resume, with the weights normalized by their sum
+          so the score stays on the 1 to 99 scale whatever the sliders say. The default weights are
+          Prestige 30, Ring IQ 20, Power 15, Resume 15, Chin 10, Heart 10: legacy first, then craft,
+          then power and body of work, then durability and workload. Those defaults are a starting
+          argument, not a verdict, and the sliders exist because reasonable fans weight these things
+          differently. Set every slider but one to zero and the index becomes a pure ranking by that
+          single component. The Raw and Era-adjusted toggle applies to all six components, Resume
+          included, so era-adjusted mode asks who dominated his own time by the same blend.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">The roster (expanded in v3)</h4>
+        <p className="mt-1">
+          Version 3 grew the roster from 147 to 268 fighters. The additions fill the gaps the first
+          roster admitted to: champions a division at a time rather than only the stars, a women's
+          roster with its own champions and long reigns, and depth from the sport's other heartlands,
+          Ghana, Cuba, Thailand, the Philippines, Japan's lighter weights, South Korea, and Eastern
+          Europe among them. Every fighter carries the same fields and feeds the same formulas, so a
+          minimumweight from Bangkok and a heavyweight from Brooklyn are scored by identical math.
+          Records for the less documented champions are the conservative, widely published figures;
+          where sources argue, the lower key numbers were preferred over the flattering ones.
         </p>
       </section>
 
@@ -124,8 +180,11 @@ export function Methodology() {
           planned as a subset, never blended into career totals. Career timelines inherit the same source
           variance, and the thinnest timelines belong to fighters whose records were kept far from the
           English language press, Khaosai Galaxy above all. Era-adjusted ratings are only as meaningful
-          as their cohorts: the PPV Era band, at 18 fighters, is the smallest, and its standard
-          deviations are the shakiest.
+          as their cohorts: the Golden Age band, at 39 fighters, is the smallest, and its standard
+          deviations are the shakiest. The v3 roster leans on the same published sources as the
+          original 147, but the newest additions include champions whose records were kept far from
+          the major record books; their figures are the conservative published ones and are the most
+          likely in the dataset to be revised.
         </p>
       </section>
     </div>

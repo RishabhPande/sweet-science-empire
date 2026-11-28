@@ -6,7 +6,7 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 
 ## What is in v1
 
-- **147 fighters** across every division and era, each with record, knockouts, times stopped, title defenses, first title year, career span, birthplace coordinates, stance, and best wins.
+- **147 fighters** across every division and era, each with record, knockouts, times stopped, title defenses, first title year, career span, birthplace coordinates, stance, and best wins. (The roster has since grown to 268; see v3 below.)
 - **21 iconic fights**, from Louis vs Schmeling II to the Thrilla in Manila to Usyk vs Fury I, each with venue and an editorial significance score.
 - **15 gyms and arenas**: Kronk, Wild Card, Gleason's, the Garden, the Tokyo Dome, and the rest of the sport's sacred ground.
 - **World map** with 13 lenses (champions, total KOs, KO rate, title defenses, prestige, power, southpaw share, three era lenses, longevity, activity, heavyweight land). Every lens recolors the map and re-ranks the countries.
@@ -23,6 +23,13 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **Fantasy tournament**: a new view. Sixteen fighters seeded by Prestige in a standard single-elimination bracket, by division (heavyweight by default), from a custom pick of any sixteen, or from the whole roster. Every match is played by the same simulator engine, seeded by a bracket seed, so a bracket is deterministic and replayable: same field, same seed, same results. Play it round by round or all at once, click any match for the round-by-round story, and meet the simulated champion at the end. It is labeled as a simulation everywhere, because it is one.
 - **Career timelines**: the 50 highest Prestige fighters carry a timeline of key bouts on their cards, 499 bouts in total, about ten each: debut, title wins and losses, the famous nights, the final bout. Key bouts only, not complete records. Method and rounds appear only where firmly published; otherwise the bout stands on year, opponent, and result alone.
 
+## What is new in v3
+
+- **Roster expansion to 268 fighters**: 121 additions to the original 147. The gaps get filled division by division: the missing champions of the early heavyweight years (Baer, Carnera, Sharkey), the light heavyweight line from John Henry Lewis and Billy Conn to Michalczewski, the junior divisions in depth (Wilde and Villa at flyweight, Chang and Yuh at light flyweight, Pongsaklek's 21 defenses), a real women's roster (Martin, Laila Ali, Rijker, Holm, Braekhus, and the current champions), and the sport's other heartlands: Ghana (Konadu, Kotey, Clottey), Cuba (Gavilan, Napoles, Casamayor, Rigondeaux), Thailand, the Philippines, Japan's lighter weights, South Korea, and Eastern Europe. New fighters flow into everything automatically: the map and its lenses, the Explorer, the simulator, the tournament pools, and the nations table, which now covers 42 countries.
+- **Compare mode**: pick any two fighters and get a radar chart of the six ratings (raw or era-adjusted), a side by side table of the recorded numbers, a plain verdict line counting who leads in how many categories, and, when both fighters carry a career timeline, the two careers interleaved year by year. A Simulate button hands the pairing to the Simulator preselected.
+- **GOAT index**: one composite ranking of all 268 fighters. The composite is a weighted mean of six components: Prestige, Power, Chin, Ring IQ, Heart, and Resume, a new rating for the championship body of work (title defenses x 2.4 + total wins x 0.28 + wins over other dataset fighters x 4). Default weights: Prestige 30, Ring IQ 20, Power 15, Resume 15, Chin 10, Heart 10. Six sliders re-weight the components and the list reorders live; each row shows the composite score and the fighter's strongest component. Raw and era-adjusted modes both work, and a reset button restores the defaults.
+- **Frozen timelines**: the career timelines stay exactly the v2 set of fifty fighters. Some v3 additions now outrank timeline fighters on Prestige; the timelines were not extended, because they are hand built key-bout histories, not a live leaderboard. The validator now checks the frozen set as a set, instead of recomputing a top 50.
+
 ## The derived ratings, in short
 
 The full formulas are in the app under Methodology. The short version:
@@ -32,10 +39,11 @@ The full formulas are in the app under Methodology. The short version:
 - **Ring IQ**: decision dominance, meaning the share of wins that came on the cards, weighted by win rate and title experience.
 - **Heart**: a proxy from workload. Total bouts, title defenses, and career length. There is no record book column for courage, and the methodology page says this is the softest rating.
 - **Prestige**: title defenses, wins over other fighters in the dataset, total wins, an unbeaten bonus, and longevity.
+- **Resume**: title defenses, total wins, and wins over other dataset fighters, weighted toward defenses. It exists so the GOAT index can price the championship body of work separately from legacy.
 
 Ratings run 1 to 99 and are estimates for exploration and fun. The recorded numbers underneath them are the real thing.
 
-**Era adjustment**: raw ratings judge a man against the whole century. The era-adjusted version computes, for each rating and each era band, the cohort mean and standard deviation, then maps the fighter's z-score onto the same scale: 50 + 15 x z, clamped to 1 to 99. Cohorts are the app's five era bands by peak year (18 to 46 fighters each). Decade cohorts were rejected on purpose: the 1920s cohort has 3 fighters and the 2020s has 2, and a z-score over two or three men is noise. The honest limit: adjustment measures dominance over contemporaries. It does not prove one era was as strong as another, and a big era-adjusted number in a thin era is not the same claim as a big raw number in a deep one.
+**Era adjustment**: raw ratings judge a man against the whole century. The era-adjusted version computes, for each rating and each era band, the cohort mean and standard deviation, then maps the fighter's z-score onto the same scale: 50 + 15 x z, clamped to 1 to 99. Cohorts are the app's five era bands by peak year (39 to 74 fighters each after the v3 expansion). Decade cohorts were rejected on purpose: the 1910s cohort has 3 fighters and the 1920s has 8, and a z-score over a handful of men is noise. The honest limit: adjustment measures dominance over contemporaries. It does not prove one era was as strong as another, and a big era-adjusted number in a thin era is not the same claim as a big raw number in a deep one.
 
 ## Data sources
 
@@ -71,3 +79,5 @@ The build is a plain static site (Vite + React + TypeScript + Tailwind, D3 for t
 Career records for famous fighters are well established and this dataset uses them as published. Title defense counts combine a fighter's reigns across divisions. A few numbers for early era fighters and still-active fighters are the best published figures at build time and will drift as careers continue. Anything derived or estimated says so in the app, in the methodology, and here.
 
 The career timelines are the softest data in the project. They are key bouts chosen from widely published summaries, not complete records, and the thinnest belong to fighters whose careers were documented far from the English language press: Khaosai Galaxy's timeline has six entries against an average of ten. Where a method or a round count could not be confirmed, it was left out rather than guessed.
+
+The v3 additions carry the same standard and one extra caveat. Champions whose careers were documented mostly outside the English language record books, several of the Thai, Korean, and early era additions above all, use the conservative widely published figures, and a few of their secondary numbers (times stopped above all) are best published knowledge rather than settled record. Active fighters' records are as of late November 2026 and will drift as their careers continue.

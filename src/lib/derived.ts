@@ -55,11 +55,13 @@ export const FIGHTS = fightsRaw as Fight[];
 export const GYMS = gymsRaw as Gym[];
 
 /* --------------------- career timeline bouts ---------------------- */
-/* Key bouts only for the 50 highest Prestige fighters: debut, title   */
-/* wins and losses, famous fights, retirement bout. These are NOT      */
-/* complete records. From widely published bout summaries. Method and  */
-/* rounds are included only where they are firmly published; where     */
-/* they are not, the fields are null rather than guessed.              */
+/* Key bouts only for the fifty fighters given timelines in v2: the   */
+/* top 50 by Prestige on the v2 roster. The set is frozen; the v3     */
+/* roster expansion does not add or remove timelines, even where a    */
+/* new fighter now outranks a timeline fighter on Prestige. These are */
+/* NOT complete records. From widely published bout summaries. Method */
+/* and rounds are included only where they are firmly published;      */
+/* where they are not, the fields are null rather than guessed.       */
 
 export interface Bout {
   year: number;
@@ -95,6 +97,7 @@ export interface Derived {
   ringIQ: number; // 1..99
   heart: number; // 1..99
   prestige: number; // 1..99
+  resume: number; // 1..99, championship resume: defenses, wins, named wins
   overall: number; // 1..99
 }
 
@@ -152,11 +155,16 @@ export function derive(f: Fighter): Derived {
       Math.min(10, longevity * 0.35)
   );
 
+  // RESUME: the championship body of work, kept separate from Prestige
+  // so the GOAT index can weight it on its own slider. Title defenses
+  // count most, then wins over other dataset fighters, then total wins.
+  const resume = clamp99(f.titleDefenses * 2.4 + f.wins * 0.28 + namedWins * 4);
+
   const overall = clamp99(
     (power + chin + ringIQ + heart + prestige) / 5
   );
 
-  return { bouts, winRate, koRate, longevity, power, chin, ringIQ, heart, prestige, overall };
+  return { bouts, winRate, koRate, longevity, power, chin, ringIQ, heart, prestige, resume, overall };
 }
 
 export const DERIVED: Map<string, Derived> = new Map(
@@ -202,6 +210,17 @@ export const COUNTRY_ID: Record<string, string> = {
   Armenia: "051",
   "Democratic Republic of the Congo": "180",
   "Saudi Arabia": "682",
+  France: "250",
+  Poland: "616",
+  Romania: "642",
+  Hungary: "348",
+  Colombia: "170",
+  Venezuela: "862",
+  "South Africa": "710",
+  Indonesia: "360",
+  "South Korea": "410",
+  Netherlands: "528",
+  Norway: "578",
 };
 
 /* --------------------------- lenses ------------------------------- */
@@ -367,9 +386,10 @@ export const eraOf = (year: number) =>
 /* Cohort: the app's five era bands above. A fighter belongs to the    */
 /* band containing his peak year, where peak year is his first title   */
 /* year, or the midpoint of his career if he never held a title.       */
-/* Decade cohorts were considered and rejected: the 1920s cohort has   */
-/* 3 fighters and the 2020s has 2, and a z-score over 2 or 3 men is    */
-/* noise, not measurement. The era bands hold 18 to 46 fighters each.  */
+/* Decade cohorts were considered and rejected: the 1910s cohort has   */
+/* 3 fighters and the 1920s has 8, and a z-score over a handful of     */
+/* men is noise, not measurement. The era bands hold 39 to 74          */
+/* fighters each.                                                      */
 /*                                                                     */
 /* Formula, per rating and per cohort:                                 */
 /*   z = (raw rating - cohort mean) / cohort standard deviation        */
@@ -391,6 +411,7 @@ export interface RatingSet {
   ringIQ: number;
   heart: number;
   prestige: number;
+  resume: number;
   overall: number;
 }
 
@@ -402,7 +423,7 @@ export function cohortOf(f: Fighter) {
   return eraOf(peakYear(f));
 }
 
-const RATING_KEYS = ["power", "chin", "ringIQ", "heart", "prestige"] as const;
+const RATING_KEYS = ["power", "chin", "ringIQ", "heart", "prestige", "resume"] as const;
 
 function buildEraAdjusted(): Map<string, RatingSet> {
   const cohorts = new Map<string, Fighter[]>();
@@ -440,6 +461,7 @@ function buildEraAdjusted(): Map<string, RatingSet> {
       ringIQ: adj.ringIQ,
       heart: adj.heart,
       prestige: adj.prestige,
+      resume: adj.resume,
       overall: clamp99(
         (adj.power + adj.chin + adj.ringIQ + adj.heart + adj.prestige) / 5
       ),
@@ -459,6 +481,7 @@ export function ratingsFor(name: string, mode: RatingMode): RatingSet {
       ringIQ: d.ringIQ,
       heart: d.heart,
       prestige: d.prestige,
+      resume: d.resume,
       overall: d.overall,
     };
   }
@@ -498,4 +521,97 @@ export function immortalBoxers(): Fighter[] {
 
 export function legendaryFights(): Fight[] {
   return [...FIGHTS].sort((a, b) => b.significance - a.significance).slice(0, 7);
+}
+
+/* --------------------------- GOAT index --------------------------- */
+/* One composite ranking of the whole roster, built only from numbers */
+/* already in the app: the five derived ratings plus Resume, the      */
+/* championship body of work (title defenses, total wins, and wins    */
+/* over other dataset fighters, combined in derive()). The composite  */
+/* is a weighted mean of the six components, with the weights         */
+/* normalized by their sum, so the sliders in the GOAT view can be    */
+/* set freely and the score stays on the familiar 1 to 99 scale.      */
+/*                                                                    */
+/* Default weights, chosen to mirror how legacy is usually argued:    */
+/* Prestige carries the most (30), then Ring IQ (20), then Power and  */
+/* Resume (15 each), then Chin and Heart (10 each). Every weight is   */
+/* the user's to change; the defaults are a starting argument, not a  */
+/* verdict. In era-adjusted mode all six components, Resume included, */
+/* are the era-adjusted values, so the toggle means the same thing    */
+/* here as everywhere else in the app.                                */
+
+export type GoatComponentKey = "prestige" | "power" | "chin" | "ringIQ" | "heart" | "resume";
+
+export const GOAT_COMPONENTS: { key: GoatComponentKey; label: string }[] = [
+  { key: "prestige", label: "Prestige" },
+  { key: "power", label: "Power" },
+  { key: "chin", label: "Chin" },
+  { key: "ringIQ", label: "Ring IQ" },
+  { key: "heart", label: "Heart" },
+  { key: "resume", label: "Resume" },
+];
+
+export const GOAT_DEFAULT_WEIGHTS: Record<GoatComponentKey, number> = {
+  prestige: 30,
+  ringIQ: 20,
+  power: 15,
+  resume: 15,
+  chin: 10,
+  heart: 10,
+};
+
+export function goatComponents(name: string, mode: RatingMode): Record<GoatComponentKey, number> {
+  const r = ratingsFor(name, mode);
+  return {
+    prestige: r.prestige,
+    power: r.power,
+    chin: r.chin,
+    ringIQ: r.ringIQ,
+    heart: r.heart,
+    resume: r.resume,
+  };
+}
+
+export function goatScore(
+  name: string,
+  mode: RatingMode,
+  weights: Record<GoatComponentKey, number>
+): number {
+  const total = GOAT_COMPONENTS.reduce((s, c) => s + Math.max(0, weights[c.key]), 0);
+  if (total <= 0) return 0;
+  const comps = goatComponents(name, mode);
+  const sum = GOAT_COMPONENTS.reduce(
+    (s, c) => s + comps[c.key] * Math.max(0, weights[c.key]),
+    0
+  );
+  return sum / total;
+}
+
+export function strongestComponent(
+  name: string,
+  mode: RatingMode
+): { key: GoatComponentKey; label: string; value: number } {
+  const comps = goatComponents(name, mode);
+  let best = GOAT_COMPONENTS[0];
+  for (const c of GOAT_COMPONENTS) {
+    if (comps[c.key] > comps[best.key]) best = c;
+  }
+  return { key: best.key, label: best.label, value: comps[best.key] };
+}
+
+export interface GoatRow {
+  fighter: Fighter;
+  score: number;
+  strongest: { key: GoatComponentKey; label: string; value: number };
+}
+
+export function goatRanking(
+  mode: RatingMode,
+  weights: Record<GoatComponentKey, number>
+): GoatRow[] {
+  return FIGHTERS.map((fighter) => ({
+    fighter,
+    score: goatScore(fighter.name, mode, weights),
+    strongest: strongestComponent(fighter.name, mode),
+  })).sort((a, b) => b.score - a.score || b.fighter.wins - a.fighter.wins);
 }

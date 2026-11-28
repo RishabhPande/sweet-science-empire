@@ -26,12 +26,33 @@ const required = [
 ];
 
 const names = new Set();
+const DIVISIONS = [
+  "Heavyweight", "Cruiserweight", "Light Heavyweight", "Super Middleweight",
+  "Middleweight", "Super Welterweight", "Welterweight", "Super Lightweight",
+  "Lightweight", "Super Featherweight", "Featherweight", "Super Bantamweight",
+  "Bantamweight", "Super Flyweight", "Flyweight", "Light Flyweight",
+  "Minimumweight",
+];
+// Must match COUNTRY_ID in src/lib/derived.ts: a fighter whose country is
+// missing here renders as a dot on the map but his country never colors in.
+const COUNTRIES = [
+  "United States", "Mexico", "United Kingdom", "Philippines", "Cuba",
+  "Panama", "Argentina", "Puerto Rico", "Ukraine", "Russia", "Kazakhstan",
+  "Japan", "Thailand", "Italy", "Germany", "Sweden", "Algeria", "Nigeria",
+  "Ghana", "Jamaica", "United States Virgin Islands", "Nicaragua", "Canada",
+  "Australia", "Ireland", "Denmark", "China", "New Zealand", "Brazil",
+  "Armenia", "Democratic Republic of the Congo", "Saudi Arabia", "France",
+  "Poland", "Romania", "Hungary", "Colombia", "Venezuela", "South Africa",
+  "Indonesia", "South Korea", "Netherlands", "Norway",
+];
 for (const f of fighters) {
   for (const k of required) {
     if (!(k in f)) fail(`${f.name ?? "?"}: missing field ${k}`);
   }
   if (names.has(f.name)) fail(`${f.name}: duplicate name`);
   names.add(f.name);
+  if (!DIVISIONS.includes(f.division)) fail(`${f.name}: unknown division ${f.division}`);
+  if (!COUNTRIES.includes(f.country)) fail(`${f.name}: country ${f.country} has no map id`);
   if (!["orthodox", "southpaw"].includes(f.stance)) fail(`${f.name}: bad stance ${f.stance}`);
   if (!["legend", "active", "recent"].includes(f.status)) fail(`${f.name}: bad status ${f.status}`);
   if (f.kos > f.wins) fail(`${f.name}: KOs ${f.kos} exceed wins ${f.wins}`);
@@ -50,6 +71,9 @@ for (const f of fighters) {
     fail(`${f.name}: title defenses ${f.titleDefenses} implausible`);
   if (f.wins + f.losses + f.draws < 5) fail(`${f.name}: suspiciously few bouts`);
 }
+
+if (fighters.length < 250)
+  fail(`roster has ${fighters.length} fighters, expected at least 250 after the v3 expansion`);
 
 for (const f of fights) {
   for (const k of ["name", "year", "fighterA", "fighterB", "result", "venue", "city", "country", "lat", "lon", "significance"]) {
@@ -96,38 +120,22 @@ writeFileSync(
   JSON.stringify(nationsList, null, 1) + "\n"
 );
 
-// Career timeline bouts (v2). Key bouts for the 50 highest Prestige
-// fighters. Prestige is recomputed here with the same formula as
-// src/lib/derived.ts so the coverage check tracks the app exactly.
-const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
-function prestigeOf(f) {
-  const boutsTotal = f.wins + f.losses + f.draws;
-  const namedWins = f.notableWins.filter((n) => fighters.some((o) => o.name === n)).length;
-  const longevity = Math.max(1, f.careerEnd - f.careerStart + 1);
-  return clamp99(
-    f.titleDefenses * 2.1 +
-      namedWins * 7 +
-      f.wins * 0.22 +
-      (f.losses === 0 && boutsTotal >= 15 ? 12 : 0) +
-      Math.min(10, longevity * 0.35)
-  );
-}
-const top50 = new Set(
-  [...fighters]
-    .sort((a, b) => prestigeOf(b) - prestigeOf(a))
-    .slice(0, 50)
-    .map((f) => f.name)
-);
+// Career timeline bouts (v2, frozen in v3). The timelines were built for
+// the 50 highest Prestige fighters of the v2 roster. The v3 expansion
+// added fighters who may outrank some of them on Prestige; the timeline
+// set deliberately stays the v2 fifty rather than churning with every
+// roster change. So the checks here are: the set still holds exactly 50
+// fighters, every one of them exists in the roster, and every timeline
+// is internally sound (fields, chronology, years inside the career, and
+// W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-const BOUT_METHODS = ["KO", "TKO", "RTD", "DQ", "UD", "SD", "MD", "PTS"];
-let boutCount = 0;
+if (Object.keys(bouts).length !== 50)
+  fail(`bouts: expected the frozen set of 50 timeline fighters, found ${Object.keys(bouts).length}`);
 for (const name of Object.keys(bouts)) {
   if (!byFighterName.has(name)) fail(`bouts: ${name} is not a fighter in the dataset`);
-  if (!top50.has(name)) fail(`bouts: ${name} has a timeline but is not in the top 50 by Prestige`);
 }
-for (const name of top50) {
-  if (!(name in bouts)) fail(`bouts: ${name} is in the top 50 by Prestige but has no timeline`);
-}
+const BOUT_METHODS = ["KO", "TKO", "RTD", "DQ", "UD", "SD", "MD", "PTS"];
+let boutCount = 0;
 for (const [name, list] of Object.entries(bouts)) {
   const f = byFighterName.get(name);
   if (!f) continue;
