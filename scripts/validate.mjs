@@ -12,6 +12,7 @@ const fighters = JSON.parse(readFileSync(join(root, "src/data/fighters.json"), "
 const fights = JSON.parse(readFileSync(join(root, "src/data/fights.json"), "utf8"));
 const gyms = JSON.parse(readFileSync(join(root, "src/data/gyms.json"), "utf8"));
 const bouts = JSON.parse(readFileSync(join(root, "src/data/bouts.json"), "utf8"));
+const lineage = JSON.parse(readFileSync(join(root, "src/data/lineage.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -190,8 +191,87 @@ for (const [name, list] of Object.entries(bouts)) {
   if (counts.D > f.draws) fail(`bouts: ${name}: timeline draws ${counts.D} exceed record draws ${f.draws}`);
 }
 
+// Lineal heavyweight lineage (v4). The chain must be internally sound:
+// every link carries its fields, reign years never run backwards, every
+// non-vacancy link names the previous holder as the man beaten for the
+// crown, the title fight's details match that claim (opponent, year the
+// reign began, a real method, a sane round count), every vacancy is
+// explained by a note, and a holder's name is spelled one way throughout.
+if (!Array.isArray(lineage) || lineage.length < 30)
+  fail(`lineage: expected at least 30 links, found ${Array.isArray(lineage) ? lineage.length : "none"}`);
+if (Array.isArray(lineage) && lineage.length > 0) {
+  if (lineage[0].holder !== "Gene Tunney")
+    fail(`lineage: chain must open with Gene Tunney, found ${lineage[0].holder}`);
+  if (lineage[lineage.length - 1].holder !== "Oleksandr Usyk")
+    fail(`lineage: chain must close with Oleksandr Usyk, found ${lineage[lineage.length - 1].holder}`);
+}
+const holderSpellings = new Map();
+let prevLink = null;
+let prevFrom = -Infinity;
+let lineageInRoster = 0;
+for (const link of lineage) {
+  for (const k of ["holder", "from", "to", "wonFrom", "wonFight"]) {
+    if (!(k in link)) fail(`lineage: ${link.holder ?? "?"}: missing field ${k}`);
+  }
+  if (link.from > link.to)
+    fail(`lineage: ${link.holder}: reign ${link.from}-${link.to} ends before it starts`);
+  if (link.from < prevFrom)
+    fail(`lineage: ${link.holder}: reign starts ${link.from}, before the previous link's ${prevFrom}`);
+  prevFrom = link.from;
+  const norm = String(link.holder).toLowerCase().replace(/\s+/g, " ").trim();
+  if (holderSpellings.has(norm) && holderSpellings.get(norm) !== link.holder)
+    fail(`lineage: holder spelled two ways: "${holderSpellings.get(norm)}" and "${link.holder}"`);
+  holderSpellings.set(norm, link.holder);
+  if (byFighterName.has(link.holder)) lineageInRoster++;
+  if (link.wonFrom === null) {
+    if (typeof link.note !== "string" || link.note.length === 0)
+      fail(`lineage: ${link.holder} takes a vacant crown with no note explaining the vacancy`);
+  } else if (prevLink && link.wonFrom !== prevLink.holder) {
+    fail(`lineage: ${link.holder} won the crown from ${link.wonFrom}, but the previous holder is ${prevLink.holder}`);
+  }
+  if (link.wonFight !== null && link.wonFight !== undefined) {
+    const wf = link.wonFight;
+    if (link.wonFrom !== null && wf.opponent !== link.wonFrom)
+      fail(`lineage: ${link.holder}: title fight opponent ${wf.opponent} is not the man he won the crown from (${link.wonFrom})`);
+    if (wf.year !== link.from)
+      fail(`lineage: ${link.holder}: title fight year ${wf.year} does not match the reign start ${link.from}`);
+    if (!BOUT_METHODS.includes(wf.method))
+      fail(`lineage: ${link.holder}: bad title fight method ${wf.method}`);
+    if (!Number.isInteger(wf.rounds) || wf.rounds < 1 || wf.rounds > 15)
+      fail(`lineage: ${link.holder}: bad title fight rounds ${wf.rounds}`);
+  }
+  prevLink = link;
+}
+
+// Rivalry derivation inputs (v4). The web in src/lib/rivalries.ts counts
+// a fight once by matching the two timelines' records of it, which only
+// works when paired records mirror each other. Where a pairing in one
+// year is recorded exactly once by each man, the results must mirror
+// (W against L, D against D). Years where a pair fought twice, or where
+// only one man kept the fight, are the derivation's problem, not a data
+// error, and are skipped here.
+const pairYearRecords = new Map();
+for (const [name, list] of Object.entries(bouts)) {
+  for (const b of list) {
+    if (!(b.opponent in bouts)) continue;
+    const key = `${[name, b.opponent].sort().join(" vs ")}|${b.year}`;
+    const group = pairYearRecords.get(key) ?? [];
+    group.push({ owner: name, result: b.result });
+    pairYearRecords.set(key, group);
+  }
+}
+const RESULT_MIRROR = { W: "L", L: "W", D: "D" };
+let mirroredPairs = 0;
+for (const [key, group] of pairYearRecords) {
+  if (group.length === 2 && group[0].owner !== group[1].owner) {
+    mirroredPairs++;
+    if (RESULT_MIRROR[group[0].result] !== group[1].result)
+      fail(`rivalries: ${key} records do not mirror (${group[0].result} vs ${group[1].result})`);
+  }
+}
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);

@@ -173,6 +173,63 @@ export function Methodology() {
       </section>
 
       <section>
+        <h4 className="poster-title text-lg text-gold">The lineal lineage (new in v4)</h4>
+        <p className="mt-1">
+          The Lineage view traces the heavyweight crown as the man who beat the man, from Gene Tunney
+          in 1926 to Oleksandr Usyk, following the commonly published lineal lists. Where a champion
+          retired or was stripped without losing in the ring, the chain marks the crown vacant, and
+          the next link records the fight that filled the vacancy rather than a win over the previous
+          holder. Three points in the chain are genuine judgment calls, and they are resolved the
+          standard way. First, the break of 1967 to 1970: Ali was stripped in 1967 and rival
+          claimants held rival belts, so the chain recognizes Joe Frazier from his February 1970
+          stoppage of Jimmy Ellis, the fight that unified the claim, rather than from his earlier
+          partial recognition or from the 1971 Ali fight itself. Second, Larry Holmes is recognized
+          from his October 1980 stoppage of the comebacking Ali; some published lists date his claim
+          from the 1978 Ken Norton fight instead. Third, the vacancy after Lennox Lewis retired in
+          2004: the chain recognizes Wladimir Klitschko from his 2009 stoppage of Ruslan Chagaev,
+          where some lists wait for the 2013 Alexander Povetkin win. Reasonable lists differ at
+          exactly these points; the chain says which side it took and why. Five holders (Braddock,
+          Leon and Michael Spinks, Buster Douglas, and Shannon Briggs) are not among the 268 roster
+          fighters and appear as plain nodes. The validator checks the chain mechanically on every
+          build: every non-vacancy link must name the previous holder as the man beaten, and the
+          years must never run backwards.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h4>
+        <p className="mt-1">
+          The Rivalries view is derived, not written: it is computed at load from the 62 career
+          timelines. A meeting appears only when the fight is in at least one man's key-bout
+          timeline and the opponent also carries a timeline, so the web shows famous meetings, not
+          complete records; two men who really fought are absent if the fight made neither
+          timeline's key bouts, or if one of them has no timeline at all. Because the same fight is
+          usually recorded twice, once in each man's timeline from opposite sides, the derivation
+          matches records into single meetings: two records are the same fight when they share a
+          year and mirror each other (a win against a loss, a draw against a draw), with agreement
+          on method and rounds breaking ties in years when a pair fought twice, as Holyfield and
+          Lewis did in 1999. Where the two records of one fight disagree on method or rounds, the
+          canonical detail is taken from the winner's timeline. Series scores are then simple counts
+          over the matched meetings.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Dream cards (new in v4)</h4>
+        <p className="mt-1">
+          The Dream Card books up to six fantasy bouts, a main event and five beneath it, and plays
+          the night with the same simulator described above. The generator seed for each bout is
+          built from the card itself: its name, its venue, and every pairing in order, so a given
+          card always produces the same night and changing any name replays it differently. The
+          builder warns when two fighters sit more than one weight class apart, counting classes on
+          the standard ladder from heavyweight down to minimumweight, but it does not block the
+          bout: cross-weight fantasy fights are half the fun of the genre, and the warning is the
+          matchmaker's raised eyebrow, not a rule. An upset on the results page is defined
+          mechanically, the winner holding the lower Prestige rating of the two.
+        </p>
+      </section>
+
+      <section>
         <h4 className="poster-title text-lg text-gold">Known limits</h4>
         <p className="mt-1">
           Records for early era fighters vary slightly between sources; the dataset uses the most widely

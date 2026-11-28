@@ -5,10 +5,13 @@ import FighterCard from "./components/FighterCard";
 import Explorer from "./components/Explorer";
 import Simulator from "./components/Simulator";
 import Tournament from "./components/Tournament";
+import DreamCard from "./components/DreamCard";
 import Compare from "./components/Compare";
 import GoatIndex from "./components/GoatIndex";
 import Advisors from "./components/Advisors";
 import Timeline from "./components/Timeline";
+import Lineage from "./components/Lineage";
+import Rivalries from "./components/Rivalries";
 import Wonders from "./components/Wonders";
 import { Methodology, Sources } from "./components/InfoPages";
 import {
@@ -25,10 +28,13 @@ type View =
   | "explorer"
   | "simulator"
   | "tournament"
+  | "dreamcard"
   | "compare"
   | "goat"
   | "advisors"
   | "timeline"
+  | "lineage"
+  | "rivalries"
   | "wonders"
   | "fights"
   | "methodology"
@@ -39,10 +45,13 @@ const NAV: { key: View; label: string }[] = [
   { key: "explorer", label: "Explorer" },
   { key: "simulator", label: "Simulator" },
   { key: "tournament", label: "Tournament" },
+  { key: "dreamcard", label: "Dream Card" },
   { key: "compare", label: "Compare" },
   { key: "goat", label: "GOAT Index" },
   { key: "advisors", label: "Advisors" },
   { key: "timeline", label: "Timeline" },
+  { key: "lineage", label: "Lineage" },
+  { key: "rivalries", label: "Rivalries" },
   { key: "wonders", label: "Wonders" },
   { key: "fights", label: "Legendary Fights" },
   { key: "methodology", label: "Methodology" },
@@ -223,6 +232,8 @@ export default function App() {
 
         {view === "tournament" && <Tournament />}
 
+        {view === "dreamcard" && <DreamCard />}
+
         {view === "compare" && <Compare onSimulatePair={goSimulatePair} />}
 
         {view === "goat" && <GoatIndex onSelect={setSelected} />}
@@ -234,6 +245,10 @@ export default function App() {
         {view === "timeline" && (
           <Timeline year={year} setYear={setYear} lens={lens} onSelect={setSelected} />
         )}
+
+        {view === "lineage" && <Lineage onSelect={setSelected} />}
+
+        {view === "rivalries" && <Rivalries onSelect={setSelected} />}
 
         {view === "wonders" && <Wonders onSelect={setSelected} />}
 
@@ -268,7 +283,13 @@ export default function App() {
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}
 
-        {(view === "timeline" || view === "wonders" || view === "advisors" || view === "goat") && selected && (
+        {(view === "timeline" ||
+          view === "wonders" ||
+          view === "advisors" ||
+          view === "goat" ||
+          view === "lineage" ||
+          view === "rivalries") &&
+          selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
             <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
           </div>
@@ -277,7 +298,7 @@ export default function App() {
 
       <footer className="border-t border-line px-4 py-5 text-center font-mono text-[11px] text-faded">
         Sweet Science Empire · records from open sources · derived ratings are estimates, formulas on the
-        Methodology page · the tournament is a simulation · career timelines are key bouts only · BoxRec
+        Methodology page · the tournament and the dream card are simulations · career timelines are key bouts only · BoxRec
         is not scraped, its terms forbid it
       </footer>
     </div>
