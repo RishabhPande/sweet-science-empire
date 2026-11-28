@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
-import { byName, Fighter } from "../lib/derived";
+import { byName, BOUTS, Fighter } from "../lib/derived";
 import { RIVALRIES, RIVALRY_PARTNERS, Rivalry, seriesLine } from "../lib/rivalries";
 
 const METHOD_LABEL: Record<string, string> = {
@@ -108,7 +108,7 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
   return (
     <div>
       <div className="border border-line bg-coal px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-faded">
-        Built from the 62 career timelines: key bouts only, not complete records. A meeting appears
+        Built from the {Object.keys(BOUTS).length} career timelines: key bouts only, not complete records. A meeting appears
         here only when it made a timeline and both men carry one.
       </div>
 

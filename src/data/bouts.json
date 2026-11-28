@@ -761,5 +761,53 @@
   {"year": 1935, "opponent": "Baltasar Sangchili", "result": "L", "method": "PTS", "rounds": 15, "note": "Lost the title"},
   {"year": 1938, "opponent": "Baltasar Sangchili", "result": "W", "method": "SD", "rounds": 15, "note": "Regained the IBU title in the rematch"},
   {"year": 1942, "opponent": "Kid Fortune", "result": "W", "method": "PTS", "rounds": 10, "note": "Final bout"}
+ ],
+ "Joe Frazier": [
+  {"year": 1965, "opponent": "Woody Goss", "result": "W", "method": "TKO", "rounds": 1, "note": "Professional debut"},
+  {"year": 1966, "opponent": "Oscar Bonavena", "result": "W", "method": "MD", "rounds": 10, "note": "Floored twice in the second round and survived to win on points"},
+  {"year": 1968, "opponent": "Buster Mathis", "result": "W", "method": "TKO", "rounds": 11, "note": "Won the New York version of the heavyweight title"},
+  {"year": 1968, "opponent": "Oscar Bonavena", "result": "W", "method": "UD", "rounds": 15, "note": "Won the rematch over the full fifteen rounds"},
+  {"year": 1969, "opponent": "Jerry Quarry", "result": "W", "method": "TKO", "rounds": 7, "note": "Quarry's cuts forced the stoppage after the seventh round"},
+  {"year": 1970, "opponent": "Jimmy Ellis", "result": "W", "method": "TKO", "rounds": 5, "note": "Ellis did not come out for the fifth; Frazier unified the heavyweight title"},
+  {"year": 1970, "opponent": "Bob Foster", "result": "W", "method": "KO", "rounds": 2, "note": "Knocked out the light heavyweight champion in two rounds"},
+  {"year": 1971, "opponent": "Muhammad Ali", "result": "W", "method": "UD", "rounds": 15, "note": "The Fight of the Century: floored Ali in the 15th to win the battle of unbeaten champions"},
+  {"year": 1973, "opponent": "George Foreman", "result": "L", "method": "TKO", "rounds": 2, "note": "Foreman knocked him down six times in two rounds in Kingston"},
+  {"year": 1974, "opponent": "Muhammad Ali", "result": "L", "method": "UD", "rounds": 12, "note": "Lost the rematch at Madison Square Garden"},
+  {"year": 1974, "opponent": "Jerry Quarry", "result": "W", "method": "TKO", "rounds": 5, "note": "Stopped Quarry in five in their rematch"},
+  {"year": 1975, "opponent": "Muhammad Ali", "result": "L", "method": "RTD", "rounds": 14, "note": "The Thrilla in Manila: his corner stopped it after the 14th"},
+  {"year": 1976, "opponent": "George Foreman", "result": "L", "method": "TKO", "rounds": 5, "note": "Stopped in five in the Foreman rematch"},
+  {"year": 1981, "opponent": "Floyd Cummings", "result": "D", "method": null, "rounds": 10, "note": "Final bout: a draw with Jumbo Cummings in Chicago"}
+ ],
+ "Mike Tyson": [
+  {"year": 1985, "opponent": "Hector Mercedes", "result": "W", "method": "TKO", "rounds": 1, "note": "Professional debut"},
+  {"year": 1986, "opponent": "Trevor Berbick", "result": "W", "method": "TKO", "rounds": 2, "note": "Won the WBC title at 20, the youngest heavyweight champion ever"},
+  {"year": 1987, "opponent": "Tony Tucker", "result": "W", "method": "UD", "rounds": 12, "note": "Took the last belt to become undisputed champion"},
+  {"year": 1988, "opponent": "Michael Spinks", "result": "W", "method": "KO", "rounds": 1, "note": "91 seconds: the peak of the reign of terror"},
+  {"year": 1989, "opponent": "Frank Bruno", "result": "W", "method": "TKO", "rounds": 5, "note": "Stopped Bruno in five in Las Vegas"},
+  {"year": 1990, "opponent": "Buster Douglas", "result": "L", "method": "KO", "rounds": 10, "note": "The greatest upset in boxing history, in Tokyo"},
+  {"year": 1991, "opponent": "Donovan Ruddock", "result": "W", "method": "TKO", "rounds": 7, "note": "Stopped Ruddock in seven in their first fight"},
+  {"year": 1996, "opponent": "Frank Bruno", "result": "W", "method": "TKO", "rounds": 3, "note": "Regained the WBC title in the Bruno rematch"},
+  {"year": 1996, "opponent": "Bruce Seldon", "result": "W", "method": "TKO", "rounds": 1, "note": "Took the WBA title in under two minutes"},
+  {"year": 1996, "opponent": "Evander Holyfield", "result": "L", "method": "TKO", "rounds": 11, "note": "Stopped in the 11th as a heavy favorite"},
+  {"year": 1997, "opponent": "Evander Holyfield", "result": "L", "method": "DQ", "rounds": 3, "note": "The bite fight: disqualified for biting Holyfield's ears"},
+  {"year": 2002, "opponent": "Lennox Lewis", "result": "L", "method": "KO", "rounds": 8, "note": "Knocked out in eight in Memphis"},
+  {"year": 2004, "opponent": "Danny Williams", "result": "L", "method": "KO", "rounds": 4, "note": "Stopped by Danny Williams in Louisville"},
+  {"year": 2005, "opponent": "Kevin McBride", "result": "L", "method": "RTD", "rounds": 6, "note": "Final bout: stayed on his stool after the sixth in Washington"}
+ ],
+ "Sugar Ray Leonard": [
+  {"year": 1977, "opponent": "Luis Vega", "result": "W", "method": "UD", "rounds": 6, "note": "Professional debut"},
+  {"year": 1978, "opponent": "Floyd Mayweather Sr", "result": "W", "method": "TKO", "rounds": 10, "note": "Stopped Floyd Mayweather Sr in ten rounds"},
+  {"year": 1979, "opponent": "Wilfred Benitez", "result": "W", "method": "TKO", "rounds": 15, "note": "Won the WBC welterweight title with a stoppage six seconds from the final bell"},
+  {"year": 1980, "opponent": "Roberto Duran", "result": "L", "method": "UD", "rounds": 15, "note": "The Brawl in Montreal: Duran dragged him into a war and took his title"},
+  {"year": 1980, "opponent": "Roberto Duran", "result": "W", "method": "RTD", "rounds": 8, "note": "The No Mas fight: Duran quit in the eighth"},
+  {"year": 1981, "opponent": "Ayub Kalule", "result": "W", "method": "TKO", "rounds": 9, "note": "Won the WBA junior middleweight title"},
+  {"year": 1981, "opponent": "Thomas Hearns", "result": "W", "method": "TKO", "rounds": 14, "note": "Rallied from behind on the cards to stop Hearns in the 14th and unify at welterweight"},
+  {"year": 1984, "opponent": "Kevin Howard", "result": "W", "method": "TKO", "rounds": 9, "note": "Floored for the first time in his career, then stopped Howard"},
+  {"year": 1987, "opponent": "Marvin Hagler", "result": "W", "method": "SD", "rounds": 12, "note": "Ended a three-year layoff to take Hagler's middleweight title on a split decision"},
+  {"year": 1988, "opponent": "Donny Lalonde", "result": "W", "method": "TKO", "rounds": 9, "note": "Won the light heavyweight and super middleweight titles in one night"},
+  {"year": 1989, "opponent": "Thomas Hearns", "result": "D", "method": null, "rounds": 12, "note": "Floored twice but kept his titles in a disputed draw"},
+  {"year": 1989, "opponent": "Roberto Duran", "result": "W", "method": "UD", "rounds": 12, "note": "Won the third Duran fight, a quiet affair in Las Vegas"},
+  {"year": 1991, "opponent": "Terry Norris", "result": "L", "method": "UD", "rounds": 12, "note": "Outboxed by Norris at Madison Square Garden; announced his retirement in the ring"},
+  {"year": 1997, "opponent": "Hector Camacho", "result": "L", "method": "TKO", "rounds": 5, "note": "Final bout: stopped in five in Atlantic City"}
  ]
 }

@@ -1,0 +1,135 @@
+{
+ "fights": [
+  {
+   "city": "Dusseldorf",
+   "date": "2026-11-28",
+   "fighterA": "Agit Kabayel",
+   "fighterB": "Nelson Hysa",
+   "note": "Kabayel's first defense of the WBC title, in front of a stadium crowd at home in Germany.",
+   "stakes": "WBC heavyweight title",
+   "venue": "Merkur Spiel-Arena",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Tokyo",
+   "date": "2026-11-29",
+   "fighterA": "Kenshiro Teraji",
+   "fighterB": "Jassiel Amador",
+   "note": null,
+   "stakes": "WBO super flyweight title",
+   "venue": "TBA",
+   "watch": "TBA"
+  },
+  {
+   "city": "Riyadh",
+   "date": "2026-12-04",
+   "fighterA": "Aaron McKenna",
+   "fighterB": "Jevgenijs Aleksejevs",
+   "note": null,
+   "stakes": "IBF middleweight title",
+   "venue": "The Venue",
+   "watch": "Paramount+"
+  },
+  {
+   "city": "Glendale, Arizona",
+   "date": "2026-12-05",
+   "fighterA": "David Benavidez",
+   "fighterB": "Michal Cieslak",
+   "note": "Three-belt cruiserweight unification; Vergil Ortiz Jr. faces Brian Mendoza on the card.",
+   "stakes": "WBA, WBO and WBC cruiserweight titles",
+   "venue": "Desert Diamond Arena",
+   "watch": "DAZN and Prime Video PPV"
+  },
+  {
+   "city": "Cardiff",
+   "date": "2026-12-11",
+   "fighterA": "Tyson Fury",
+   "fighterB": "Anthony Joshua",
+   "note": "The all-British heavyweight fight a decade in the making, streamed on Netflix at no extra cost. Deontay Wilder faces Martin Bakole on the card.",
+   "stakes": "Vacant WBA super heavyweight title",
+   "venue": "Principality Stadium",
+   "watch": "Netflix"
+  },
+  {
+   "city": "Yekaterinburg",
+   "date": "2026-12-12",
+   "fighterA": "Dmitry Bivol",
+   "fighterB": "Callum Smith",
+   "note": null,
+   "stakes": "WBA, IBF and WBO light heavyweight titles",
+   "venue": "UMMC Arena",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Gold Coast",
+   "date": "2026-12-12",
+   "fighterA": "Erislandy Lara",
+   "fighterB": "Tim Tszyu",
+   "note": "Tszyu challenges at home in Australia; Lara fights outside the United States for the first time in almost 20 years.",
+   "stakes": "WBA middleweight title",
+   "venue": "Cbus Super Stadium",
+   "watch": "DAZN"
+  },
+  {
+   "city": "San Francisco",
+   "date": "2026-12-19",
+   "fighterA": "Devin Haney",
+   "fighterB": "Liam Paro",
+   "note": "Welterweight unification in Haney's home Bay Area.",
+   "stakes": "WBO and IBF welterweight titles",
+   "venue": "Chase Center",
+   "watch": "DAZN PPV"
+  },
+  {
+   "city": "Belfast",
+   "date": "2026-12-19",
+   "fighterA": "Anthony Cacace",
+   "fighterB": "Nick Ball",
+   "note": "Ball, a former featherweight champion, moves up to challenge Cacace in his home city.",
+   "stakes": "WBA super featherweight title",
+   "venue": "SSE Arena",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Jake Paul",
+   "fighterB": "Cedric Doumbe",
+   "note": "Eight-round cruiserweight bout.",
+   "stakes": null,
+   "venue": "TBA",
+   "watch": "TBA"
+  },
+  {
+   "city": "San Juan",
+   "date": "2027-01-09",
+   "fighterA": "Amanda Serrano",
+   "fighterB": "Skye Falzon",
+   "note": null,
+   "stakes": "WBA and WBO women's featherweight titles",
+   "venue": "TBA",
+   "watch": "TNT and DAZN"
+  },
+  {
+   "city": "El Paso, Texas",
+   "date": "2027-02-20",
+   "fighterA": "Caroline Dubois",
+   "fighterB": "Stephanie Han",
+   "note": "Three-belt women's lightweight unification.",
+   "stakes": "WBC, WBO and WBA women's lightweight titles",
+   "venue": "TBA",
+   "watch": "ESPN"
+  },
+  {
+   "city": "Atlanta, Georgia",
+   "date": "2027-02-27",
+   "fighterA": "Jaron Ennis",
+   "fighterB": "Josh Kelly",
+   "note": "Three-belt junior middleweight unification.",
+   "stakes": "WBO, WBA and IBF junior middleweight titles",
+   "venue": "TBA",
+   "watch": "TNT and DAZN"
+  }
+ ],
+ "lastUpdated": "2026-11-28"
+}

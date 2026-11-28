@@ -199,7 +199,7 @@ export function Methodology() {
       <section>
         <h4 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h4>
         <p className="mt-1">
-          The Rivalries view is derived, not written: it is computed at load from the 62 career
+          The Rivalries view is derived, not written: it is computed at load from the 65 career
           timelines. A meeting appears only when the fight is in at least one man's key-bout
           timeline and the opponent also carries a timeline, so the web shows famous meetings, not
           complete records; two men who really fought are absent if the fight made neither
@@ -226,6 +226,32 @@ export function Methodology() {
           bout: cross-weight fantasy fights are half the fun of the genre, and the warning is the
           matchmaker's raised eyebrow, not a rule. An upset on the results page is defined
           mechanically, the winner holding the lower Prestige rating of the two.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Upcoming fights (new in v4.1)</h4>
+        <p className="mt-1">
+          The Upcoming view is the one live corner of the app: the significant fights ahead,
+          title fights and major headliners only, compiled from public broadcaster and
+          publication listings (ESPN's boxing schedule, The Ring, and the broadcasters' own
+          pages, DAZN, Netflix, Prime Video, TNT and the rest) and refreshed daily. It is a
+          snapshot, not a feed: fights move, opponents change, and cards fall apart, so the
+          view prints the date the schedule was last updated and drops a fight automatically
+          once its date has passed. Where a venue or a US broadcaster was not confirmed in a
+          published listing, the field says TBA rather than guessing.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Recent results (new in v4.1)</h4>
+        <p className="mt-1">
+          The Results view covers roughly the last ninety days of title fights and major
+          headliners, compiled from published reports and refreshed daily alongside the
+          schedule. Scorecards follow the same rule as everything else here: they are shown
+          only where a report actually published all three judges' scores, and the field is
+          left empty where none did. No card is ever reconstructed or filled in from the
+          shape of a fight.
         </p>
       </section>
 

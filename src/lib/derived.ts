@@ -59,8 +59,9 @@ export const GYMS = gymsRaw as Gym[];
 /* were built in v2 for that roster's top 50; the v3 roster expansion  */
 /* pushed new fighters into the top 50, and v3.1 added timelines for   */
 /* them, so coverage again matches the current top 50. Fighters who    */
-/* dropped out of the top 50 keep their timelines, so 62 fighters      */
-/* carry one. These are NOT complete records. From widely published    */
+/* dropped out of the top 50 keep their timelines, and v4.1 added     */
+/* Frazier, Tyson and Leonard, so 65 fighters carry one. These are     */
+/* NOT complete records, only key bouts from widely published          */
 /* bout summaries. Method and rounds are included only where they are  */
 /* firmly published; where they are not, the fields are null rather    */
 /* than guessed.                                                       */

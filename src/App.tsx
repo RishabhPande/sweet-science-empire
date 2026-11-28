@@ -12,6 +12,8 @@ import Advisors from "./components/Advisors";
 import Timeline from "./components/Timeline";
 import Lineage from "./components/Lineage";
 import Rivalries from "./components/Rivalries";
+import Upcoming from "./components/Upcoming";
+import Results from "./components/Results";
 import Wonders from "./components/Wonders";
 import { Methodology, Sources } from "./components/InfoPages";
 import {
@@ -37,6 +39,8 @@ type View =
   | "rivalries"
   | "wonders"
   | "fights"
+  | "upcoming"
+  | "results"
   | "methodology"
   | "sources";
 
@@ -54,6 +58,8 @@ const NAV: { key: View; label: string }[] = [
   { key: "rivalries", label: "Rivalries" },
   { key: "wonders", label: "Wonders" },
   { key: "fights", label: "Legendary Fights" },
+  { key: "upcoming", label: "Upcoming" },
+  { key: "results", label: "Results" },
   { key: "methodology", label: "Methodology" },
   { key: "sources", label: "Sources" },
 ];
@@ -279,6 +285,10 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {view === "upcoming" && <Upcoming />}
+
+        {view === "results" && <Results />}
 
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}

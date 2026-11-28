@@ -13,6 +13,8 @@ const fights = JSON.parse(readFileSync(join(root, "src/data/fights.json"), "utf8
 const gyms = JSON.parse(readFileSync(join(root, "src/data/gyms.json"), "utf8"));
 const bouts = JSON.parse(readFileSync(join(root, "src/data/bouts.json"), "utf8"));
 const lineage = JSON.parse(readFileSync(join(root, "src/data/lineage.json"), "utf8"));
+const upcoming = JSON.parse(readFileSync(join(root, "src/data/upcoming.json"), "utf8"));
+const recent = JSON.parse(readFileSync(join(root, "src/data/recent.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -125,15 +127,17 @@ writeFileSync(
 // for the 50 highest Prestige fighters of the v2 roster. The v3 expansion
 // pushed new fighters into the Prestige top 50, and v3.1 added timelines
 // for every one of them without removing any of the original fifty, so
-// the set now holds 62 fighters. So the checks here are: the set holds
-// exactly 62 fighters, every fighter in the current Prestige top 50 has
+// the set held 62 fighters; v4.1 added Frazier, Tyson and Leonard to
+// close the famous gaps in the rivalry web, so it now holds 65. The
+// checks here are: the set holds
+// exactly 65 fighters, every fighter in the current Prestige top 50 has
 // a timeline (Prestige computed with the same formula as
 // src/lib/derived.ts), every timeline fighter exists in the roster, and
 // every timeline is internally sound (fields, chronology, years inside
 // the career, and W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-if (Object.keys(bouts).length !== 62)
-  fail(`bouts: expected 62 timeline fighters, found ${Object.keys(bouts).length}`);
+if (Object.keys(bouts).length !== 65)
+  fail(`bouts: expected 65 timeline fighters, found ${Object.keys(bouts).length}`);
 const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
 const prestigeOf = (f) => {
   const totalBouts = f.wins + f.losses + f.draws;
@@ -270,8 +274,67 @@ for (const [key, group] of pairYearRecords) {
   }
 }
 
+// Upcoming schedule and recent results (v4.1). Both files are hand
+// compiled snapshots with a lastUpdated stamp. The checks are
+// structural: the stamp and every fight's date must be a real ISO
+// calendar date, upcoming dates must run ascending and recent dates
+// descending, the required fields must be present and non-empty, and a
+// recent fight's scorecards must be either null (no report published
+// all three) or exactly three score strings.
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isRealDate = (s) =>
+  typeof s === "string" && ISO_DATE.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+for (const [label, file] of [["upcoming", upcoming], ["recent", recent]]) {
+  if (!isRealDate(file.lastUpdated))
+    fail(`${label}: lastUpdated ${file.lastUpdated} is not a valid ISO date`);
+  if (!Array.isArray(file.fights) || file.fights.length === 0)
+    fail(`${label}: fights must be a non-empty array`);
+}
+if (Array.isArray(upcoming.fights)) {
+  let prev = "";
+  for (const f of upcoming.fights) {
+    const tag = `upcoming: ${f.fighterA ?? "?"} vs ${f.fighterB ?? "?"}`;
+    for (const k of ["date", "fighterA", "fighterB", "venue", "city", "watch"]) {
+      if (typeof f[k] !== "string" || f[k].length === 0)
+        fail(`${tag}: missing or empty field ${k}`);
+    }
+    if (!("stakes" in f) || !("note" in f)) fail(`${tag}: stakes and note fields must be present`);
+    if (!isRealDate(f.date)) fail(`${tag}: date ${f.date} is not a valid ISO date`);
+    if (f.date < prev) fail(`${tag}: dates out of ascending order at ${f.date}`);
+    prev = f.date;
+  }
+}
+const RESULT_METHODS = ["KO", "TKO", "RTD", "DQ", "UD", "SD", "MD", "PTS"];
+if (Array.isArray(recent.fights)) {
+  let prev = "9999-99-99";
+  for (const f of recent.fights) {
+    const tag = `recent: ${f.fighterA ?? "?"} vs ${f.fighterB ?? "?"}`;
+    for (const k of ["date", "fighterA", "fighterB", "winner", "method", "venue", "city", "summary"]) {
+      if (typeof f[k] !== "string" || f[k].length === 0)
+        fail(`${tag}: missing or empty field ${k}`);
+    }
+    if (!("round" in f) || !("stakes" in f) || !("scorecards" in f))
+      fail(`${tag}: round, stakes and scorecards fields must be present`);
+    if (!isRealDate(f.date)) fail(`${tag}: date ${f.date} is not a valid ISO date`);
+    if (f.date > prev) fail(`${tag}: dates out of descending order at ${f.date}`);
+    prev = f.date;
+    if (f.winner !== f.fighterA && f.winner !== f.fighterB)
+      fail(`${tag}: winner ${f.winner} is neither fighter`);
+    if (!RESULT_METHODS.includes(f.method)) fail(`${tag}: bad method ${f.method}`);
+    if (f.round !== null && (!Number.isInteger(f.round) || f.round < 1 || f.round > 15))
+      fail(`${tag}: bad round ${f.round}`);
+    if (
+      f.scorecards !== null &&
+      (!Array.isArray(f.scorecards) ||
+        f.scorecards.length !== 3 ||
+        f.scorecards.some((s) => typeof s !== "string" || !/^\d{1,3}-\d{1,3}$/.test(s)))
+    )
+      fail(`${tag}: scorecards must be null or exactly three score strings`);
+  }
+}
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);
