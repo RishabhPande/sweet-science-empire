@@ -1,5 +1,7 @@
 # Sweet Science Empire
 
+**Live app: [rishabhpande.github.io/sweet-science-empire](https://rishabhpande.github.io/sweet-science-empire/)** · Mirror: [Hugging Face Space](https://huggingface.co/spaces/RishabhPande/sweet-science-empire)
+
 A hundred years of boxing, mapped. One dataset of the sport's stars from 1926 to 2026, turned into a world map, a set of lenses, fighter cards with game-style ratings, a stat explorer, a fight simulator, and a timeline you can scrub from the Long Count Fight to Usyk vs Fury.
 
 It started with a simple idea: boxing fans argue about everything and settle almost nothing, because the numbers live in a hundred scattered places. This project puts the numbers in one place and builds the argument tools on top of them.
