@@ -17,6 +17,12 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **Timeline**: scrub 1926 to 2026 and watch who was active, who held titles, and which legendary nights were happening.
 - **Wonders**: seven immortal boxers and seven legendary fights, picked by stated rules, not by voting.
 
+## What is new in v2
+
+- **Era-adjusted ratings**: every derived rating also exists in an era-adjusted form. A fighter is scored against the fighters of his own era band (assigned by peak year: first title year, or career midpoint), using a z-score rescaled onto the same 1 to 99 range, so 50 is the era average and 65 is one standard deviation above it. Toggle between Raw and Era-adjusted on any fighter card and in the Explorer. Raw stays the default. The formula and its limits are in the app under Methodology and summarized below.
+- **Fantasy tournament**: a new view. Sixteen fighters seeded by Prestige in a standard single-elimination bracket, by division (heavyweight by default), from a custom pick of any sixteen, or from the whole roster. Every match is played by the same simulator engine, seeded by a bracket seed, so a bracket is deterministic and replayable: same field, same seed, same results. Play it round by round or all at once, click any match for the round-by-round story, and meet the simulated champion at the end. It is labeled as a simulation everywhere, because it is one.
+- **Career timelines**: the 50 highest Prestige fighters carry a timeline of key bouts on their cards, 499 bouts in total, about ten each: debut, title wins and losses, the famous nights, the final bout. Key bouts only, not complete records. Method and rounds appear only where firmly published; otherwise the bout stands on year, opponent, and result alone.
+
 ## The derived ratings, in short
 
 The full formulas are in the app under Methodology. The short version:
@@ -28,6 +34,8 @@ The full formulas are in the app under Methodology. The short version:
 - **Prestige**: title defenses, wins over other fighters in the dataset, total wins, an unbeaten bonus, and longevity.
 
 Ratings run 1 to 99 and are estimates for exploration and fun. The recorded numbers underneath them are the real thing.
+
+**Era adjustment**: raw ratings judge a man against the whole century. The era-adjusted version computes, for each rating and each era band, the cohort mean and standard deviation, then maps the fighter's z-score onto the same scale: 50 + 15 x z, clamped to 1 to 99. Cohorts are the app's five era bands by peak year (18 to 46 fighters each). Decade cohorts were rejected on purpose: the 1920s cohort has 3 fighters and the 2020s has 2, and a z-score over two or three men is noise. The honest limit: adjustment measures dominance over contemporaries. It does not prove one era was as strong as another, and a big era-adjusted number in a thin era is not the same claim as a big raw number in a deep one.
 
 ## Data sources
 
@@ -61,3 +69,5 @@ The build is a plain static site (Vite + React + TypeScript + Tailwind, D3 for t
 ## A note on honesty
 
 Career records for famous fighters are well established and this dataset uses them as published. Title defense counts combine a fighter's reigns across divisions. A few numbers for early era fighters and still-active fighters are the best published figures at build time and will drift as careers continue. Anything derived or estimated says so in the app, in the methodology, and here.
+
+The career timelines are the softest data in the project. They are key bouts chosen from widely published summaries, not complete records, and the thinnest belong to fighters whose careers were documented far from the English language press: Khaosai Galaxy's timeline has six entries against an average of ten. Where a method or a round count could not be confirmed, it was left out rather than guessed.

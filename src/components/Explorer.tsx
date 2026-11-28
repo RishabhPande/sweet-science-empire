@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
-import { DERIVED, FIGHTERS, Fighter } from "../lib/derived";
+import { DERIVED, FIGHTERS, Fighter, RatingMode, ratingsFor } from "../lib/derived";
 
-const STATS: { key: string; label: string; get: (f: Fighter) => number }[] = [
+const statsFor = (mode: RatingMode): { key: string; label: string; get: (f: Fighter) => number }[] => [
   { key: "wins", label: "Wins", get: (f) => f.wins },
   { key: "kos", label: "Knockouts", get: (f) => f.kos },
   { key: "koRate", label: "KO rate %", get: (f) => Math.round(DERIVED.get(f.name)!.koRate * 100) },
@@ -10,11 +10,11 @@ const STATS: { key: string; label: string; get: (f: Fighter) => number }[] = [
   { key: "bouts", label: "Total bouts", get: (f) => DERIVED.get(f.name)!.bouts },
   { key: "winRate", label: "Win rate %", get: (f) => Math.round(DERIVED.get(f.name)!.winRate * 100) },
   { key: "longevity", label: "Career years", get: (f) => DERIVED.get(f.name)!.longevity },
-  { key: "power", label: "Power (derived)", get: (f) => DERIVED.get(f.name)!.power },
-  { key: "chin", label: "Chin (derived)", get: (f) => DERIVED.get(f.name)!.chin },
-  { key: "ringIQ", label: "Ring IQ (derived)", get: (f) => DERIVED.get(f.name)!.ringIQ },
-  { key: "heart", label: "Heart (derived)", get: (f) => DERIVED.get(f.name)!.heart },
-  { key: "prestige", label: "Prestige (derived)", get: (f) => DERIVED.get(f.name)!.prestige },
+  { key: "power", label: mode === "era" ? "Power (era-adjusted)" : "Power (derived)", get: (f) => ratingsFor(f.name, mode).power },
+  { key: "chin", label: mode === "era" ? "Chin (era-adjusted)" : "Chin (derived)", get: (f) => ratingsFor(f.name, mode).chin },
+  { key: "ringIQ", label: mode === "era" ? "Ring IQ (era-adjusted)" : "Ring IQ (derived)", get: (f) => ratingsFor(f.name, mode).ringIQ },
+  { key: "heart", label: mode === "era" ? "Heart (era-adjusted)" : "Heart (derived)", get: (f) => ratingsFor(f.name, mode).heart },
+  { key: "prestige", label: mode === "era" ? "Prestige (era-adjusted)" : "Prestige (derived)", get: (f) => ratingsFor(f.name, mode).prestige },
   { key: "born", label: "Born (year)", get: (f) => f.born },
 ];
 
@@ -27,7 +27,10 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState("prestige");
   const [sortDir, setSortDir] = useState(-1);
+  const [mode, setMode] = useState<RatingMode>("raw");
   const svgRef = useRef<SVGSVGElement>(null);
+
+  const STATS = useMemo(() => statsFor(mode), [mode]);
 
   const xStat = STATS.find((s) => s.key === xKey)!;
   const yStat = STATS.find((s) => s.key === yKey)!;
@@ -152,8 +155,32 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
+        <label className="block">
+          <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-faded">Ratings</span>
+          <span className="flex gap-1">
+            {(
+              [
+                ["raw", "Raw"],
+                ["era", "Era-adjusted"],
+              ] as [RatingMode, string][]
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                onClick={() => setMode(m)}
+                className={`border px-2 py-1.5 font-mono text-xs ${
+                  mode === m
+                    ? "border-gold bg-gold font-bold text-night"
+                    : "border-line bg-coal text-faded hover:border-gold hover:text-gold"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </span>
+        </label>
         <span className="pb-2 font-mono text-[11px] text-faded">
           <span className="text-blood">●</span> orthodox · <span className="text-[#7fb2d9]">●</span> southpaw · click a dot or a row
+          {mode === "era" && " · derived stats are era-adjusted: 50 is the fighter's era average"}
         </span>
       </div>
 
@@ -196,6 +223,7 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
           <tbody>
             {rows.map((f) => {
               const d = DERIVED.get(f.name)!;
+              const r = ratingsFor(f.name, mode);
               return (
                 <tr
                   key={f.name}
@@ -212,10 +240,10 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
                   <td className="px-3 py-2 font-mono">{f.kos}</td>
                   <td className="px-3 py-2 font-mono">{Math.round(d.koRate * 100)}%</td>
                   <td className="px-3 py-2 font-mono">{f.titleDefenses}</td>
-                  <td className="px-3 py-2 font-mono">{d.power}</td>
-                  <td className="px-3 py-2 font-mono">{d.chin}</td>
-                  <td className="px-3 py-2 font-mono">{d.ringIQ}</td>
-                  <td className="px-3 py-2 font-mono text-gold">{d.prestige}</td>
+                  <td className="px-3 py-2 font-mono">{r.power}</td>
+                  <td className="px-3 py-2 font-mono">{r.chin}</td>
+                  <td className="px-3 py-2 font-mono">{r.ringIQ}</td>
+                  <td className="px-3 py-2 font-mono text-gold">{r.prestige}</td>
                 </tr>
               );
             })}

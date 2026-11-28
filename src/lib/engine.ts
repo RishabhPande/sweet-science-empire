@@ -36,11 +36,26 @@ export interface SimResult {
   rounds: string[];
   verdict: string;
   winner: string;
+  method: "stoppage" | "decision";
+  koRound: number | null; // round of the stoppage, null for a decision
 }
 
 const firstName = (f: Fighter) => f.name.split(" ").slice(-1)[0];
 
 export function simulate(a: Fighter, b: Fighter, scheduledRounds = 12): SimResult {
+  return simulateSeeded(a, b, `${a.name} vs ${b.name}`, scheduledRounds);
+}
+
+/* Same model as simulate, but the story generator is seeded by an     */
+/* explicit key instead of the pairing alone. The tournament uses this */
+/* so a whole bracket is deterministic for a given bracket seed: the   */
+/* same field and the same seed replay the same bracket, every time.   */
+export function simulateSeeded(
+  a: Fighter,
+  b: Fighter,
+  seedKey: string,
+  scheduledRounds = 12
+): SimResult {
   const da = DERIVED.get(a.name)!;
   const db = DERIVED.get(b.name)!;
   const comp = (d: typeof da) =>
@@ -55,7 +70,7 @@ export function simulate(a: Fighter, b: Fighter, scheduledRounds = 12): SimResul
   const koProbA = probA * stopA;
   const koProbB = probB * stopB;
 
-  const rnd = mulberry32(hashCode(a.name + " vs " + b.name));
+  const rnd = mulberry32(hashCode(seedKey));
   const winnerIsA = rnd() < probA;
   const winner = winnerIsA ? a : b;
   const loser = winnerIsA ? b : a;
@@ -103,7 +118,17 @@ export function simulate(a: Fighter, b: Fighter, scheduledRounds = 12): SimResul
     ? `Simulation result: ${winner.name} by stoppage in round ${koRound}. The model leaned on a Power rating of ${dw.power} against a Chin of ${dl.chin}.`
     : `Simulation result: ${winner.name} by decision after ${scheduledRounds}. Ring IQ ${dw.ringIQ} to ${dl.ringIQ} told the story on the cards.`;
 
-  return { probA, probB, koProbA, koProbB, rounds, verdict, winner: winner.name };
+  return {
+    probA,
+    probB,
+    koProbA,
+    koProbB,
+    rounds,
+    verdict,
+    winner: winner.name,
+    method: byKO ? "stoppage" : "decision",
+    koRound: byKO ? koRound : null,
+  };
 }
 
 /* ---------------------------- advisors ---------------------------- */

@@ -4,6 +4,7 @@ import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import Explorer from "./components/Explorer";
 import Simulator from "./components/Simulator";
+import Tournament from "./components/Tournament";
 import Advisors from "./components/Advisors";
 import Timeline from "./components/Timeline";
 import Wonders from "./components/Wonders";
@@ -21,6 +22,7 @@ type View =
   | "map"
   | "explorer"
   | "simulator"
+  | "tournament"
   | "advisors"
   | "timeline"
   | "wonders"
@@ -32,6 +34,7 @@ const NAV: { key: View; label: string }[] = [
   { key: "map", label: "Map" },
   { key: "explorer", label: "Explorer" },
   { key: "simulator", label: "Simulator" },
+  { key: "tournament", label: "Tournament" },
   { key: "advisors", label: "Advisors" },
   { key: "timeline", label: "Timeline" },
   { key: "wonders", label: "Wonders" },
@@ -207,6 +210,8 @@ export default function App() {
 
         {view === "simulator" && <Simulator preset={simPreset} />}
 
+        {view === "tournament" && <Tournament />}
+
         {view === "advisors" && (
           <Advisors lens={lens} rankings={rankings} year={year} selected={selected} />
         )}
@@ -257,7 +262,8 @@ export default function App() {
 
       <footer className="border-t border-line px-4 py-5 text-center font-mono text-[11px] text-faded">
         Sweet Science Empire · records from open sources · derived ratings are estimates, formulas on the
-        Methodology page · BoxRec is not scraped, its terms forbid it
+        Methodology page · the tournament is a simulation · career timelines are key bouts only · BoxRec
+        is not scraped, its terms forbid it
       </footer>
     </div>
   );

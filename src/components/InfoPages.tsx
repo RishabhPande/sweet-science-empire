@@ -70,12 +70,62 @@ export function Methodology() {
       </section>
 
       <section>
+        <h4 className="poster-title text-lg text-gold">Era-adjusted ratings (new in v2)</h4>
+        <p className="mt-1">
+          Raw ratings judge every fighter against the whole century at once. The era-adjusted view asks
+          how far a fighter stood above or below his own time. Each fighter belongs to a cohort: one of
+          the five era bands used across this app (Golden Age 1926 to 1959, TV and Ali Era 1960 to 1979,
+          Four Kings and Tyson 1980 to 1999, PPV Era 2000 to 2009, Modern Era 2010 to 2026), assigned by
+          his peak year, which is his first title year or, if he never held a title, the midpoint of his
+          career. For each rating, the adjustment is a z-score inside the cohort, rescaled onto the same
+          1 to 99 display range: era-adjusted = 50 + 15 x (raw rating minus the cohort mean) divided by
+          the cohort standard deviation, clamped to 1 to 99. The average fighter of an era scores 50, one
+          standard deviation above his era scores 65, two above scores 80.
+        </p>
+        <p className="mt-1">
+          Why era bands and not decades: the 1920s cohort holds 3 fighters and the 2020s holds 2, and a
+          z-score over two or three men is noise. The era bands hold 18 to 46 fighters each. The limits
+          matter as much as the formula: adjustment rescales within an era, it does not prove the eras
+          were equal in strength. A high era-adjusted score in a thin era is a claim about dominance over
+          contemporaries, not proof the man beats a high raw score from a deep era. Raw ratings stay the
+          default everywhere; era-adjusted is a second lens, not a correction.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Career timelines (new in v2)</h4>
+        <p className="mt-1">
+          The fifty highest Prestige fighters carry a career timeline on their cards: the debut, title
+          wins and losses, the famous nights, and the final bout, roughly ten key bouts each, taken from
+          widely published bout summaries. These are key bouts only, not complete records: a fighter with
+          107 professional fights has a dozen entries here, chosen for what they decided. Method and
+          rounds are shown only where they are firmly published; where the record is not certain, the
+          bout appears with year, opponent, and result alone rather than a guessed detail.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">The tournament (new in v2)</h4>
+        <p className="mt-1">
+          The fantasy tournament seeds sixteen fighters by Prestige in a standard bracket (1 against 16,
+          8 against 9, and so on) and plays every match with the same simulator model described above.
+          The generator seed for each match combines a bracket seed with the round, the match, and the
+          pairing, so a given field with a given bracket seed always produces the same tournament. It is
+          labeled as a simulation throughout, because that is all it is.
+        </p>
+      </section>
+
+      <section>
         <h4 className="poster-title text-lg text-gold">Known limits</h4>
         <p className="mt-1">
           Records for early era fighters vary slightly between sources; the dataset uses the most widely
           published figures. Title defense counts combine a fighter's reigns across divisions. Punch
-          statistics are not in v1 at all: CompuBox numbers exist only for televised fights and are planned
-          as a subset, never blended into career totals.
+          statistics are not in the app at all: CompuBox numbers exist only for televised fights and are
+          planned as a subset, never blended into career totals. Career timelines inherit the same source
+          variance, and the thinnest timelines belong to fighters whose records were kept far from the
+          English language press, Khaosai Galaxy above all. Era-adjusted ratings are only as meaningful
+          as their cohorts: the PPV Era band, at 18 fighters, is the smallest, and its standard
+          deviations are the shakiest.
         </p>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { FIGHTERS, FIGHTS, GYMS } from "../lib/derived";
+import { BOUTS, FIGHTERS, FIGHTS, GYMS } from "../lib/derived";
 
 export default function Landing({ onEnter }: { onEnter: () => void }) {
   const totalKOs = FIGHTERS.reduce((s, f) => s + f.kos, 0);
@@ -31,11 +31,12 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
           Enter the empire
         </button>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-12 gap-y-4 md:grid-cols-4">
+        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-5">
           {[
             { v: String(FIGHTERS.length), k: "fighters mapped" },
             { v: totalKOs.toLocaleString(), k: "knockouts counted" },
             { v: totalDefenses.toLocaleString(), k: "title defenses" },
+            { v: `${Object.keys(BOUTS).length}`, k: "career timelines" },
             { v: `${FIGHTS.length} fights · ${GYMS.length} halls`, k: "legendary nights and gyms" },
           ].map((s) => (
             <div key={s.k}>

@@ -1,4 +1,13 @@
-import { DERIVED, Fighter } from "../lib/derived";
+import { useState } from "react";
+import {
+  Bout,
+  DERIVED,
+  Fighter,
+  RatingMode,
+  boutsFor,
+  cohortOf,
+  ratingsFor,
+} from "../lib/derived";
 
 function Bar({ label, value, color }: { label: string; value: number; color: string }) {
   return (
@@ -14,6 +23,32 @@ function Bar({ label, value, color }: { label: string; value: number; color: str
   );
 }
 
+const METHOD_LABEL: Record<string, string> = {
+  KO: "Knockout",
+  TKO: "Stoppage",
+  RTD: "Corner retirement",
+  DQ: "Disqualification",
+  UD: "Unanimous decision",
+  SD: "Split decision",
+  MD: "Majority decision",
+  PTS: "Points decision",
+};
+
+function boutMethod(b: Bout): string {
+  if (!b.method) return "";
+  const label = METHOD_LABEL[b.method] ?? b.method;
+  if (b.method === "KO" || b.method === "TKO" || b.method === "RTD") {
+    return b.rounds ? `${label}, round ${b.rounds}` : label;
+  }
+  return b.rounds ? `${label}, ${b.rounds} rounds` : label;
+}
+
+const RESULT_STYLE: Record<Bout["result"], string> = {
+  W: "border-gold text-goldbright",
+  L: "border-crimson text-blood",
+  D: "border-line text-faded",
+};
+
 export default function FighterCard({
   fighter,
   onClose,
@@ -23,7 +58,11 @@ export default function FighterCard({
   onClose: () => void;
   onSimulate: (f: Fighter) => void;
 }) {
+  const [mode, setMode] = useState<RatingMode>("raw");
   const d = DERIVED.get(fighter.name)!;
+  const r = ratingsFor(fighter.name, mode);
+  const cohort = cohortOf(fighter);
+  const timeline = boutsFor(fighter.name);
   const record = `${fighter.wins}-${fighter.losses}-${fighter.draws}`;
   return (
     <div className="border border-line bg-card p-5 shadow-2xl">
@@ -60,15 +99,42 @@ export default function FighterCard({
         ))}
       </div>
 
-      <div className="mt-5 space-y-2">
-        <Bar label="Power" value={d.power} color="#e02644" />
-        <Bar label="Chin" value={d.chin} color="#c9a227" />
-        <Bar label="Ring IQ" value={d.ringIQ} color="#7fb2d9" />
-        <Bar label="Heart" value={d.heart} color="#e07840" />
-        <Bar label="Prestige" value={d.prestige} color="#e8c766" />
+      <div className="mt-5 flex items-center justify-between">
+        <div className="flex gap-1">
+          {(
+            [
+              ["raw", "Raw"],
+              ["era", "Era-adjusted"],
+            ] as [RatingMode, string][]
+          ).map(([m, label]) => (
+            <button
+              key={m}
+              onClick={() => setMode(m)}
+              className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
+                mode === m
+                  ? "border-gold bg-gold font-bold text-night"
+                  : "border-line text-faded hover:border-gold hover:text-gold"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-faded">
+          Overall {r.overall}
+        </span>
+      </div>
+      <div className="mt-2 space-y-2">
+        <Bar label="Power" value={r.power} color="#e02644" />
+        <Bar label="Chin" value={r.chin} color="#c9a227" />
+        <Bar label="Ring IQ" value={r.ringIQ} color="#7fb2d9" />
+        <Bar label="Heart" value={r.heart} color="#e07840" />
+        <Bar label="Prestige" value={r.prestige} color="#e8c766" />
       </div>
       <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-faded">
-        Derived ratings, 1 to 99. Formulas on the Methodology page.
+        {mode === "raw"
+          ? "Derived ratings, 1 to 99. Formulas on the Methodology page."
+          : `Era-adjusted: scored against the ${cohort.label} cohort (${cohort.from} to ${cohort.to}). 50 is that era's average.`}
       </p>
 
       <dl className="mt-4 space-y-1 text-sm">
@@ -101,6 +167,34 @@ export default function FighterCard({
           <dd>{fighter.notableWins.join(", ")}</dd>
         </div>
       </dl>
+
+      {timeline && (
+        <div className="mt-5 border-t border-line pt-4">
+          <h4 className="poster-title text-base text-gold">Career timeline</h4>
+          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">
+            Key bouts only, not the complete record
+          </p>
+          <ol className="mt-2 space-y-1.5">
+            {timeline.map((b, i) => (
+              <li key={i} className="flex items-baseline gap-2 text-sm">
+                <span className="w-10 shrink-0 font-mono text-xs font-bold text-faded">
+                  {b.year}
+                </span>
+                <span
+                  className={`w-5 shrink-0 border px-0.5 text-center font-mono text-[10px] font-bold ${RESULT_STYLE[b.result]}`}
+                >
+                  {b.result}
+                </span>
+                <span className="min-w-0">
+                  <span className="font-semibold text-bone">{b.opponent}</span>
+                  {boutMethod(b) && <span className="text-faded"> · {boutMethod(b)}</span>}
+                  {b.note && <span className="block text-xs italic text-faded">{b.note}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
 
       <button
         onClick={() => onSimulate(fighter)}

@@ -11,6 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fighters = JSON.parse(readFileSync(join(root, "src/data/fighters.json"), "utf8"));
 const fights = JSON.parse(readFileSync(join(root, "src/data/fights.json"), "utf8"));
 const gyms = JSON.parse(readFileSync(join(root, "src/data/gyms.json"), "utf8"));
+const bouts = JSON.parse(readFileSync(join(root, "src/data/bouts.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -95,8 +96,72 @@ writeFileSync(
   JSON.stringify(nationsList, null, 1) + "\n"
 );
 
+// Career timeline bouts (v2). Key bouts for the 50 highest Prestige
+// fighters. Prestige is recomputed here with the same formula as
+// src/lib/derived.ts so the coverage check tracks the app exactly.
+const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
+function prestigeOf(f) {
+  const boutsTotal = f.wins + f.losses + f.draws;
+  const namedWins = f.notableWins.filter((n) => fighters.some((o) => o.name === n)).length;
+  const longevity = Math.max(1, f.careerEnd - f.careerStart + 1);
+  return clamp99(
+    f.titleDefenses * 2.1 +
+      namedWins * 7 +
+      f.wins * 0.22 +
+      (f.losses === 0 && boutsTotal >= 15 ? 12 : 0) +
+      Math.min(10, longevity * 0.35)
+  );
+}
+const top50 = new Set(
+  [...fighters]
+    .sort((a, b) => prestigeOf(b) - prestigeOf(a))
+    .slice(0, 50)
+    .map((f) => f.name)
+);
+const byFighterName = new Map(fighters.map((f) => [f.name, f]));
+const BOUT_METHODS = ["KO", "TKO", "RTD", "DQ", "UD", "SD", "MD", "PTS"];
+let boutCount = 0;
+for (const name of Object.keys(bouts)) {
+  if (!byFighterName.has(name)) fail(`bouts: ${name} is not a fighter in the dataset`);
+  if (!top50.has(name)) fail(`bouts: ${name} has a timeline but is not in the top 50 by Prestige`);
+}
+for (const name of top50) {
+  if (!(name in bouts)) fail(`bouts: ${name} is in the top 50 by Prestige but has no timeline`);
+}
+for (const [name, list] of Object.entries(bouts)) {
+  const f = byFighterName.get(name);
+  if (!f) continue;
+  if (!Array.isArray(list) || list.length < 5 || list.length > 20)
+    fail(`bouts: ${name} has ${Array.isArray(list) ? list.length : "no"} bouts, expected 5 to 20`);
+  const counts = { W: 0, L: 0, D: 0 };
+  let lastYear = 0;
+  for (const b of list) {
+    boutCount++;
+    for (const k of ["year", "opponent", "result"]) {
+      if (!(k in b)) fail(`bouts: ${name}: bout missing field ${k}`);
+    }
+    if (!["W", "L", "D"].includes(b.result)) fail(`bouts: ${name}: bad result ${b.result}`);
+    else counts[b.result]++;
+    if (typeof b.opponent !== "string" || b.opponent.length === 0)
+      fail(`bouts: ${name}: empty opponent`);
+    if (b.year < f.careerStart || b.year > f.careerEnd)
+      fail(`bouts: ${name}: bout year ${b.year} vs ${b.opponent} outside career ${f.careerStart}-${f.careerEnd}`);
+    if (b.year < lastYear) fail(`bouts: ${name}: bouts out of chronological order at ${b.year}`);
+    lastYear = b.year;
+    if (b.method !== null && b.method !== undefined && !BOUT_METHODS.includes(b.method))
+      fail(`bouts: ${name}: bad method ${b.method} vs ${b.opponent}`);
+    if (b.rounds !== null && b.rounds !== undefined && (!Number.isInteger(b.rounds) || b.rounds < 1 || b.rounds > 15))
+      fail(`bouts: ${name}: bad rounds ${b.rounds} vs ${b.opponent}`);
+    if (b.note !== undefined && typeof b.note !== "string")
+      fail(`bouts: ${name}: note must be a string vs ${b.opponent}`);
+  }
+  if (counts.W > f.wins) fail(`bouts: ${name}: timeline wins ${counts.W} exceed record wins ${f.wins}`);
+  if (counts.L > f.losses) fail(`bouts: ${name}: timeline losses ${counts.L} exceed record losses ${f.losses}`);
+  if (counts.D > f.draws) fail(`bouts: ${name}: timeline draws ${counts.D} exceed record draws ${f.draws}`);
+}
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);

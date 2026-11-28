@@ -1,6 +1,7 @@
 import fightersRaw from "../data/fighters.json";
 import fightsRaw from "../data/fights.json";
 import gymsRaw from "../data/gyms.json";
+import boutsRaw from "../data/bouts.json";
 
 export interface Fighter {
   name: string;
@@ -52,6 +53,26 @@ export interface Gym {
 export const FIGHTERS = fightersRaw as Fighter[];
 export const FIGHTS = fightsRaw as Fight[];
 export const GYMS = gymsRaw as Gym[];
+
+/* --------------------- career timeline bouts ---------------------- */
+/* Key bouts only for the 50 highest Prestige fighters: debut, title   */
+/* wins and losses, famous fights, retirement bout. These are NOT      */
+/* complete records. From widely published bout summaries. Method and  */
+/* rounds are included only where they are firmly published; where     */
+/* they are not, the fields are null rather than guessed.              */
+
+export interface Bout {
+  year: number;
+  opponent: string;
+  result: "W" | "L" | "D";
+  method: string | null; // KO, TKO, RTD, DQ, UD, SD, MD, PTS, or null
+  rounds: number | null;
+  note?: string;
+}
+
+export const BOUTS = boutsRaw as Record<string, Bout[]>;
+
+export const boutsFor = (name: string): Bout[] | undefined => BOUTS[name];
 
 /* ------------------------------------------------------------------ */
 /* Derived "epic" attributes.                                          */
@@ -335,6 +356,127 @@ export const ERAS = [
 
 export const eraOf = (year: number) =>
   ERAS.find((e) => year >= e.from && year <= e.to) ?? ERAS[ERAS.length - 1];
+
+/* --------------------- era-adjusted ratings ----------------------- */
+/* Raw ratings compare a fighter against the whole century at once,   */
+/* which quietly punishes fighters from deep or weak eras and flatters */
+/* fighters from top-heavy ones. The era-adjusted view asks a fairer   */
+/* question: how far above or below the fighters of his own time did   */
+/* this man stand?                                                     */
+/*                                                                     */
+/* Cohort: the app's five era bands above. A fighter belongs to the    */
+/* band containing his peak year, where peak year is his first title   */
+/* year, or the midpoint of his career if he never held a title.       */
+/* Decade cohorts were considered and rejected: the 1920s cohort has   */
+/* 3 fighters and the 2020s has 2, and a z-score over 2 or 3 men is    */
+/* noise, not measurement. The era bands hold 18 to 46 fighters each.  */
+/*                                                                     */
+/* Formula, per rating and per cohort:                                 */
+/*   z = (raw rating - cohort mean) / cohort standard deviation        */
+/*   era-adjusted = clamp(50 + 15 x z, 1, 99)                          */
+/* So the average fighter of an era scores 50, one standard deviation  */
+/* above his era scores 65, two above scores 80. The adjusted overall  */
+/* is the mean of the five adjusted ratings, clamped the same way.     */
+/*                                                                     */
+/* Limits, stated plainly: this rescales within an era, it does not    */
+/* prove the eras were equal. A 90 era-adjusted in a thin era is a     */
+/* claim about dominance over contemporaries, not a claim that the     */
+/* fighter beats a 90 raw from a deep era. Raw stays the default.      */
+
+export type RatingMode = "raw" | "era";
+
+export interface RatingSet {
+  power: number;
+  chin: number;
+  ringIQ: number;
+  heart: number;
+  prestige: number;
+  overall: number;
+}
+
+export function peakYear(f: Fighter): number {
+  return f.firstTitleYear ?? Math.floor((f.careerStart + f.careerEnd) / 2);
+}
+
+export function cohortOf(f: Fighter) {
+  return eraOf(peakYear(f));
+}
+
+const RATING_KEYS = ["power", "chin", "ringIQ", "heart", "prestige"] as const;
+
+function buildEraAdjusted(): Map<string, RatingSet> {
+  const cohorts = new Map<string, Fighter[]>();
+  for (const f of FIGHTERS) {
+    const key = cohortOf(f).key;
+    const arr = cohorts.get(key) ?? [];
+    arr.push(f);
+    cohorts.set(key, arr);
+  }
+  // Mean and population standard deviation of each rating, per cohort.
+  const stats = new Map<string, Record<string, { mean: number; sd: number }>>();
+  for (const [key, members] of cohorts) {
+    const per: Record<string, { mean: number; sd: number }> = {};
+    for (const rk of RATING_KEYS) {
+      const vals = members.map((m) => DERIVED.get(m.name)![rk]);
+      const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const variance = vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length;
+      per[rk] = { mean, sd: Math.sqrt(variance) };
+    }
+    stats.set(key, per);
+  }
+  const out = new Map<string, RatingSet>();
+  for (const f of FIGHTERS) {
+    const per = stats.get(cohortOf(f).key)!;
+    const raw = DERIVED.get(f.name)!;
+    const adj = {} as Record<(typeof RATING_KEYS)[number], number>;
+    for (const rk of RATING_KEYS) {
+      const { mean, sd } = per[rk];
+      const z = sd > 0 ? (raw[rk] - mean) / sd : 0;
+      adj[rk] = clamp99(50 + 15 * z);
+    }
+    out.set(f.name, {
+      power: adj.power,
+      chin: adj.chin,
+      ringIQ: adj.ringIQ,
+      heart: adj.heart,
+      prestige: adj.prestige,
+      overall: clamp99(
+        (adj.power + adj.chin + adj.ringIQ + adj.heart + adj.prestige) / 5
+      ),
+    });
+  }
+  return out;
+}
+
+export const ERA_ADJUSTED: Map<string, RatingSet> = buildEraAdjusted();
+
+export function ratingsFor(name: string, mode: RatingMode): RatingSet {
+  const d = DERIVED.get(name)!;
+  if (mode === "raw") {
+    return {
+      power: d.power,
+      chin: d.chin,
+      ringIQ: d.ringIQ,
+      heart: d.heart,
+      prestige: d.prestige,
+      overall: d.overall,
+    };
+  }
+  return ERA_ADJUSTED.get(name)!;
+}
+
+export const COHORT_SIZES = ERAS.map((e) => ({
+  label: e.label,
+  from: e.from,
+  to: e.to,
+  count: FIGHTERS.filter((f) => cohortOf(f).key === e.key).length,
+}));
+
+export function topByPrestige(n: number): Fighter[] {
+  return [...FIGHTERS]
+    .sort((a, b) => DERIVED.get(b.name)!.prestige - DERIVED.get(a.name)!.prestige)
+    .slice(0, n);
+}
 
 /* --------------------------- wonders ------------------------------ */
 /* Selection rules, stated openly:                                     */
