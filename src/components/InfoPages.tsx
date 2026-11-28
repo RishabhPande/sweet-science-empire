@@ -1,0 +1,141 @@
+export function Methodology() {
+  return (
+    <div className="max-w-3xl space-y-5 text-[15px] leading-relaxed text-bone/90">
+      <p>
+        Every number in this app comes in two kinds. Recorded numbers are the real record: wins, losses,
+        draws, knockouts, times stopped, title defenses, career years. Derived ratings are game-style
+        estimates computed from the recorded numbers by the formulas below. They exist so fans can compare
+        fighters across eras and argue with a shared scoreboard. They are not official measurements, and
+        the app labels them as derived everywhere they appear.
+      </p>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Power</h4>
+        <p className="mt-1">
+          Power = 88 x KO rate x (0.55 + 0.45 x opposition quality) + a small bonus for career knockout
+          total (career KOs divided by 12, capped at 10). Opposition quality is itself a proxy: title
+          defenses times 1.5 plus wins over other dataset fighters times 4, divided by 40 and capped at 1.
+          Knocking out club fighters and knocking out champions are different things; this is the attempt
+          to price that in.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Chin</h4>
+        <p className="mt-1">
+          Chin = 100 x (1 - 2.4 x stoppage rate), where stoppage rate is times stopped divided by total
+          bouts, minus a small sample penalty for unbeaten-chinned fighters with short careers. A fighter
+          stopped once in sixty fights barely moves. A fighter stopped five times in fifty falls hard.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Ring IQ</h4>
+        <p className="mt-1">
+          Ring IQ = 58 x win rate + 34 x decision share + championship experience (title defenses times
+          0.5, capped at 10). Decision share is the fraction of wins that came on the cards rather than by
+          knockout: the recorded trace of outboxing people instead of overpowering them.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Heart</h4>
+        <p className="mt-1">
+          Heart = 34 + total bouts (0.28 each, capped at 26) + title defenses (1.1 each, capped at 22) +
+          career years (0.55 each, capped at 14). This is honestly the softest rating here. There is no
+          column in any record book for courage, so this uses workload and championship rounds as the
+          proxy: the fighters who kept signing for hard fights, year after year, left this trace.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Prestige</h4>
+        <p className="mt-1">
+          Prestige = title defenses x 2.1 + wins over other dataset fighters x 7 + total wins x 0.22 + an
+          unbeaten bonus of 12 for fighters with no losses in at least 15 fights + a longevity term
+          (career years x 0.35, capped at 10). It is the legacy rating, and it drives the map dot sizes,
+          the Wonders list, and half the advisor lines.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">The simulator</h4>
+        <p className="mt-1">
+          Win probability is a logistic curve on the gap between composite ratings (Power 24 percent, Ring
+          IQ 24 percent, Prestige 20 percent, Chin 18 percent, Heart 14 percent). Stoppage probability
+          compares the attacker's Power against the defender's Chin. The round story is generated from
+          those numbers with a generator seeded by the two names, so the same pairing always produces the
+          same story. It is a toy for settling arguments, clearly labeled as a simulation in the app.
+        </p>
+      </section>
+
+      <section>
+        <h4 className="poster-title text-lg text-gold">Known limits</h4>
+        <p className="mt-1">
+          Records for early era fighters vary slightly between sources; the dataset uses the most widely
+          published figures. Title defense counts combine a fighter's reigns across divisions. Punch
+          statistics are not in v1 at all: CompuBox numbers exist only for televised fights and are planned
+          as a subset, never blended into career totals.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+export function Sources() {
+  const rows: { name: string; what: string; status: string }[] = [
+    {
+      name: "Wikipedia",
+      what: "Fighter records, title histories, fight results and venues. The open backbone of the dataset.",
+      status: "Used",
+    },
+    {
+      name: "Wikidata",
+      what: "Structured cross-checks on birthplaces, dates, and records.",
+      status: "Used",
+    },
+    {
+      name: "OpenBoxing and public record books",
+      what: "Independent record listings used to sanity check totals for early era fighters.",
+      status: "Used for checks",
+    },
+    {
+      name: "Olympic results",
+      what: "Amateur pedigrees for fighters who came through the Games, planned as a card section.",
+      status: "Planned",
+    },
+    {
+      name: "The Ring and TBRB rankings",
+      what: "Historical rankings where they are public, planned for era strength context.",
+      status: "Planned",
+    },
+    {
+      name: "CompuBox",
+      what: "Punch statistics. These exist only for televised fights, so they will land as a clearly labeled subset for big fights, never as career numbers.",
+      status: "Planned subset",
+    },
+    {
+      name: "BoxRec",
+      what: "The deepest record database in the sport. It is not scraped here: its terms forbid it, and this project stays on the right side of that line.",
+      status: "Not used, on purpose",
+    },
+  ];
+  return (
+    <div className="max-w-3xl">
+      <p className="text-[15px] leading-relaxed text-bone/90">
+        The dataset in this app is curated by hand from open, published sources and cross-checked between
+        them. Where sources disagree on an old record, the most widely published figure is used. Nothing
+        here is scraped from a site that forbids it.
+      </p>
+      <div className="mt-5 divide-y divide-line border border-line">
+        {rows.map((r) => (
+          <div key={r.name} className="flex flex-col gap-1 bg-card p-4 md:flex-row md:items-baseline md:gap-4">
+            <div className="w-56 shrink-0 font-bold text-bone">{r.name}</div>
+            <div className="flex-1 text-sm text-faded">{r.what}</div>
+            <div className="font-mono text-[11px] uppercase tracking-widest text-gold">{r.status}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

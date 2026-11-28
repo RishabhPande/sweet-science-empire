@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0a0908;
+  --color-coal: #131110;
+  --color-card: #1a1714;
+  --color-line: #2c2620;
+  --color-gold: #c9a227;
+  --color-goldbright: #e8c766;
+  --color-crimson: #b3122e;
+  --color-blood: #e02644;
+  --color-bone: #ece5d8;
+  --color-faded: #a79c8a;
+  --font-display: "Anton", "Archivo", sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  background: var(--color-night);
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-bone);
+  font-family: var(--font-body);
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+.poster-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.stat-bar {
+  height: 8px;
+  background: #241f1a;
+  border: 1px solid #2c2620;
+  overflow: hidden;
+}
+
+.stat-bar > div {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+input[type="range"] {
+  accent-color: var(--color-gold);
+}
+
+select,
+input[type="text"] {
+  outline: none;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #3a332a;
+}

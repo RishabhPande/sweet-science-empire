@@ -1,0 +1,264 @@
+import { useMemo, useState } from "react";
+import Landing from "./components/Landing";
+import WorldMap from "./components/WorldMap";
+import FighterCard from "./components/FighterCard";
+import Explorer from "./components/Explorer";
+import Simulator from "./components/Simulator";
+import Advisors from "./components/Advisors";
+import Timeline from "./components/Timeline";
+import Wonders from "./components/Wonders";
+import { Methodology, Sources } from "./components/InfoPages";
+import {
+  FIGHTERS,
+  FIGHTS,
+  Fighter,
+  LENSES,
+  LensKey,
+  countryAggregates,
+} from "./lib/derived";
+
+type View =
+  | "map"
+  | "explorer"
+  | "simulator"
+  | "advisors"
+  | "timeline"
+  | "wonders"
+  | "fights"
+  | "methodology"
+  | "sources";
+
+const NAV: { key: View; label: string }[] = [
+  { key: "map", label: "Map" },
+  { key: "explorer", label: "Explorer" },
+  { key: "simulator", label: "Simulator" },
+  { key: "advisors", label: "Advisors" },
+  { key: "timeline", label: "Timeline" },
+  { key: "wonders", label: "Wonders" },
+  { key: "fights", label: "Legendary Fights" },
+  { key: "methodology", label: "Methodology" },
+  { key: "sources", label: "Sources" },
+];
+
+export default function App() {
+  const [entered, setEntered] = useState(false);
+  const [view, setView] = useState<View>("map");
+  const [lensKey, setLensKey] = useState<LensKey>("champions");
+  const [selected, setSelected] = useState<Fighter | null>(null);
+  const [country, setCountry] = useState<string | null>(null);
+  const [year, setYear] = useState(1975);
+  const [showHubs, setShowHubs] = useState(true);
+  const [simPreset, setSimPreset] = useState<Fighter | null>(null);
+
+  const lens = LENSES.find((l) => l.key === lensKey)!;
+  const rankings = useMemo(() => countryAggregates(lens), [lens]);
+  const countryFighters = useMemo(
+    () => (country ? FIGHTERS.filter((f) => f.country === country) : []),
+    [country]
+  );
+
+  if (!entered) {
+    return (
+      <div className="grain min-h-screen">
+        <Landing onEnter={() => setEntered(true)} />
+      </div>
+    );
+  }
+
+  const goSimulate = (f: Fighter) => {
+    setSimPreset(f);
+    setView("simulator");
+  };
+
+  return (
+    <div className="grain min-h-screen">
+      <header className="sticky top-0 z-40 border-b border-line bg-night/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
+          <button onClick={() => setView("map")} className="poster-title text-xl text-bone">
+            Sweet Science <span className="text-crimson">Empire</span>
+          </button>
+          <nav className="flex flex-wrap gap-1">
+            {NAV.map((n) => (
+              <button
+                key={n.key}
+                onClick={() => setView(n.key)}
+                className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest ${
+                  view === n.key ? "bg-gold font-bold text-night" : "text-faded hover:text-gold"
+                }`}
+              >
+                {n.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-6">
+        {view === "map" && (
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              {LENSES.map((l) => (
+                <button
+                  key={l.key}
+                  onClick={() => setLensKey(l.key)}
+                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider ${
+                    lensKey === l.key
+                      ? "border-gold bg-gold font-bold text-night"
+                      : "border-line text-faded hover:border-gold hover:text-gold"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+              <label className="ml-2 flex cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faded">
+                <input
+                  type="checkbox"
+                  checked={showHubs}
+                  onChange={(e) => setShowHubs(e.target.checked)}
+                />
+                Gyms and arenas
+              </label>
+            </div>
+            <p className="mt-3 max-w-3xl text-[15px] text-bone/85">{lens.blurb}</p>
+
+            <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_340px]">
+              <WorldMap
+                lens={lens}
+                rankings={rankings}
+                year={null}
+                showHubs={showHubs}
+                onSelectFighter={setSelected}
+                onSelectCountry={setCountry}
+              />
+              <div className="space-y-4">
+                {selected ? (
+                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+                ) : (
+                  <div className="border border-line bg-card p-4">
+                    <h3 className="poster-title text-lg text-gold">Country rankings</h3>
+                    <p className="mb-2 font-mono text-[11px] text-faded">Under the {lens.label} lens. Click a row or a country.</p>
+                    <ol className="divide-y divide-line">
+                      {rankings.slice(0, 12).map((r, i) => (
+                        <li key={r.country}>
+                          <button
+                            onClick={() => setCountry(r.country)}
+                            className="flex w-full items-baseline justify-between py-1.5 text-left hover:text-gold"
+                          >
+                            <span>
+                              <span className="mr-2 font-mono text-xs text-crimson">{i + 1}</span>
+                              <span className="font-semibold">{r.country}</span>
+                            </span>
+                            <span className="font-mono text-xs text-faded">{lens.format(r.value)}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
+                {country && (
+                  <div className="border border-line bg-card p-4">
+                    <div className="flex items-baseline justify-between">
+                      <h3 className="poster-title text-lg text-gold">{country}</h3>
+                      <button
+                        onClick={() => setCountry(null)}
+                        className="font-mono text-[11px] text-faded hover:text-gold"
+                      >
+                        clear
+                      </button>
+                    </div>
+                    <ul className="mt-2 divide-y divide-line">
+                      {countryFighters.map((f) => (
+                        <li key={f.name}>
+                          <button
+                            onClick={() => setSelected(f)}
+                            className="flex w-full items-baseline justify-between py-1.5 text-left hover:text-gold"
+                          >
+                            <span className="font-semibold">{f.name}</span>
+                            <span className="font-mono text-xs text-faded">
+                              {f.wins}-{f.losses}-{f.draws} · {f.division}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                      {countryFighters.length === 0 && (
+                        <li className="py-2 text-sm text-faded">No dataset fighters from here yet.</li>
+                      )}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {view === "explorer" && (
+          <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
+            <Explorer onSelect={setSelected} />
+            <div>
+              {selected && (
+                <div className="xl:sticky xl:top-20">
+                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {view === "simulator" && <Simulator preset={simPreset} />}
+
+        {view === "advisors" && (
+          <Advisors lens={lens} rankings={rankings} year={year} selected={selected} />
+        )}
+
+        {view === "timeline" && (
+          <Timeline year={year} setYear={setYear} lens={lens} onSelect={setSelected} />
+        )}
+
+        {view === "wonders" && <Wonders onSelect={setSelected} />}
+
+        {view === "fights" && (
+          <div>
+            <p className="max-w-3xl text-[15px] text-bone/85">
+              The nights the sport still talks about. Significance is an editorial score from 1 to 100:
+              cultural weight, what was at stake, and how long the argument has lasted.
+            </p>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {[...FIGHTS]
+                .sort((a, b) => b.year - a.year)
+                .map((f) => (
+                  <article key={f.name} className="border border-line bg-card p-4">
+                    <div className="flex items-baseline justify-between">
+                      <span className="poster-title text-2xl text-gold">{f.year}</span>
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-crimson">
+                        Significance {f.significance}
+                      </span>
+                    </div>
+                    <h4 className="mt-1 text-lg font-bold">{f.name}</h4>
+                    <div className="font-mono text-xs text-faded">
+                      {f.fighterA} vs {f.fighterB} · {f.venue}, {f.city}, {f.country}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-bone/85">{f.result}</p>
+                  </article>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {view === "methodology" && <Methodology />}
+        {view === "sources" && <Sources />}
+
+        {(view === "timeline" || view === "wonders" || view === "advisors") && selected && (
+          <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
+            <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+          </div>
+        )}
+      </main>
+
+      <footer className="border-t border-line px-4 py-5 text-center font-mono text-[11px] text-faded">
+        Sweet Science Empire · records from open sources · derived ratings are estimates, formulas on the
+        Methodology page · BoxRec is not scraped, its terms forbid it
+      </footer>
+    </div>
+  );
+}
