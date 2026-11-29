@@ -58,10 +58,12 @@ export default function FighterCard({
   fighter,
   onClose,
   onSimulate,
+  onOpenProfile,
 }: {
   fighter: Fighter;
   onClose: () => void;
   onSimulate: (f: Fighter) => void;
+  onOpenProfile?: (f: Fighter) => void;
 }) {
   const [mode, setMode] = useState<RatingMode>("raw");
   const d = DERIVED.get(fighter.name)!;
@@ -254,9 +256,18 @@ export default function FighterCard({
         </div>
       )}
 
+      {onOpenProfile && (
+        <button
+          onClick={() => onOpenProfile(fighter)}
+          className="mt-5 w-full border border-gold bg-gold/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-goldbright transition-colors hover:bg-gold hover:text-night"
+        >
+          Full profile: quotes, fights, rooms
+        </button>
+      )}
+
       <button
         onClick={() => onSimulate(fighter)}
-        className="mt-5 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood transition-colors hover:bg-crimson hover:text-white"
+        className="mt-3 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood transition-colors hover:bg-crimson hover:text-white"
       >
         Send to the Simulator
       </button>

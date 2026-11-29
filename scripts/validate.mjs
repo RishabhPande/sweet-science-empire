@@ -18,6 +18,7 @@ const upcoming = JSON.parse(readFileSync(join(root, "src/data/upcoming.json"), "
 const recent = JSON.parse(readFileSync(join(root, "src/data/recent.json"), "utf8"));
 const venues = JSON.parse(readFileSync(join(root, "src/data/venues.json"), "utf8"));
 const images = JSON.parse(readFileSync(join(root, "src/data/images.json"), "utf8"));
+const quotes = JSON.parse(readFileSync(join(root, "src/data/quotes.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -523,8 +524,39 @@ for (const anchor of ["louis-schmeling-1938", "tunney-gloves-1927", "mgm-ring-20
   if (!imageIds.has(anchor)) fail(`images: UI anchor image ${anchor} is missing`);
 }
 
+// Iconic quotes (v10). Every entry belongs to a roster fighter and
+// carries the quote text, the occasion or quoting publication as
+// context, and the Wikipedia or Wikiquote page it was verified on.
+// Quote text and context carry no em-dash or en-dash: where a sourced
+// quote itself used one, the punctuation was adjusted without changing
+// the words, or the quote was left out.
+let quoteCount = 0;
+for (const [name, list] of Object.entries(quotes)) {
+  if (!byFighterName.has(name)) fail(`quotes: ${name} is not a fighter in the dataset`);
+  if (!Array.isArray(list) || list.length === 0)
+    fail(`quotes: ${name}: entry must be a non-empty list`);
+  for (const q of list ?? []) {
+    quoteCount++;
+    const tag = `quotes: ${name}`;
+    if (typeof q.text !== "string" || q.text.trim().length === 0)
+      fail(`${tag}: quote text is empty`);
+    else if (/[—–]/.test(q.text)) fail(`${tag}: quote text contains an em-dash or en-dash`);
+    if (typeof q.context !== "string" || q.context.trim().length === 0)
+      fail(`${tag}: quote context is empty`);
+    else if (/[—–]/.test(q.context)) fail(`${tag}: quote context contains an em-dash or en-dash`);
+    if (
+      typeof q.source !== "string" ||
+      !/^https:\/\/(en\.wikipedia\.org|en\.wikiquote\.org)\//.test(q.source)
+    )
+      fail(`${tag}: source is not a Wikipedia or Wikiquote page: ${q.source}`);
+  }
+}
+if (Object.keys(quotes).length < 25)
+  fail(`quotes: expected at least 25 fighters with quotes, found ${Object.keys(quotes).length}`);
+if (quoteCount < 100) fail(`quotes: expected at least 100 quotes, found ${quoteCount}`);
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights), iconic images: ${images.length}`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights), iconic images: ${images.length}, quotes: ${Object.keys(quotes).length} fighters, ${quoteCount} quotes`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);

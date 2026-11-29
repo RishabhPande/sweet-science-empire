@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import Landing from "./components/Landing";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
+import FighterProfile from "./components/FighterProfile";
 import Explorer from "./components/Explorer";
 import Simulator from "./components/Simulator";
 import Tournament from "./components/Tournament";
@@ -37,6 +38,7 @@ import {
 type View =
   | "map"
   | "explorer"
+  | "profile"
   | "search"
   | "venues"
   | "funfacts"
@@ -92,6 +94,7 @@ export default function App() {
   const [simPreset, setSimPreset] = useState<{ a: Fighter; b: Fighter | null } | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [venueFocus, setVenueFocus] = useState<Venue | null>(null);
+  const [profileFighter, setProfileFighter] = useState<Fighter | null>(null);
 
   const lens = LENSES.find((l) => l.key === lensKey)!;
   const rankings = useMemo(() => countryAggregates(lens), [lens]);
@@ -116,6 +119,20 @@ export default function App() {
   const goSimulatePair = (a: Fighter, b: Fighter) => {
     setSimPreset({ a, b });
     setView("simulator");
+  };
+
+  // The full profile page (v10). List views route their fighter
+  // clicks here; the map and Explorer keep the compact card in their
+  // side panels, with a Full profile button on the card itself.
+  const openProfile = (f: Fighter) => {
+    setProfileFighter(f);
+    setSelected(null);
+    setView("profile");
+  };
+
+  const openVenue = (v: Venue) => {
+    setVenueFocus(v);
+    setView("venues");
   };
 
   return (
@@ -201,7 +218,7 @@ export default function App() {
               />
               <div className="space-y-4">
                 {selected ? (
-                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
                 ) : (
                   <div className="border border-line bg-card p-4">
                     <h3 className="poster-title text-lg text-gold">Country rankings</h3>
@@ -270,22 +287,28 @@ export default function App() {
             <div>
               {selected && (
                 <div className="xl:sticky xl:top-20">
-                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
                 </div>
               )}
             </div>
           </div>
         )}
 
+        {view === "profile" && profileFighter && (
+          <FighterProfile
+            fighter={profileFighter}
+            onSelect={openProfile}
+            onOpenVenue={openVenue}
+            onSimulate={goSimulate}
+          />
+        )}
+
         {view === "search" && (
           <Search
             query={searchQuery}
             setQuery={setSearchQuery}
-            onSelect={setSelected}
-            onOpenVenue={(v) => {
-              setVenueFocus(v);
-              setView("venues");
-            }}
+            onSelect={openProfile}
+            onOpenVenue={openVenue}
           />
         )}
 
@@ -293,13 +316,13 @@ export default function App() {
           <Venues
             focus={venueFocus}
             onConsumeFocus={() => setVenueFocus(null)}
-            onSelect={setSelected}
+            onSelect={openProfile}
           />
         )}
 
-        {view === "funfacts" && <FunFacts onSelect={setSelected} />}
+        {view === "funfacts" && <FunFacts onSelect={openProfile} />}
 
-        {view === "gallery" && <Gallery onSelect={setSelected} />}
+        {view === "gallery" && <Gallery onSelect={openProfile} />}
 
         {view === "simulator" && <Simulator preset={simPreset} />}
 
@@ -309,21 +332,21 @@ export default function App() {
 
         {view === "compare" && <Compare onSimulatePair={goSimulatePair} />}
 
-        {view === "goat" && <GoatIndex onSelect={setSelected} />}
+        {view === "goat" && <GoatIndex onSelect={openProfile} />}
 
         {view === "advisors" && (
           <Advisors lens={lens} rankings={rankings} year={year} selected={selected} />
         )}
 
         {view === "timeline" && (
-          <Timeline year={year} setYear={setYear} lens={lens} onSelect={setSelected} />
+          <Timeline year={year} setYear={setYear} lens={lens} onSelect={openProfile} />
         )}
 
-        {view === "lineage" && <Lineage onSelect={setSelected} />}
+        {view === "lineage" && <Lineage onSelect={openProfile} />}
 
-        {view === "rivalries" && <Rivalries onSelect={setSelected} />}
+        {view === "rivalries" && <Rivalries onSelect={openProfile} />}
 
-        {view === "wonders" && <Wonders onSelect={setSelected} />}
+        {view === "wonders" && <Wonders onSelect={openProfile} />}
 
         {view === "fights" && (
           <div>
@@ -405,19 +428,9 @@ export default function App() {
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}
 
-        {(view === "timeline" ||
-          view === "wonders" ||
-          view === "advisors" ||
-          view === "goat" ||
-          view === "lineage" ||
-          view === "rivalries" ||
-          view === "funfacts" ||
-          view === "gallery" ||
-          view === "search" ||
-          view === "venues") &&
-          selected && (
+        {view === "advisors" && selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
-            <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />
+            <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
           </div>
         )}
       </main>

@@ -154,7 +154,7 @@ export default function Venues({
                     <p className="mt-1.5 text-sm leading-relaxed text-bone/85">{f.note}</p>
                     {(a || b) && (
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-faded">
-                        Names in the roster open their fighter cards
+                        Names in the roster open their full fighter profiles
                       </p>
                     )}
                   </li>

@@ -326,6 +326,11 @@ export function Sources() {
       status: "Used",
     },
     {
+      name: "Wikiquote",
+      what: "The iconic quotes on the fighter profile pages. Every quote was verified on the fighter's own Wikiquote page; quote aggregator sites are never used as a source.",
+      status: "Used",
+    },
+    {
       name: "Wikimedia Commons",
       what: "The venue photographs on the Venues page, all freely licensed and credited to their photographers under each picture.",
       status: "Used",
