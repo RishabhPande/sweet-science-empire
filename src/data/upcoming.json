@@ -1,26 +1,6 @@
 {
  "fights": [
   {
-   "city": "Dusseldorf",
-   "date": "2026-11-28",
-   "fighterA": "Agit Kabayel",
-   "fighterB": "Nelson Hysa",
-   "note": "Kabayel's first defense of the WBC title, in front of a stadium crowd at home in Germany.",
-   "stakes": "WBC heavyweight title",
-   "venue": "Merkur Spiel-Arena",
-   "watch": "DAZN"
-  },
-  {
-   "city": "Tokyo",
-   "date": "2026-11-29",
-   "fighterA": "Kenshiro Teraji",
-   "fighterB": "Jassiel Amador",
-   "note": null,
-   "stakes": "WBO super flyweight title",
-   "venue": "TBA",
-   "watch": "TBA"
-  },
-  {
    "city": "Riyadh",
    "date": "2026-12-04",
    "fighterA": "Aaron McKenna",
@@ -78,7 +58,7 @@
    "note": "Welterweight unification in Haney's home Bay Area.",
    "stakes": "WBO and IBF welterweight titles",
    "venue": "Chase Center",
-   "watch": "DAZN PPV"
+   "watch": "DAZN"
   },
   {
    "city": "Belfast",
@@ -97,7 +77,17 @@
    "fighterB": "Cedric Doumbe",
    "note": "Eight-round cruiserweight bout.",
    "stakes": null,
-   "venue": "TBA",
+   "venue": "Coca-Cola Arena",
+   "watch": "TBA"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Chantelle Cameron",
+   "fighterB": "Mikaela Mayer",
+   "note": "Rematch of their August fight, on the Jake Paul card in Dubai.",
+   "stakes": "WBO, WBA and WBC women's junior middleweight titles",
+   "venue": "Coca-Cola Arena",
    "watch": "TBA"
   },
   {
@@ -109,6 +99,36 @@
    "stakes": "WBA and WBO women's featherweight titles",
    "venue": "TBA",
    "watch": "TNT and DAZN"
+  },
+  {
+   "city": "Tokyo",
+   "date": "2027-01-11",
+   "fighterA": "Shokichi Iwata",
+   "fighterB": "Rene Santiago",
+   "note": "Three-belt unification rematch; Santiago beat Iwata in their first fight in March 2025.",
+   "stakes": "WBC, WBA and WBO light flyweight titles",
+   "venue": "Toyota Arena",
+   "watch": "TBA"
+  },
+  {
+   "city": "Horsens, Denmark",
+   "date": "2027-01-23",
+   "fighterA": "Jacob Bank",
+   "fighterB": "Zhanibek Alimkhanuly",
+   "note": null,
+   "stakes": "Vacant WBO super middleweight title",
+   "venue": "TBA",
+   "watch": "TBA"
+  },
+  {
+   "city": "Manchester",
+   "date": "2027-01-30",
+   "fighterA": "Daniel Dubois",
+   "fighterB": "Joseph Parker",
+   "note": "Parker, a former WBO champion, challenges Dubois in a fight first set for February 2025 and called off when Dubois fell ill.",
+   "stakes": "WBO heavyweight title",
+   "venue": "Co-op Live",
+   "watch": "DAZN"
   },
   {
    "city": "El Paso, Texas",
@@ -131,5 +151,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-11-28"
+ "lastUpdated": "2026-11-29"
 }

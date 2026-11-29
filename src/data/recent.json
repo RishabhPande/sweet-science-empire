@@ -1,6 +1,32 @@
 {
  "fights": [
   {
+   "city": "Tokyo",
+   "date": "2026-11-29",
+   "fighterA": "Kenshiro Teraji",
+   "fighterB": "Jassiel Amador",
+   "method": "KO",
+   "round": 5,
+   "scorecards": null,
+   "stakes": "WBO super flyweight title",
+   "summary": "Teraji made the first defense of his WBO super flyweight title, wearing Amador down with body shots and combinations before a barrage in the fifth round brought the finish. He called for unification fights in 2027 afterwards.",
+   "venue": "Ryogoku Kokugikan",
+   "winner": "Kenshiro Teraji"
+  },
+  {
+   "city": "Dusseldorf",
+   "date": "2026-11-28",
+   "fighterA": "Agit Kabayel",
+   "fighterB": "Nelson Hysa",
+   "method": "TKO",
+   "round": 2,
+   "scorecards": null,
+   "stakes": "WBC heavyweight title",
+   "summary": "Kabayel made the first defense of his WBC heavyweight title in front of more than 50,000 fans in Dusseldorf. Hysa appeared to injure his left elbow in the second round, turned away from the action, and his corner threw in the towel at 2:42 of the round.",
+   "venue": "Merkur Spiel-Arena",
+   "winner": "Agit Kabayel"
+  },
+  {
    "city": "Ufa",
    "date": "2026-11-27",
    "fighterA": "Andy Cruz",
@@ -279,5 +305,5 @@
    "winner": "Katie Taylor"
   }
  ],
- "lastUpdated": "2026-11-28"
+ "lastUpdated": "2026-11-29"
 }
