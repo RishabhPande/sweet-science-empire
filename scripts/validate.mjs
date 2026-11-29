@@ -483,9 +483,9 @@ for (const v of venues ?? []) {
 // license. Captions, titles and credits carry no em-dash or en-dash.
 // A linked fighter must be in the roster and a linked fight must be
 // in fights.json, so the gallery and card lookups can never dangle.
-const IMAGE_CATEGORIES = ["fight", "portrait", "training", "gloves", "ring", "weigh-in", "crowd"];
-if (!Array.isArray(images) || images.length < 15 || images.length > 30)
-  fail(`images: expected 15 to 30 curated images, found ${Array.isArray(images) ? images.length : "none"}`);
+const IMAGE_CATEGORIES = ["fight", "portrait", "training", "gloves", "ring", "weigh-in", "crowd", "poster"];
+if (!Array.isArray(images) || images.length < 200 || images.length > 280)
+  fail(`images: expected 200 to 280 curated images after the v11 expansion, found ${Array.isArray(images) ? images.length : "none"}`);
 const imageIds = new Set();
 const fightNames = new Set(fights.map((f) => f.name));
 for (const im of images ?? []) {
@@ -502,7 +502,9 @@ for (const im of images ?? []) {
   if (typeof im.caption !== "string" || im.caption.trim().length < 40)
     fail(`${tag}: caption missing or too short`);
   else if (/[—–]/.test(im.caption)) fail(`${tag}: caption contains an em-dash or en-dash`);
-  if (im.year !== null && (!Number.isInteger(im.year) || im.year < 1900 || im.year > 2026))
+  // The floor is 1800, not 1900: the v11 expansion deliberately
+  // includes bareknuckle and early gloved era posters and prints.
+  if (im.year !== null && (!Number.isInteger(im.year) || im.year < 1800 || im.year > 2026))
     fail(`${tag}: year ${im.year} out of range`);
   if (im.fighter !== null && !byFighterName.has(im.fighter))
     fail(`${tag}: fighter ${im.fighter} is not in the roster`);

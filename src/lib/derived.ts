@@ -111,7 +111,8 @@ export type ImageCategory =
   | "gloves"
   | "ring"
   | "weigh-in"
-  | "crowd";
+  | "crowd"
+  | "poster";
 
 export interface IconicImage {
   id: string;
