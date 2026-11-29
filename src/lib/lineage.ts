@@ -33,7 +33,7 @@ export interface LineageLink {
 
 export const LINEAGE = lineageRaw as LineageLink[];
 
-/* The roster fighter for a link, when the holder is one of the 268.   */
+/* The roster fighter for a link, when the holder is one of the 406.   */
 /* Five holders (Braddock, both Spinkses, Douglas, Briggs) are not in  */
 /* the roster; the view renders those as plain nodes.                  */
 export const lineageFighter = (link: LineageLink): Fighter | undefined =>

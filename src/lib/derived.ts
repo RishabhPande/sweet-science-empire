@@ -60,7 +60,9 @@ export const GYMS = gymsRaw as Gym[];
 /* pushed new fighters into the top 50, and v3.1 added timelines for   */
 /* them, so coverage again matches the current top 50. Fighters who    */
 /* dropped out of the top 50 keep their timelines, and v4.1 added     */
-/* Frazier, Tyson and Leonard, so 65 fighters carry one. These are     */
+/* Frazier, Tyson and Leonard; v5 added Halmich, Serrano, Koseki,      */
+/* Torres, Narvaez, Shields and McCallum, so 72 fighters carry one.    */
+/* These are                                                         */
 /* NOT complete records, only key bouts from widely published          */
 /* bout summaries. Method and rounds are included only where they are  */
 /* firmly published; where they are not, the fields are null rather    */
@@ -224,6 +226,11 @@ export const COUNTRY_ID: Record<string, string> = {
   "South Korea": "410",
   Netherlands: "528",
   Norway: "578",
+  Belgium: "056",
+  "Costa Rica": "188",
+  Latvia: "428",
+  Uganda: "800",
+  Uzbekistan: "860",
 };
 
 /* --------------------------- lenses ------------------------------- */

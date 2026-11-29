@@ -46,7 +46,8 @@ const COUNTRIES = [
   "Australia", "Ireland", "Denmark", "China", "New Zealand", "Brazil",
   "Armenia", "Democratic Republic of the Congo", "Saudi Arabia", "France",
   "Poland", "Romania", "Hungary", "Colombia", "Venezuela", "South Africa",
-  "Indonesia", "South Korea", "Netherlands", "Norway",
+  "Indonesia", "South Korea", "Netherlands", "Norway", "Belgium",
+  "Costa Rica", "Latvia", "Uganda", "Uzbekistan",
 ];
 for (const f of fighters) {
   for (const k of required) {
@@ -75,8 +76,8 @@ for (const f of fighters) {
   if (f.wins + f.losses + f.draws < 5) fail(`${f.name}: suspiciously few bouts`);
 }
 
-if (fighters.length < 250)
-  fail(`roster has ${fighters.length} fighters, expected at least 250 after the v3 expansion`);
+if (fighters.length < 390)
+  fail(`roster has ${fighters.length} fighters, expected at least 390 after the v5 expansion`);
 
 for (const f of fights) {
   for (const k of ["name", "year", "fighterA", "fighterB", "result", "venue", "city", "country", "lat", "lon", "significance"]) {
@@ -128,16 +129,19 @@ writeFileSync(
 // pushed new fighters into the Prestige top 50, and v3.1 added timelines
 // for every one of them without removing any of the original fifty, so
 // the set held 62 fighters; v4.1 added Frazier, Tyson and Leonard to
-// close the famous gaps in the rivalry web, so it now holds 65. The
+// close the famous gaps in the rivalry web, so it held 65; v5 added
+// timelines for Halmich, Serrano, Koseki, Torres and Narvaez, plus
+// Shields and McCallum, whom the bigger roster pushed into the top 50,
+// so it now holds 72. The
 // checks here are: the set holds
-// exactly 65 fighters, every fighter in the current Prestige top 50 has
+// exactly 72 fighters, every fighter in the current Prestige top 50 has
 // a timeline (Prestige computed with the same formula as
 // src/lib/derived.ts), every timeline fighter exists in the roster, and
 // every timeline is internally sound (fields, chronology, years inside
 // the career, and W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-if (Object.keys(bouts).length !== 65)
-  fail(`bouts: expected 65 timeline fighters, found ${Object.keys(bouts).length}`);
+if (Object.keys(bouts).length !== 72)
+  fail(`bouts: expected 72 timeline fighters, found ${Object.keys(bouts).length}`);
 const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
 const prestigeOf = (f) => {
   const totalBouts = f.wins + f.losses + f.draws;

@@ -148,7 +148,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The roster (expanded in v3)</h4>
+        <h4 className="poster-title text-lg text-gold">The roster (expanded in v3 and v5)</h4>
         <p className="mt-1">
           Version 3 grew the roster from 147 to 268 fighters. The additions fill the gaps the first
           roster admitted to: champions a division at a time rather than only the stars, a women's
@@ -158,6 +158,18 @@ export function Methodology() {
           minimumweight from Bangkok and a heavyweight from Brooklyn are scored by identical math.
           Records for the less documented champions are the conservative, widely published figures;
           where sources argue, the lower key numbers were preferred over the flattering ones.
+        </p>
+        <p className="mt-1">
+          Version 5 grew the roster again, from 268 to 406 fighters, and the headline is the women's
+          roster: 18 to 48, with the pioneers (Jane Couch, Mia St. John, Regina Halmich and her 28
+          flyweight title defenses), the great Mexican champions (Ana Maria Torres, Mariana Juarez,
+          Jackie Nava), Japan's long-reigning Momo Koseki and Naoko Fujioka, and the current era in
+          depth (Christina Hammer, Delfine Persoon, Chantelle Cameron, Jessica McCaskill, Natasha
+          Jonas, Dina Thorslund, Yokasta Valle). The men's additions run from Ron Lyle and the
+          eighties heavyweight titleholders to a full cruiserweight division and the lighter
+          weights' missing champions, and five new countries (Belgium, Costa Rica, Latvia, Uganda,
+          Uzbekistan) take the map to 47 nations. Seven fighters gained career timelines, among them
+          Halmich, Amanda Serrano and Omar Narvaez, so 72 fighters now carry one.
         </p>
       </section>
 
@@ -188,9 +200,10 @@ export function Methodology() {
           from the 1978 Ken Norton fight instead. Third, the vacancy after Lennox Lewis retired in
           2004: the chain recognizes Wladimir Klitschko from his 2009 stoppage of Ruslan Chagaev,
           where some lists wait for the 2013 Alexander Povetkin win. Reasonable lists differ at
-          exactly these points; the chain says which side it took and why. Five holders (Braddock,
-          Leon and Michael Spinks, Buster Douglas, and Shannon Briggs) are not among the 268 roster
-          fighters and appear as plain nodes. The validator checks the chain mechanically on every
+          exactly these points; the chain says which side it took and why. Three holders (Braddock,
+          Leon Spinks, and Shannon Briggs) are not among the 406 roster
+          fighters and appear as plain nodes; Michael Spinks and Buster Douglas, plain nodes when
+          this view shipped in v4, joined the roster in v5. The validator checks the chain mechanically on every
           build: every non-vacancy link must name the previous holder as the man beaten, and the
           years must never run backwards.
         </p>
@@ -199,7 +212,7 @@ export function Methodology() {
       <section>
         <h4 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h4>
         <p className="mt-1">
-          The Rivalries view is derived, not written: it is computed at load from the 65 career
+          The Rivalries view is derived, not written: it is computed at load from the 72 career
           timelines. A meeting appears only when the fight is in at least one man's key-bout
           timeline and the opponent also carries a timeline, so the web shows famous meetings, not
           complete records; two men who really fought are absent if the fight made neither

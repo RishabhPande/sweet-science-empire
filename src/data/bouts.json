@@ -809,5 +809,86 @@
   {"year": 1989, "opponent": "Roberto Duran", "result": "W", "method": "UD", "rounds": 12, "note": "Won the third Duran fight, a quiet affair in Las Vegas"},
   {"year": 1991, "opponent": "Terry Norris", "result": "L", "method": "UD", "rounds": 12, "note": "Outboxed by Norris at Madison Square Garden; announced his retirement in the ring"},
   {"year": 1997, "opponent": "Hector Camacho", "result": "L", "method": "TKO", "rounds": 5, "note": "Final bout: stopped in five in Atlantic City"}
+ ],
+ "Regina Halmich": [
+  {"year": 1994, "opponent": "Fienie Klee", "result": "W", "method": null, "rounds": null, "note": "Professional debut in Germany"},
+  {"year": 1995, "opponent": "Yvonne Trevino", "result": "L", "method": "TKO", "rounds": 4, "note": "First title shot; her only defeat"},
+  {"year": 1995, "opponent": "Kim Messer", "result": "W", "method": "SD", "rounds": 10, "note": "Won the WIBF flyweight title"},
+  {"year": 2004, "opponent": "Elena Reid", "result": "D", "method": null, "rounds": 10, "note": "Kept the title in a draw with the American challenger"},
+  {"year": 2005, "opponent": "Marylin Hernandez", "result": "W", "method": "UD", "rounds": 10},
+  {"year": 2005, "opponent": "Hollie Dunaway", "result": "W", "method": "UD", "rounds": 10},
+  {"year": 2005, "opponent": "Elena Reid", "result": "W", "method": null, "rounds": null, "note": "Won the rematch with Reid"},
+  {"year": 2006, "opponent": "Ria Ramnarine", "result": "W", "method": "TKO", "rounds": 6},
+  {"year": 2007, "opponent": "Reka Krempf", "result": "W", "method": "UD", "rounds": 10},
+  {"year": 2007, "opponent": "Hagar Finer", "result": "W", "method": "MD", "rounds": 10, "note": "Farewell fight: a record 46th title bout"}
+ ],
+ "Amanda Serrano": [
+  {"year": 2011, "opponent": "Kimberly Connor", "result": "W", "method": "TKO", "rounds": 2, "note": "Won the IBF super featherweight title"},
+  {"year": 2012, "opponent": "Frida Wallberg", "result": "L", "method": "UD", "rounds": 10, "note": "WBC title challenge in Sweden"},
+  {"year": 2014, "opponent": "Maria Maderna", "result": "W", "method": "TKO", "rounds": null, "note": "Won the WBO lightweight title in Argentina"},
+  {"year": 2016, "opponent": "Olivia Gerula", "result": "W", "method": null, "rounds": null, "note": "Won the WBO featherweight title"},
+  {"year": 2017, "opponent": "Yazmin Rivas", "result": "W", "method": "UD", "rounds": 10, "note": "Won the WBO bantamweight title"},
+  {"year": 2019, "opponent": "Heather Hardy", "result": "W", "method": "UD", "rounds": 10, "note": "Won the WBO featherweight title at Madison Square Garden"},
+  {"year": 2021, "opponent": "Daniela Bermudez", "result": "W", "method": "KO", "rounds": 9, "note": "Body shot finish in Puerto Rico"},
+  {"year": 2022, "opponent": "Katie Taylor", "result": "L", "method": "SD", "rounds": 10, "note": "Undisputed lightweight challenge at Madison Square Garden"},
+  {"year": 2023, "opponent": "Erika Cruz", "result": "W", "method": "UD", "rounds": 10, "note": "Became the undisputed featherweight champion"},
+  {"year": 2023, "opponent": "Danila Ramos", "result": "W", "method": "UD", "rounds": 12, "note": "Twelve three-minute rounds, a first for a women's title fight"},
+  {"year": 2024, "opponent": "Stevie Morgan", "result": "W", "method": "TKO", "rounds": 2},
+  {"year": 2024, "opponent": "Katie Taylor", "result": "L", "method": "UD", "rounds": 10, "note": "Rematch in Texas"},
+  {"year": 2025, "opponent": "Katie Taylor", "result": "L", "method": "MD", "rounds": 10, "note": "Trilogy fight at Madison Square Garden"}
+ ],
+ "Omar Narvaez": [
+  {"year": 2002, "opponent": "Adonis Rivas", "result": "W", "method": "UD", "rounds": 12, "note": "Won the WBO flyweight title"},
+  {"year": 2007, "opponent": "Brahim Asloum", "result": "W", "method": "UD", "rounds": 12, "note": "Title defense in France"},
+  {"year": 2010, "opponent": "Everth Briceno", "result": "W", "method": "UD", "rounds": 12, "note": "Won the WBO super flyweight title"},
+  {"year": 2011, "opponent": "Nonito Donaire", "result": "L", "method": "UD", "rounds": 12, "note": "Bantamweight title challenge in New York"},
+  {"year": 2014, "opponent": "Felipe Orucuta", "result": "W", "method": "MD", "rounds": 12},
+  {"year": 2014, "opponent": "Naoya Inoue", "result": "L", "method": "KO", "rounds": 2, "note": "Lost the super flyweight title in Tokyo"},
+  {"year": 2018, "opponent": "Zolani Tete", "result": "L", "method": "UD", "rounds": 12, "note": "Bantamweight title challenge in Belfast at 42"}
+ ],
+ "Momo Koseki": [
+  {"year": 2007, "opponent": "Winyu Paradorngym", "result": "L", "method": "UD", "rounds": 10, "note": "First title shot, in Thailand"},
+  {"year": 2008, "opponent": "Winyu Paradorngym", "result": "W", "method": "KO", "rounds": 2, "note": "Won the WBC atomweight title in the rematch"},
+  {"year": 2014, "opponent": "Denise Castle", "result": "W", "method": "TKO", "rounds": 8, "note": "Fourteenth defense, passing Yoko Gushiken's Japanese record"},
+  {"year": 2015, "opponent": "Ayaka Miyao", "result": "W", "method": "UD", "rounds": 10, "note": "Unified the WBA and WBC atomweight titles"},
+  {"year": 2016, "opponent": "Chie Higano", "result": "W", "method": "TKO", "rounds": 4},
+  {"year": 2017, "opponent": "Yuko Kuroki", "result": "W", "method": "UD", "rounds": 10, "note": "Won the WBC minimumweight title in her final fight"}
+ ],
+ "Ana Maria Torres": [
+  {"year": 1999, "opponent": "Mariana Juarez", "result": "W", "method": "SD", "rounds": 4, "note": "Professional debut"},
+  {"year": 2006, "opponent": "Kwang Ok Kim", "result": "L", "method": "SD", "rounds": 10, "note": "First title shot, in North Korea"},
+  {"year": 2006, "opponent": "Mayela Perez", "result": "W", "method": "TKO", "rounds": 6, "note": "Won the interim WBC super flyweight title"},
+  {"year": 2008, "opponent": "Esmeralda Moreno", "result": "W", "method": "UD", "rounds": 10, "note": "Interim title win; later elevated to full champion"},
+  {"year": 2011, "opponent": "Jackie Nava", "result": "D", "method": null, "rounds": 10, "note": "First meeting with Nava ended level"},
+  {"year": 2011, "opponent": "Jackie Nava", "result": "W", "method": "UD", "rounds": 10, "note": "Won the first women's Diamond belt in the rematch"},
+  {"year": 2012, "opponent": "Maria Andrea Miranda", "result": "W", "method": "RTD", "rounds": 4, "note": "Final fight: one last title defense"}
+ ],
+ "Claressa Shields": [
+  {"year": 2016, "opponent": "Franchon Crews-Dezurn", "result": "W", "method": "UD", "rounds": 4, "note": "Professional debut in Las Vegas, months after her second Olympic gold"},
+  {"year": 2017, "opponent": "Szilvia Szabados", "result": "W", "method": "TKO", "rounds": 4},
+  {"year": 2017, "opponent": "Nikki Adler", "result": "W", "method": "TKO", "rounds": 5, "note": "Won the WBC and IBF super middleweight titles"},
+  {"year": 2018, "opponent": "Hanna Gabriels", "result": "W", "method": "UD", "rounds": 10, "note": "Down in the first round, then swept the cards for two middleweight belts"},
+  {"year": 2018, "opponent": "Femke Hermans", "result": "W", "method": "UD", "rounds": 10},
+  {"year": 2019, "opponent": "Christina Hammer", "result": "W", "method": "UD", "rounds": 10, "note": "Became the undisputed middleweight champion"},
+  {"year": 2020, "opponent": "Ivana Habazin", "result": "W", "method": "UD", "rounds": 10, "note": "Won titles in a second division, at super welterweight"},
+  {"year": 2021, "opponent": "Marie-Eve Dicaire", "result": "W", "method": "UD", "rounds": 10, "note": "Undisputed champion in a second division"},
+  {"year": 2022, "opponent": "Savannah Marshall", "result": "W", "method": "UD", "rounds": 10, "note": "Won the rivalry fight in London to reunify the middleweight crown"},
+  {"year": 2024, "opponent": "Vanessa Lepage-Joanisse", "result": "W", "method": "TKO", "rounds": 2, "note": "Won a heavyweight title in Detroit"},
+  {"year": 2025, "opponent": "Danielle Perkins", "result": "W", "method": "UD", "rounds": 10, "note": "Undisputed heavyweight champion in her hometown of Flint"}
+ ],
+ "Mike McCallum": [
+  {"year": 1984, "opponent": "Sean Mannion", "result": "W", "method": "UD", "rounds": 15, "note": "Won the WBA super welterweight title"},
+  {"year": 1986, "opponent": "Julian Jackson", "result": "W", "method": "TKO", "rounds": 2, "note": "Survived the Hawk's early storm and stopped him in the second"},
+  {"year": 1987, "opponent": "Milton McCrory", "result": "W", "method": "TKO", "rounds": 10},
+  {"year": 1987, "opponent": "Donald Curry", "result": "W", "method": "KO", "rounds": 5, "note": "One left hook, one of the great single-punch finishes"},
+  {"year": 1988, "opponent": "Sumbu Kalambay", "result": "L", "method": "UD", "rounds": 12, "note": "Outpointed in Italy in his first middleweight title shot"},
+  {"year": 1989, "opponent": "Herol Graham", "result": "W", "method": "SD", "rounds": 12, "note": "Won the WBA middleweight title in London"},
+  {"year": 1990, "opponent": "Michael Watson", "result": "W", "method": "KO", "rounds": 11, "note": "Body punching broke Watson down late"},
+  {"year": 1991, "opponent": "James Toney", "result": "D", "method": null, "rounds": 12, "note": "Classic first meeting with Toney ended level"},
+  {"year": 1992, "opponent": "James Toney", "result": "L", "method": "MD", "rounds": 12, "note": "Lost the Toney rematch by a whisker"},
+  {"year": 1994, "opponent": "Jeff Harding", "result": "W", "method": "UD", "rounds": 12, "note": "Won the WBC light heavyweight title at 37"},
+  {"year": 1995, "opponent": "Fabrice Tiozzo", "result": "L", "method": "UD", "rounds": 12, "note": "Lost the light heavyweight title in France"},
+  {"year": 1996, "opponent": "Roy Jones Jr.", "result": "L", "method": "UD", "rounds": 12},
+  {"year": 1997, "opponent": "James Toney", "result": "L", "method": "UD", "rounds": 12, "note": "Third Toney fight, up at cruiserweight, in his final year"}
  ]
 }
