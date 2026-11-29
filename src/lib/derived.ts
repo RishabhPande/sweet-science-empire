@@ -2,6 +2,7 @@ import fightersRaw from "../data/fighters.json";
 import fightsRaw from "../data/fights.json";
 import gymsRaw from "../data/gyms.json";
 import boutsRaw from "../data/bouts.json";
+import funFactsRaw from "../data/funfacts.json";
 
 export interface Fighter {
   name: string;
@@ -80,6 +81,24 @@ export interface Bout {
 export const BOUTS = boutsRaw as Record<string, Bout[]>;
 
 export const boutsFor = (name: string): Bout[] | undefined => BOUTS[name];
+
+/* --------------------------- fun facts ---------------------------- */
+/* Fun facts (v5.1) exist for the 25 highest Prestige fighters only.   */
+/* Each entry is an ordered list written to a fixed structure: the     */
+/* first three facts are career facts (signature achievements,         */
+/* records, defining fights) and the rest are lesser-known material    */
+/* for fans (personal history, quirks, unusual bouts, life outside     */
+/* the ring). Every fact comes from Wikipedia, Wikidata, or widely     */
+/* published reporting; stories that are legend rather than record     */
+/* are phrased as legend. The validator checks that every Prestige     */
+/* top 25 fighter has an entry of at least 15 facts.                   */
+
+export const FUN_FACTS = funFactsRaw as Record<string, string[]>;
+
+export const funFactsFor = (name: string): string[] | undefined => FUN_FACTS[name];
+
+/** The career facts are always the first three entries. */
+export const CAREER_FACT_COUNT = 3;
 
 /* ------------------------------------------------------------------ */
 /* Derived "epic" attributes.                                          */

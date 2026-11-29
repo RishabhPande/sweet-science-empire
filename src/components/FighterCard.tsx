@@ -1,11 +1,13 @@
 import { useState } from "react";
 import {
   Bout,
+  CAREER_FACT_COUNT,
   DERIVED,
   Fighter,
   RatingMode,
   boutsFor,
   cohortOf,
+  funFactsFor,
   ratingsFor,
 } from "../lib/derived";
 
@@ -63,6 +65,7 @@ export default function FighterCard({
   const r = ratingsFor(fighter.name, mode);
   const cohort = cohortOf(fighter);
   const timeline = boutsFor(fighter.name);
+  const funFacts = funFactsFor(fighter.name);
   const record = `${fighter.wins}-${fighter.losses}-${fighter.draws}`;
   return (
     <div className="border border-line bg-card p-5 shadow-2xl">
@@ -193,6 +196,41 @@ export default function FighterCard({
               </li>
             ))}
           </ol>
+        </div>
+      )}
+
+      {funFacts && (
+        <div className="mt-5 border-t border-line pt-4">
+          <h4 className="poster-title text-base text-gold">Fun facts</h4>
+          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">
+            The career first, then the stories fans trade
+          </p>
+          <div className="mt-3">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-goldbright">
+              Career
+            </div>
+            <ul className="mt-1.5 space-y-1.5">
+              {funFacts.slice(0, CAREER_FACT_COUNT).map((fact, i) => (
+                <li key={i} className="flex gap-2 text-sm leading-relaxed text-bone">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-faded">
+              Did you know
+            </div>
+            <ul className="mt-1.5 space-y-1.5">
+              {funFacts.slice(CAREER_FACT_COUNT).map((fact, i) => (
+                <li key={i} className="flex gap-2 text-sm leading-relaxed text-bone/85">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 

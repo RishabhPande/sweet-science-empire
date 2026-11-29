@@ -51,6 +51,10 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **Seven new timelines**: Regina Halmich, Amanda Serrano, Momo Koseki, Ana Maria Torres and Omar Narvaez (27 title defenses across two divisions) carry key-bout timelines, and so do Claressa Shields and Mike McCallum, whom the bigger roster's named-win web pushed into the Prestige top 50. The set now holds 72 timelines and 748 key bouts, and the rivalry web derived from them grows to 69 rivalries, 96 meetings and 52 fighters: McCallum vs Toney and McCallum vs Curry join the web, as does Narvaez vs Inoue.
 - **Lineage completions**: Michael Spinks and Buster Douglas were plain nodes in the Lineage view, holders with no roster entry. Both are full roster fighters now, so only Braddock, Leon Spinks and Shannon Briggs remain outside.
 
+## What is new in v5.1
+
+- **Fun facts for the Prestige top 25**: a new data file (`src/data/funfacts.json`) and a Fun Facts section on the fighter card, covering exactly the 25 highest Prestige fighters in the roster (Armstrong, Chavez and Louis at the top; Halmich, Narvaez and Wonjongkam carrying the lighter weights and the women's roster). Each fighter gets at least 15 facts in a fixed order: the first three are career facts (signature achievements, records, defining fights), and the rest are the lesser-known material fans trade, from Armstrong's poetry books and Pep's plane crash to Ottke's two apprenticeships and Wonjongkam's Muay Thai start. 441 facts in total. The validator checks the coverage mechanically: every Prestige top 25 fighter must have an entry of at least 15 facts, and no fact may slip in an em-dash or en-dash.
+
 ## The derived ratings, in short
 
 The full formulas are in the app under Methodology. The short version:
@@ -74,6 +78,7 @@ Ratings run 1 to 99 and are estimates for exploration and fun. The recorded numb
 - **Olympic results** and public **Ring and TBRB rankings** are planned additions.
 - **CompuBox** punch stats exist only for televised fights, so they are planned as a clearly labeled subset for big fights, never blended into career numbers.
 - **The live schedule and results** (v4.1) are compiled from ESPN's boxing schedule, The Ring, BoxingScene and the broadcasters' own listings (DAZN, Netflix, Prime Video, TNT, ESPN), refreshed daily and subject to change.
+- **The fun facts** (v5.1) are drawn from the same open backbone, Wikipedia and Wikidata, plus widely published reporting (Hall of Fame citations, The Ring, national broadcaster profiles). Every fact is one that a published source states outright; where a famous story is legend rather than record, the fact says so instead of presenting it as settled history.
 - **BoxRec** is not scraped. Its terms forbid it, and this project stays on the right side of that line even though it is the deepest database in the sport.
 
 ## Run it

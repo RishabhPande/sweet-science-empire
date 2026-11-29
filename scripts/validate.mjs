@@ -12,6 +12,7 @@ const fighters = JSON.parse(readFileSync(join(root, "src/data/fighters.json"), "
 const fights = JSON.parse(readFileSync(join(root, "src/data/fights.json"), "utf8"));
 const gyms = JSON.parse(readFileSync(join(root, "src/data/gyms.json"), "utf8"));
 const bouts = JSON.parse(readFileSync(join(root, "src/data/bouts.json"), "utf8"));
+const funfacts = JSON.parse(readFileSync(join(root, "src/data/funfacts.json"), "utf8"));
 const lineage = JSON.parse(readFileSync(join(root, "src/data/lineage.json"), "utf8"));
 const upcoming = JSON.parse(readFileSync(join(root, "src/data/upcoming.json"), "utf8"));
 const recent = JSON.parse(readFileSync(join(root, "src/data/recent.json"), "utf8"));
@@ -161,6 +162,38 @@ const top50Names = [...fighters]
   .map((f) => f.name);
 for (const name of top50Names) {
   if (!(name in bouts)) fail(`bouts: top 50 Prestige fighter ${name} has no timeline`);
+}
+
+// Fun facts (v5.1). Coverage is exactly the Prestige top 25 (same formula
+// and stable sort as topByPrestige in src/lib/derived.ts): every one of
+// those fighters must have an entry, every entry must belong to a roster
+// fighter, each entry must hold at least 15 facts (the first three are
+// the career facts, the rest lesser-known material), and no fact may
+// carry an em-dash or en-dash.
+const top25Names = [...fighters]
+  .sort((a, b) => prestigeOf(b) - prestigeOf(a))
+  .slice(0, 25)
+  .map((f) => f.name);
+let funFactCount = 0;
+for (const name of top25Names) {
+  if (!(name in funfacts))
+    fail(`funfacts: top 25 Prestige fighter ${name} has no fun facts entry`);
+}
+for (const [name, facts] of Object.entries(funfacts)) {
+  if (!byFighterName.has(name)) fail(`funfacts: ${name} is not a fighter in the dataset`);
+  if (!Array.isArray(facts)) {
+    fail(`funfacts: ${name}: entry is not a list`);
+    continue;
+  }
+  if (facts.length < 15)
+    fail(`funfacts: ${name} has ${facts.length} facts, expected at least 15`);
+  for (const fact of facts) {
+    funFactCount++;
+    if (typeof fact !== "string" || fact.trim().length === 0)
+      fail(`funfacts: ${name}: empty or non-string fact`);
+    else if (/[—–]/.test(fact))
+      fail(`funfacts: ${name}: fact contains an em-dash or en-dash: ${fact.slice(0, 60)}...`);
+  }
 }
 for (const name of Object.keys(bouts)) {
   if (!byFighterName.has(name)) fail(`bouts: ${name} is not a fighter in the dataset`);
@@ -338,7 +371,7 @@ if (Array.isArray(recent.fights)) {
 }
 
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);
