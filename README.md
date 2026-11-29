@@ -61,6 +61,19 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **24 new nations**: the map grows from 47 to 71 countries, adding Spain, Greece, Turkey, Finland, Croatia, Bulgaria, the Czech Republic, Montenegro, Kyrgyzstan, Mongolia, India, Pakistan, Israel, Senegal, Cameroon, Zimbabwe, Malawi, Kenya, Guyana, the Bahamas, Trinidad and Tobago, the Dominican Republic, Peru and Uruguay.
 - **Six new career timelines**: the bigger roster pushed Gabriel Elorde, Veeraphol Sahaprom, Vitali Klitschko and Cecilia Braekhus into the Prestige top 50, and Fritzie Zivic and Maxie Rosenbloom arrived already belonging there; all six gained timelines built from their published record tables, so 78 fighters now carry one and the key bout count rises to 831. The expansion also exposed a swapped pair of entries in Sandy Saddler's timeline (his two Elorde fights had each other's years and results); both are corrected to match the published record. Canelo Alvarez and Maxie Rosenbloom climbed into the Prestige top 25 on the strength of the new roster, so both gain fun facts entries, and the file now holds 475 facts for 27 fighters.
 
+## What is new in v7.1
+
+- Fun Facts gets its own page in the main menu: a poster framed random fact on every visit, an
+  Another fact button, a counter, and a browse by fighter grid covering all 28 fighters and 494
+  facts, each opening the full list or the fighter card.
+- A gold Facts marker now sits next to the name of every fighter who has fun facts, in the
+  Explorer table, the GOAT Index, the Wonders list, the map country panels and the fighter card
+  itself, so the story carriers are easy to spot.
+- The landing page deals one random fact up front as a taste of the page.
+- Polish pass: a gold ruled sticky header, a soft fade as views change and facts swap, lift and
+  shadow hovers on cards, gold scrollbar and selection accents, visible keyboard focus rings, and
+  reduced motion support. No new dependencies.
+
 ## What is new in v7
 
 - **Roster expansion to 774 fighters, built for the small nations**: 121 additions, and this time the map comes first. 27 countries appear for the first time: Albania, Angola, Belize, Bolivia, Bosnia and Herzegovina, Egypt, Guatemala, Iraq, Laos, Libya, Lithuania, Malaysia, Malta, Monaco, Morocco, Namibia, Nepal, Paraguay, Serbia, Sierra Leone, Slovenia, Syria, Tajikistan, Tanzania, Tunisia, Vietnam and Zambia. The new flags bring their national heroes with them: Verno Phillips, the world champion from Belize City; Taoufik Belbouli, who held the WBA cruiserweight title for Tunisia; Lottie Mwale and Felix Bwalya for Zambia; Julius Indongo and Paulus Moses for Namibia; Jan Zaveck, Slovenia's IBF welterweight champion; Nguyen Thi Thu Nhi, the first Vietnamese boxer to win a world title; and Sara Bailey, who claimed the WBA light flyweight title in her fourth professional fight.

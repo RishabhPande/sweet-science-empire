@@ -15,6 +15,8 @@ import Rivalries from "./components/Rivalries";
 import Upcoming from "./components/Upcoming";
 import Results from "./components/Results";
 import Wonders from "./components/Wonders";
+import FunFacts from "./components/FunFacts";
+import FactBadge from "./components/FactBadge";
 import { Methodology, Sources } from "./components/InfoPages";
 import {
   FIGHTERS,
@@ -28,6 +30,7 @@ import {
 type View =
   | "map"
   | "explorer"
+  | "funfacts"
   | "simulator"
   | "tournament"
   | "dreamcard"
@@ -47,6 +50,7 @@ type View =
 const NAV: { key: View; label: string }[] = [
   { key: "map", label: "Map" },
   { key: "explorer", label: "Explorer" },
+  { key: "funfacts", label: "Fun Facts" },
   { key: "simulator", label: "Simulator" },
   { key: "tournament", label: "Tournament" },
   { key: "dreamcard", label: "Dream Card" },
@@ -101,9 +105,12 @@ export default function App() {
 
   return (
     <div className="grain min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-night/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-gold/25 bg-night/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
-          <button onClick={() => setView("map")} className="poster-title text-xl text-bone">
+          <button
+            onClick={() => setView("map")}
+            className="poster-title text-xl text-bone transition-colors hover:text-goldbright"
+          >
             Sweet Science <span className="text-crimson">Empire</span>
           </button>
           <nav className="flex flex-wrap gap-1">
@@ -111,8 +118,8 @@ export default function App() {
               <button
                 key={n.key}
                 onClick={() => setView(n.key)}
-                className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest ${
-                  view === n.key ? "bg-gold font-bold text-night" : "text-faded hover:text-gold"
+                className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors ${
+                  view === n.key ? "bg-gold font-bold text-night" : "text-faded hover:bg-coal hover:text-gold"
                 }`}
               >
                 {n.label}
@@ -122,7 +129,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
         {view === "map" && (
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +137,7 @@ export default function App() {
                 <button
                   key={l.key}
                   onClick={() => setLensKey(l.key)}
-                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider ${
+                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                     lensKey === l.key
                       ? "border-gold bg-gold font-bold text-night"
                       : "border-line text-faded hover:border-gold hover:text-gold"
@@ -171,7 +178,7 @@ export default function App() {
                         <li key={r.country}>
                           <button
                             onClick={() => setCountry(r.country)}
-                            className="flex w-full items-baseline justify-between py-1.5 text-left hover:text-gold"
+                            className="flex w-full items-baseline justify-between py-1.5 text-left transition-colors hover:text-gold"
                           >
                             <span>
                               <span className="mr-2 font-mono text-xs text-crimson">{i + 1}</span>
@@ -201,9 +208,12 @@ export default function App() {
                         <li key={f.name}>
                           <button
                             onClick={() => setSelected(f)}
-                            className="flex w-full items-baseline justify-between py-1.5 text-left hover:text-gold"
+                            className="flex w-full items-baseline justify-between py-1.5 text-left transition-colors hover:text-gold"
                           >
-                            <span className="font-semibold">{f.name}</span>
+                            <span className="font-semibold">
+                              {f.name}
+                              <FactBadge name={f.name} />
+                            </span>
                             <span className="font-mono text-xs text-faded">
                               {f.wins}-{f.losses}-{f.draws} · {f.division}
                             </span>
@@ -233,6 +243,8 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {view === "funfacts" && <FunFacts onSelect={setSelected} />}
 
         {view === "simulator" && <Simulator preset={simPreset} />}
 
@@ -268,7 +280,10 @@ export default function App() {
               {[...FIGHTS]
                 .sort((a, b) => b.year - a.year)
                 .map((f) => (
-                  <article key={f.name} className="border border-line bg-card p-4">
+                  <article
+                    key={f.name}
+                    className="border border-line bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
+                  >
                     <div className="flex items-baseline justify-between">
                       <span className="poster-title text-2xl text-gold">{f.year}</span>
                       <span className="font-mono text-[11px] uppercase tracking-widest text-crimson">
@@ -298,7 +313,8 @@ export default function App() {
           view === "advisors" ||
           view === "goat" ||
           view === "lineage" ||
-          view === "rivalries") &&
+          view === "rivalries" ||
+          view === "funfacts") &&
           selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
             <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />

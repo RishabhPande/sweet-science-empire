@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
 import { DERIVED, FIGHTERS, Fighter, RatingMode, ratingsFor } from "../lib/derived";
+import FactBadge from "./FactBadge";
 
 const statsFor = (mode: RatingMode): { key: string; label: string; get: (f: Fighter) => number }[] => [
   { key: "wins", label: "Wins", get: (f) => f.wins },
@@ -228,10 +229,11 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
                 <tr
                   key={f.name}
                   onClick={() => onSelect(f)}
-                  className="cursor-pointer border-t border-line hover:bg-card"
+                  className="cursor-pointer border-t border-line transition-colors hover:bg-card"
                 >
                   <td className="px-3 py-2 font-semibold text-bone">
                     {f.name}
+                    <FactBadge name={f.name} />
                     <span className="ml-2 font-mono text-[10px] uppercase text-faded">{f.division}</span>
                   </td>
                   <td className="px-3 py-2 font-mono text-faded">

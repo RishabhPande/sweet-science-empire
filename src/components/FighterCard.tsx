@@ -10,6 +10,7 @@ import {
   funFactsFor,
   ratingsFor,
 } from "../lib/derived";
+import FactBadge from "./FactBadge";
 
 function Bar({ label, value, color }: { label: string; value: number; color: string }) {
   return (
@@ -74,7 +75,10 @@ export default function FighterCard({
           <div className="font-mono text-[11px] uppercase tracking-widest text-gold">
             {fighter.division} · {fighter.country} · {fighter.stance}
           </div>
-          <h3 className="poster-title mt-1 text-3xl text-bone">{fighter.name}</h3>
+          <h3 className="poster-title mt-1 text-3xl text-bone">
+            {fighter.name}
+            <FactBadge name={fighter.name} />
+          </h3>
           {fighter.nickname && (
             <div className="mt-0.5 text-sm italic text-faded">"{fighter.nickname}"</div>
           )}
@@ -236,7 +240,7 @@ export default function FighterCard({
 
       <button
         onClick={() => onSimulate(fighter)}
-        className="mt-5 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood hover:bg-crimson hover:text-white"
+        className="mt-5 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood transition-colors hover:bg-crimson hover:text-white"
       >
         Send to the Simulator
       </button>

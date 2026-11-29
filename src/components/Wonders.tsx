@@ -1,4 +1,5 @@
 import { DERIVED, Fighter, immortalBoxers, legendaryFights } from "../lib/derived";
+import FactBadge from "./FactBadge";
 
 export default function Wonders({ onSelect }: { onSelect: (f: Fighter) => void }) {
   const boxers = immortalBoxers();
@@ -19,11 +20,14 @@ export default function Wonders({ onSelect }: { onSelect: (f: Fighter) => void }
                 <li key={f.name}>
                   <button
                     onClick={() => onSelect(f)}
-                    className="flex w-full items-center gap-4 border border-line bg-card p-4 text-left hover:border-gold"
+                    className="flex w-full items-center gap-4 border border-line bg-card p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
                   >
                     <span className="poster-title text-3xl text-crimson">{i + 1}</span>
                     <span>
-                      <span className="block text-lg font-bold">{f.name}</span>
+                      <span className="block text-lg font-bold">
+                        {f.name}
+                        <FactBadge name={f.name} />
+                      </span>
                       <span className="block font-mono text-xs text-faded">
                         {f.wins}-{f.losses}-{f.draws}, {f.kos} KOs · {f.titleDefenses} title defenses ·{" "}
                         {f.division} · prestige {d.prestige}

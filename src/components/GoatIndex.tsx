@@ -7,6 +7,7 @@ import {
   RatingMode,
   goatRanking,
 } from "../lib/derived";
+import FactBadge from "./FactBadge";
 
 export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void }) {
   const [mode, setMode] = useState<RatingMode>("raw");
@@ -138,11 +139,12 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
                     <tr
                       key={r.fighter.name}
                       onClick={() => onSelect(r.fighter)}
-                      className="cursor-pointer border-t border-line hover:bg-card"
+                      className="cursor-pointer border-t border-line transition-colors hover:bg-card"
                     >
                       <td className="px-3 py-2 font-mono font-bold text-crimson">{rank}</td>
                       <td className="px-3 py-2">
                         <span className="font-semibold text-bone">{r.fighter.name}</span>
+                        <FactBadge name={r.fighter.name} />
                         <span className="ml-2 font-mono text-[10px] uppercase text-faded">
                           {r.fighter.division} · {r.fighter.country}
                         </span>

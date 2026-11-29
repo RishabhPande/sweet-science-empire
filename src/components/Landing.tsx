@@ -1,8 +1,15 @@
-import { BOUTS, FIGHTERS, FIGHTS, GYMS } from "../lib/derived";
+import { useMemo } from "react";
+import { BOUTS, FIGHTERS, FIGHTS, FUN_FACTS, GYMS } from "../lib/derived";
 
 export default function Landing({ onEnter }: { onEnter: () => void }) {
   const totalKOs = FIGHTERS.reduce((s, f) => s + f.kos, 0);
   const totalDefenses = FIGHTERS.reduce((s, f) => s + f.titleDefenses, 0);
+  const factCount = Object.values(FUN_FACTS).reduce((s, facts) => s + facts.length, 0);
+  const teaser = useMemo(() => {
+    const entries = Object.entries(FUN_FACTS);
+    const [name, facts] = entries[Math.floor(Math.random() * entries.length)];
+    return { name, fact: facts[Math.floor(Math.random() * facts.length)] };
+  }, []);
   return (
     <div className="flex min-h-screen flex-col">
       <div
@@ -30,6 +37,17 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
         >
           Enter the empire
         </button>
+
+        <figure className="poster-frame fact-swap mt-12 max-w-2xl bg-night/60 p-5 text-left md:p-6">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-crimson">
+            A taste of the Fun Facts page
+          </div>
+          <blockquote className="mt-2 text-base leading-relaxed text-bone/90">{teaser.fact}</blockquote>
+          <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-widest text-faded">
+            <span className="text-gold">{teaser.name}</span> · one of {factCount} facts waiting inside,
+            under Fun Facts in the menu
+          </figcaption>
+        </figure>
 
         <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-5">
           {[
