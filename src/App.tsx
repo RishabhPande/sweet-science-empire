@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import Landing from "./components/Landing";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import HomeBand, { HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import FighterProfile from "./components/FighterProfile";
@@ -29,11 +29,22 @@ import {
   Fighter,
   LENSES,
   LensKey,
+  VENUES,
   Venue,
   countryAggregates,
   fightPhotoFor,
   imageById,
 } from "./lib/derived";
+
+/* Deep links (v12): #/fighter/<slug> and #/venue/<slug>, where the
+   slug is the name lowercased with every run of non-alphanumerics
+   folded to a single hyphen. Shareable, and the back button walks
+   them because each profile or venue open pushes a hash entry. */
+const slugify = (s: string): string =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
 type View =
   | "map"
@@ -84,7 +95,6 @@ const NAV: { key: View; label: string }[] = [
 ];
 
 export default function App() {
-  const [entered, setEntered] = useState(false);
   const [view, setView] = useState<View>("map");
   const [lensKey, setLensKey] = useState<LensKey>("champions");
   const [selected, setSelected] = useState<Fighter | null>(null);
@@ -103,36 +113,75 @@ export default function App() {
     [country]
   );
 
-  if (!entered) {
-    return (
-      <div className="grain min-h-screen">
-        <Landing onEnter={() => setEntered(true)} />
-      </div>
-    );
-  }
+  /* Apply a deep link hash to state. Runs on first load and on every
+     hashchange, which is what makes the back button walk profiles
+     and venues. Idempotent: applying the hash for the fighter or
+     venue already on screen changes nothing. */
+  const applyHash = useCallback(() => {
+    const m = window.location.hash.match(/^#\/(fighter|venue)\/(.+)$/);
+    if (!m) return;
+    if (m[1] === "fighter") {
+      const f = FIGHTERS.find((x) => slugify(x.name) === m[2]);
+      if (f) {
+        setProfileFighter(f);
+        setSelected(null);
+        setView("profile");
+      }
+    } else {
+      const v = VENUES.find((x) => slugify(x.name) === m[2]);
+      if (v) {
+        setVenueFocus(v);
+        setView("venues");
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, [applyHash]);
+
+  const clearHash = () => {
+    if (window.location.hash) {
+      window.history.pushState(null, "", window.location.pathname + window.location.search);
+    }
+  };
+
+  const goView = (v: View) => {
+    setView(v);
+    clearHash();
+  };
 
   const goSimulate = (f: Fighter) => {
     setSimPreset({ a: f, b: null });
     setView("simulator");
+    clearHash();
   };
 
   const goSimulatePair = (a: Fighter, b: Fighter) => {
     setSimPreset({ a, b });
     setView("simulator");
+    clearHash();
   };
 
   // The full profile page (v10). List views route their fighter
   // clicks here; the map and Explorer keep the compact card in their
   // side panels, with a Full profile button on the card itself.
+  // Opening a profile or a venue also writes its deep link hash.
   const openProfile = (f: Fighter) => {
     setProfileFighter(f);
     setSelected(null);
     setView("profile");
+    const h = `#/fighter/${slugify(f.name)}`;
+    if (window.location.hash !== h) window.location.hash = h;
   };
 
   const openVenue = (v: Venue) => {
     setVenueFocus(v);
     setView("venues");
+    const h = `#/venue/${slugify(v.name)}`;
+    if (window.location.hash !== h) window.location.hash = h;
   };
 
   return (
@@ -140,7 +189,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-gold/25 bg-night/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
           <button
-            onClick={() => setView("map")}
+            onClick={() => goView("map")}
             className="poster-title text-xl text-bone transition-colors hover:text-goldbright"
           >
             Sweet Science <span className="text-crimson">Empire</span>
@@ -163,12 +212,12 @@ export default function App() {
             autoComplete="off"
             className="w-44 border border-line bg-coal px-3 py-1.5 font-mono text-[11px] text-bone placeholder:text-faded focus:border-gold sm:w-60"
           />
-          <nav className="flex flex-wrap gap-1">
+          <nav className="scroll-thin -mx-1 flex max-w-full flex-nowrap gap-1 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:pb-0">
             {NAV.map((n) => (
               <button
                 key={n.key}
-                onClick={() => setView(n.key)}
-                className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors ${
+                onClick={() => goView(n.key)}
+                className={`whitespace-nowrap px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors ${
                   view === n.key ? "bg-gold font-bold text-night" : "text-faded hover:bg-coal hover:text-gold"
                 }`}
               >
@@ -182,6 +231,15 @@ export default function App() {
       <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
         {view === "map" && (
           <div>
+            <HomeBand
+              onSearch={(q) => {
+                setSearchQuery(q);
+                goView("search");
+              }}
+              onOpenFighter={openProfile}
+              onOpenVenue={openVenue}
+              onNavigate={(p: HomePath) => goView(p)}
+            />
             <div className="flex flex-wrap items-center gap-2">
               {LENSES.map((l) => (
                 <button
