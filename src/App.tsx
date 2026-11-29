@@ -16,6 +16,8 @@ import Upcoming from "./components/Upcoming";
 import Results from "./components/Results";
 import Wonders from "./components/Wonders";
 import FunFacts from "./components/FunFacts";
+import Search from "./components/Search";
+import Venues from "./components/Venues";
 import FactBadge from "./components/FactBadge";
 import { Methodology, Sources } from "./components/InfoPages";
 import {
@@ -24,12 +26,15 @@ import {
   Fighter,
   LENSES,
   LensKey,
+  Venue,
   countryAggregates,
 } from "./lib/derived";
 
 type View =
   | "map"
   | "explorer"
+  | "search"
+  | "venues"
   | "funfacts"
   | "simulator"
   | "tournament"
@@ -50,6 +55,8 @@ type View =
 const NAV: { key: View; label: string }[] = [
   { key: "map", label: "Map" },
   { key: "explorer", label: "Explorer" },
+  { key: "search", label: "Search" },
+  { key: "venues", label: "Venues" },
   { key: "funfacts", label: "Fun Facts" },
   { key: "simulator", label: "Simulator" },
   { key: "tournament", label: "Tournament" },
@@ -77,6 +84,8 @@ export default function App() {
   const [year, setYear] = useState(1975);
   const [showHubs, setShowHubs] = useState(true);
   const [simPreset, setSimPreset] = useState<{ a: Fighter; b: Fighter | null } | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [venueFocus, setVenueFocus] = useState<Venue | null>(null);
 
   const lens = LENSES.find((l) => l.key === lensKey)!;
   const rankings = useMemo(() => countryAggregates(lens), [lens]);
@@ -113,6 +122,24 @@ export default function App() {
           >
             Sweet Science <span className="text-crimson">Empire</span>
           </button>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (view !== "search") setView("search");
+            }}
+            onFocus={() => {
+              if (view !== "search") setView("search");
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setSearchQuery("");
+            }}
+            placeholder="Search fighters, facts, venues"
+            aria-label="Search fighters, facts and venues"
+            autoComplete="off"
+            className="w-44 border border-line bg-coal px-3 py-1.5 font-mono text-[11px] text-bone placeholder:text-faded focus:border-gold sm:w-60"
+          />
           <nav className="flex flex-wrap gap-1">
             {NAV.map((n) => (
               <button
@@ -244,6 +271,26 @@ export default function App() {
           </div>
         )}
 
+        {view === "search" && (
+          <Search
+            query={searchQuery}
+            setQuery={setSearchQuery}
+            onSelect={setSelected}
+            onOpenVenue={(v) => {
+              setVenueFocus(v);
+              setView("venues");
+            }}
+          />
+        )}
+
+        {view === "venues" && (
+          <Venues
+            focus={venueFocus}
+            onConsumeFocus={() => setVenueFocus(null)}
+            onSelect={setSelected}
+          />
+        )}
+
         {view === "funfacts" && <FunFacts onSelect={setSelected} />}
 
         {view === "simulator" && <Simulator preset={simPreset} />}
@@ -314,7 +361,9 @@ export default function App() {
           view === "goat" ||
           view === "lineage" ||
           view === "rivalries" ||
-          view === "funfacts") &&
+          view === "funfacts" ||
+          view === "search" ||
+          view === "venues") &&
           selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
             <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} />

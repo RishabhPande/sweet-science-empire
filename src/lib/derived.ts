@@ -3,6 +3,7 @@ import fightsRaw from "../data/fights.json";
 import gymsRaw from "../data/gyms.json";
 import boutsRaw from "../data/bouts.json";
 import funFactsRaw from "../data/funfacts.json";
+import venuesRaw from "../data/venues.json";
 
 export interface Fighter {
   name: string;
@@ -54,6 +55,41 @@ export interface Gym {
 export const FIGHTERS = fightersRaw as Fighter[];
 export const FIGHTS = fightsRaw as Fight[];
 export const GYMS = gymsRaw as Gym[];
+
+/* ------------------------------ venues ---------------------------- */
+/* The 30 most storied rooms in boxing (v8). Every venue carries a    */
+/* Wikimedia Commons photograph with its photographer credit and      */
+/* license where Commons holds a usable free image; the few rooms     */
+/* with no usable Commons photo carry image: null and render a        */
+/* styled poster placeholder instead. Iconic fights are the nights    */
+/* each venue's own history is remembered by, checked against the     */
+/* venue and fight pages on Wikipedia.                                */
+
+export interface VenueFight {
+  year: number;
+  fighterA: string;
+  fighterB: string;
+  note: string;
+}
+
+export interface Venue {
+  name: string;
+  city: string;
+  country: string;
+  capacity: number;
+  opened: number;
+  closed: number | null;
+  note: string;
+  image: string | null;
+  imageCredit: string | null;
+  imageSource: string | null;
+  fights: VenueFight[];
+}
+
+export const VENUES = venuesRaw as Venue[];
+
+export const venueByName = (name: string): Venue | undefined =>
+  VENUES.find((v) => v.name === name);
 
 /* --------------------- career timeline bouts ---------------------- */
 /* Key bouts for the current top 50 by Prestige. The first timelines   */

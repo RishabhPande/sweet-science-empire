@@ -326,6 +326,11 @@ export function Sources() {
       status: "Used",
     },
     {
+      name: "Wikimedia Commons",
+      what: "The venue photographs on the Venues page, all freely licensed and credited to their photographers under each picture.",
+      status: "Used",
+    },
+    {
       name: "OpenBoxing and public record books",
       what: "Independent record listings used to sanity check totals for early era fighters.",
       status: "Used for checks",

@@ -16,6 +16,7 @@ const funfacts = JSON.parse(readFileSync(join(root, "src/data/funfacts.json"), "
 const lineage = JSON.parse(readFileSync(join(root, "src/data/lineage.json"), "utf8"));
 const upcoming = JSON.parse(readFileSync(join(root, "src/data/upcoming.json"), "utf8"));
 const recent = JSON.parse(readFileSync(join(root, "src/data/recent.json"), "utf8"));
+const venues = JSON.parse(readFileSync(join(root, "src/data/venues.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -380,8 +381,100 @@ if (Array.isArray(recent.fights)) {
   }
 }
 
+// Venues (v8). Exactly 30 rooms. Every venue carries its facts (city,
+// country, capacity, opened, closed), a significance note with no
+// em-dash or en-dash, and 2 to 4 iconic fights with a year and a
+// one-line note each. A venue either carries a complete Commons photo
+// set (image URL on upload.wikimedia.org or thumb.wikimedia.org, a
+// photographer credit naming a free license, and the Commons file
+// page) or carries all three as null and renders a poster placeholder.
+if (!Array.isArray(venues) || venues.length !== 30)
+  fail(`venues: expected exactly 30 venues, found ${Array.isArray(venues) ? venues.length : "none"}`);
+const venueNames = new Set();
+let venueFightCount = 0;
+let venuePhotoCount = 0;
+const FREE_LICENSE = /CC0|CC BY|public domain/i;
+for (const v of venues ?? []) {
+  const tag = `venues: ${v.name ?? "?"}`;
+  for (const k of ["name", "city", "country", "capacity", "opened", "closed", "note", "image", "imageCredit", "imageSource", "fights"]) {
+    if (!(k in v)) fail(`${tag}: missing field ${k}`);
+  }
+  if (venueNames.has(v.name)) fail(`${tag}: duplicate venue name`);
+  venueNames.add(v.name);
+  if (typeof v.city !== "string" || v.city.length === 0) fail(`${tag}: empty city`);
+  if (typeof v.country !== "string" || v.country.length === 0) fail(`${tag}: empty country`);
+  if (!Number.isInteger(v.capacity) || v.capacity < 500 || v.capacity > 150000)
+    fail(`${tag}: implausible capacity ${v.capacity}`);
+  if (!Number.isInteger(v.opened) || v.opened < 1800 || v.opened > 2026)
+    fail(`${tag}: implausible opened year ${v.opened}`);
+  if (v.closed !== null && (!Number.isInteger(v.closed) || v.closed < v.opened || v.closed > 2026))
+    fail(`${tag}: closed year ${v.closed} inconsistent with opened ${v.opened}`);
+  if (typeof v.note !== "string" || v.note.trim().length < 40)
+    fail(`${tag}: significance note missing or too short`);
+  else if (/[—–]/.test(v.note)) fail(`${tag}: note contains an em-dash or en-dash`);
+  const photoFields = [v.image, v.imageCredit, v.imageSource];
+  if (photoFields.every((x) => x === null)) {
+    // Pictureless venue: allowed, renders the poster placeholder.
+  } else if (photoFields.every((x) => typeof x === "string" && x.length > 0)) {
+    venuePhotoCount++;
+    if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(v.image))
+      fail(`${tag}: image is not a Wikimedia URL: ${v.image}`);
+    if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(v.imageSource))
+      fail(`${tag}: image source is not a Commons file page: ${v.imageSource}`);
+    if (!FREE_LICENSE.test(v.imageCredit))
+      fail(`${tag}: image credit names no free license: ${v.imageCredit}`);
+  } else {
+    fail(`${tag}: image, imageCredit and imageSource must be all set or all null`);
+  }
+  if (!Array.isArray(v.fights) || v.fights.length < 2 || v.fights.length > 4)
+    fail(`${tag}: has ${Array.isArray(v.fights) ? v.fights.length : "no"} iconic fights, expected 2 to 4`);
+  for (const f of v.fights ?? []) {
+    venueFightCount++;
+    for (const k of ["year", "fighterA", "fighterB", "note"]) {
+      if (!(k in f)) fail(`${tag}: iconic fight missing field ${k}`);
+    }
+    if (!Number.isInteger(f.year) || f.year < 1900 || f.year > 2026)
+      fail(`${tag}: iconic fight year ${f.year} out of range`);
+    if (Number.isInteger(f.year) && Number.isInteger(v.opened) && f.year < v.opened)
+      fail(`${tag}: iconic fight in ${f.year} predates the venue opening in ${v.opened}`);
+    if (Number.isInteger(f.year) && v.closed !== null && Number.isInteger(v.closed) && f.year > v.closed)
+      fail(`${tag}: iconic fight in ${f.year} is after the venue closed in ${v.closed}`);
+    if (typeof f.fighterA !== "string" || f.fighterA.length === 0)
+      fail(`${tag}: iconic fight has an empty fighterA`);
+    if (typeof f.fighterB !== "string" || f.fighterB.length === 0)
+      fail(`${tag}: iconic fight has an empty fighterB`);
+    if (typeof f.note !== "string" || f.note.trim().length < 20)
+      fail(`${tag}: iconic fight ${f.fighterA} vs ${f.fighterB} note missing or too short`);
+    else if (/[—–]/.test(f.note))
+      fail(`${tag}: iconic fight ${f.fighterA} vs ${f.fighterB} note contains an em-dash or en-dash`);
+  }
+}
+
+// Search integrity (v8). The Search view matches on fighter name,
+// nickname, country, division and birthplace, on fun fact text, and on
+// venue name, city, country and iconic-fight names. The fighter fields
+// are already required and non-nullable above; here we assert the text
+// fields are usable strings, every fun fact is searchable text, and
+// every venue is reachable by its name, city and country tokens.
+for (const f of fighters) {
+  for (const k of ["name", "nickname", "country", "division", "birthCity"]) {
+    if (typeof f[k] !== "string")
+      fail(`search: ${f.name ?? "?"}: field ${k} is not a string, search cannot index it`);
+  }
+}
+for (const [name, facts] of Object.entries(funfacts)) {
+  if (!Array.isArray(facts) || facts.some((x) => typeof x !== "string" || x.trim().length === 0))
+    fail(`search: fun facts for ${name} are not all searchable strings`);
+}
+for (const v of venues ?? []) {
+  for (const k of ["name", "city", "country"]) {
+    if (typeof v[k] !== "string" || v[k].trim().length === 0)
+      fail(`search: venue ${v.name ?? "?"}: field ${k} is empty, search cannot index it`);
+  }
+}
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights)`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);

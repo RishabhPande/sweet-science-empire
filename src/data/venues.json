@@ -1,0 +1,956 @@
+[
+ {
+  "name": "Madison Square Garden",
+  "city": "New York City",
+  "country": "United States",
+  "capacity": 20789,
+  "opened": 1968,
+  "closed": null,
+  "note": "The fourth building to carry the name and the one that became boxing's cathedral. The Garden has hosted more big fights than any room alive, from the first Ali and Frazier meeting to a heavyweight title changing hands in a seven-round sensation in 2019.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/1280px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg",
+  "imageCredit": "Photo by Ajay Suresh from New York, NY, USA, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg",
+  "fights": [
+   {
+    "year": 1971,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Joe Frazier",
+    "note": "The Fight of the Century: two unbeaten champions met for the first time, and Frazier floored Ali in the 15th round to take the decision."
+   },
+   {
+    "year": 1972,
+    "fighterA": "Roberto Duran",
+    "fighterB": "Ken Buchanan",
+    "note": "Duran ripped the lightweight crown from Buchanan in a bruising performance that announced the Hands of Stone era."
+   },
+   {
+    "year": 2019,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Andy Ruiz Jr.",
+    "note": "Ruiz, a late stand-in, dropped Joshua four times in the champion's American debut for one of the great heavyweight upsets."
+   }
+  ]
+ },
+ {
+  "name": "Wembley Stadium",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 90000,
+  "opened": 2007,
+  "closed": null,
+  "note": "The rebuilt national stadium became British boxing's biggest stage, setting post-war attendance records three times over as heavyweight boxing returned to football's grandest address.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/London_Wembley.jpg/1280px-London_Wembley.jpg",
+  "imageCredit": "Photo by Arne Müseler, CC BY-SA 3.0 de",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:London_Wembley.jpg",
+  "fights": [
+   {
+    "year": 2014,
+    "fighterA": "Carl Froch",
+    "fighterB": "George Groves",
+    "note": "80,000 fans, a post-war British record, watched Froch end the feud with a right hand that knocked Groves out in the eighth."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Wladimir Klitschko",
+    "note": "Joshua rose from the canvas to stop Klitschko in the 11th round of a heavyweight classic before 90,000."
+   },
+   {
+    "year": 2022,
+    "fighterA": "Tyson Fury",
+    "fighterB": "Dillian Whyte",
+    "note": "Fury flattened Whyte with a sixth-round uppercut in front of 94,000, then sang to the crowd."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Daniel Dubois",
+    "fighterB": "Anthony Joshua",
+    "note": "Dubois battered Joshua and stopped him in five rounds before 85,644 stunned fans."
+   }
+  ]
+ },
+ {
+  "name": "MGM Grand Garden Arena",
+  "city": "Las Vegas",
+  "country": "United States",
+  "capacity": 17000,
+  "opened": 1993,
+  "closed": null,
+  "note": "The superfight factory of the modern era. Through the Tyson years and into the Mayweather and Pacquiao age, the road to the biggest money in boxing ran through this room off the Las Vegas Strip.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/MGMGRANDGARDEN1.JPG/1280px-MGMGRANDGARDEN1.JPG",
+  "imageCredit": "Photo by Slargent, CC BY 1.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:MGMGRANDGARDEN1.JPG",
+  "fights": [
+   {
+    "year": 1997,
+    "fighterA": "Evander Holyfield",
+    "fighterB": "Mike Tyson",
+    "note": "The Bite Fight: Tyson was disqualified for biting Holyfield's ears in the third round, the most infamous ending in boxing history."
+   },
+   {
+    "year": 2012,
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Juan Manuel Marquez",
+    "note": "Marquez knocked Pacquiao out cold with one perfect counter in the sixth, settling their four-fight saga with a single punch."
+   },
+   {
+    "year": 2015,
+    "fighterA": "Floyd Mayweather Jr.",
+    "fighterB": "Manny Pacquiao",
+    "note": "The richest fight ever staged: Mayweather outpointed Pacquiao in the bout the world had waited five years to see."
+   }
+  ]
+ },
+ {
+  "name": "Caesars Palace",
+  "city": "Las Vegas",
+  "country": "United States",
+  "capacity": 15356,
+  "opened": 1966,
+  "closed": null,
+  "note": "The hotel's outdoor arena in the parking lot, long since demolished, was the Home of Champions in the 1980s: a temporary stadium under the desert sky that staged the decade's defining fights.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Caesars_Palace_-_South_East_-_2010-12-12.jpg/1280px-Caesars_Palace_-_South_East_-_2010-12-12.jpg",
+  "imageCredit": "Photo by Cygnusloop99, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Caesars_Palace_-_South_East_-_2010-12-12.jpg",
+  "fights": [
+   {
+    "year": 1980,
+    "fighterA": "Larry Holmes",
+    "fighterB": "Muhammad Ali",
+    "note": "Holmes, Ali's old sparring partner, dominated a faded Ali until the corner stopped it after ten painful rounds."
+   },
+   {
+    "year": 1981,
+    "fighterA": "Salvador Sanchez",
+    "fighterB": "Wilfredo Gomez",
+    "note": "Sanchez defended his featherweight crown by stopping the unbeaten Gomez in eight rounds in the Battle of the Little Giants."
+   },
+   {
+    "year": 1985,
+    "fighterA": "Marvin Hagler",
+    "fighterB": "Thomas Hearns",
+    "note": "The War: three of the most violent rounds ever fought, Hagler stopping Hearns in a middleweight classic."
+   },
+   {
+    "year": 1987,
+    "fighterA": "Sugar Ray Leonard",
+    "fighterB": "Marvin Hagler",
+    "note": "Leonard came out of retirement and took Hagler's middleweight crown on a split decision still argued about today."
+   }
+  ]
+ },
+ {
+  "name": "Yankee Stadium",
+  "city": "New York City",
+  "country": "United States",
+  "capacity": 82000,
+  "opened": 1923,
+  "closed": 2008,
+  "note": "The House That Ruth Built was also boxing's grandest outdoor stage between the wars and beyond, hosting the most politically charged fight ever held and the last hurrah of the Ali era. Demolished in 2010.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Yankee_Stadium_aerial_from_Blackhawk.jpg/1280px-Yankee_Stadium_aerial_from_Blackhawk.jpg",
+  "imageCredit": "Photo by Severin St. Martin, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Yankee_Stadium_aerial_from_Blackhawk.jpg",
+  "fights": [
+   {
+    "year": 1938,
+    "fighterA": "Joe Louis",
+    "fighterB": "Max Schmeling",
+    "note": "With the world on the brink of war, Louis destroyed Schmeling in 2 minutes 4 seconds of the first round, America's most symbolic sporting win."
+   },
+   {
+    "year": 1952,
+    "fighterA": "Sugar Ray Robinson",
+    "fighterB": "Joey Maxim",
+    "note": "Robinson outboxed the light heavyweight champion for 13 rounds in brutal heat, then collapsed from heat exhaustion in the 14th."
+   },
+   {
+    "year": 1976,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Ken Norton",
+    "note": "Ali kept his heavyweight crown on a disputed decision in the last big fight the old stadium ever held."
+   }
+  ]
+ },
+ {
+  "name": "Polo Grounds",
+  "city": "New York City",
+  "country": "United States",
+  "capacity": 55000,
+  "opened": 1890,
+  "closed": 1964,
+  "note": "The bathtub-shaped ballpark under Coogan's Bluff staged championship boxing from the Dempsey age to the Patterson age before the wrecking ball took it in 1964. Housing towers stand on the site now.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Polo_Grounds_outfield_1923.jpg/1280px-Polo_Grounds_outfield_1923.jpg",
+  "imageCredit": "Photo by Bain News Service, public domain",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Polo_Grounds_outfield_1923.jpg",
+  "fights": [
+   {
+    "year": 1923,
+    "fighterA": "Jack Dempsey",
+    "fighterB": "Luis Angel Firpo",
+    "note": "Firpo knocked Dempsey clean through the ropes and out of the ring; Dempsey climbed back and finished him in the second, before some 80,000 fans."
+   },
+   {
+    "year": 1951,
+    "fighterA": "Sugar Ray Robinson",
+    "fighterB": "Randolph Turpin",
+    "note": "Ten weeks after losing his crown in London, Robinson stopped Turpin in the tenth round to win the middleweight title back."
+   },
+   {
+    "year": 1960,
+    "fighterA": "Ingemar Johansson",
+    "fighterB": "Floyd Patterson",
+    "note": "Patterson knocked Johansson out in the fifth to become the first heavyweight in history to regain the title."
+   }
+  ]
+ },
+ {
+  "name": "Tokyo Dome",
+  "city": "Tokyo",
+  "country": "Japan",
+  "capacity": 55000,
+  "opened": 1988,
+  "closed": null,
+  "note": "The Big Egg hosted only a handful of boxing nights across four decades, but two of them changed the sport forever, and the third announced its biggest modern star to a home crowd of 55,000.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tokyo_Dome_%2852480559907%29.jpg/1280px-Tokyo_Dome_%2852480559907%29.jpg",
+  "imageCredit": "Photo by Dick Thomas Johnson from Tokyo, Japan, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Tokyo_Dome_(52480559907).jpg",
+  "fights": [
+   {
+    "year": 1988,
+    "fighterA": "Mike Tyson",
+    "fighterB": "Tony Tubbs",
+    "note": "Tyson's first overseas defense ended in two rounds as the champion made his Japanese debut."
+   },
+   {
+    "year": 1990,
+    "fighterA": "Mike Tyson",
+    "fighterB": "Buster Douglas",
+    "note": "The greatest upset in boxing history: Douglas, a 42 to 1 underdog, knocked out the unbeaten Tyson in the tenth round."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Naoya Inoue",
+    "fighterB": "Luis Nery",
+    "note": "Boxing returned to the Dome after 34 years, and Inoue rose from the first knockdown of his career to stop Nery in six."
+   }
+  ]
+ },
+ {
+  "name": "Araneta Coliseum",
+  "city": "Quezon City",
+  "country": "Philippines",
+  "capacity": 15895,
+  "opened": 1960,
+  "closed": null,
+  "note": "The Big Dome opened with a Filipino world title win and, fifteen years later, staged the most famous fight of all under a temporary name, the Philippine Coliseum, with every seat sold.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Araneta_Coliseum_drone_%28Cubao%2C_Quezon_City%3B_02-22-2026%29.jpg/1280px-Araneta_Coliseum_drone_%28Cubao%2C_Quezon_City%3B_02-22-2026%29.jpg",
+  "imageCredit": "Photo by Patrickroque01, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Araneta_Coliseum_drone_(Cubao,_Quezon_City;_02-22-2026).jpg",
+  "fights": [
+   {
+    "year": 1960,
+    "fighterA": "Gabriel Elorde",
+    "fighterB": "Harold Gomes",
+    "note": "The Coliseum opened with Elorde taking the world junior lightweight crown from Gomes, the start of a seven-year reign."
+   },
+   {
+    "year": 1975,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Joe Frazier",
+    "note": "The Thrilla in Manila: fourteen rounds of punishment in tropical heat, Frazier's corner stopping it before the 15th."
+   },
+   {
+    "year": 2006,
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Oscar Larios",
+    "note": "Pacquiao outpointed Mexico's Larios in a homecoming that set the arena's all-time gate record."
+   }
+  ]
+ },
+ {
+  "name": "Estadio Azteca",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "capacity": 87523,
+  "opened": 1966,
+  "closed": null,
+  "note": "A football cathedral that hosted boxing's biggest ever crowd: one February night in 1993, more people watched a fight here than have ever watched one anywhere.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_02.jpg/1280px-Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_02.jpg",
+  "imageCredit": "Photo by ProtoplasmaKid, CC BY 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Estadio_Azteca_-_2026_-_02.jpg",
+  "fights": [
+   {
+    "year": 1993,
+    "fighterA": "Julio Cesar Chavez",
+    "fighterB": "Greg Haugen",
+    "note": "132,247 fans, still the largest crowd in boxing history, watched Chavez batter Haugen in five rounds."
+   },
+   {
+    "year": 1993,
+    "fighterA": "Terry Norris",
+    "fighterB": "Maurice Blocker",
+    "note": "On the same record-breaking card, Norris kept his light middleweight crown against Blocker."
+   }
+  ]
+ },
+ {
+  "name": "Luna Park",
+  "city": "Buenos Aires",
+  "country": "Argentina",
+  "capacity": 8400,
+  "opened": 1932,
+  "closed": null,
+  "note": "The Cathedral of Boxing in South America: opened as an open-air arena in 1932, roofed two years later, and home to generations of Argentine champions on Saturday nights at Corrientes and Bouchard.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Luna_Park%2C_Buenos_Aires.jpg/1280px-Luna_Park%2C_Buenos_Aires.jpg",
+  "imageCredit": "Photo by Maximiliano Buono, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Luna_Park,_Buenos_Aires.jpg",
+  "fights": [
+   {
+    "year": 1971,
+    "fighterA": "Carlos Monzon",
+    "fighterB": "Emile Griffith",
+    "note": "Monzon stopped the great Griffith in the 14th round to keep his middleweight crown."
+   },
+   {
+    "year": 1972,
+    "fighterA": "Carlos Monzon",
+    "fighterB": "Bennie Briscoe",
+    "note": "Monzon outpointed the dangerous Briscoe over 15 rounds in a fight Buenos Aires still talks about."
+   },
+   {
+    "year": 2013,
+    "fighterA": "Omar Narvaez",
+    "fighterB": "Felipe Orucuta",
+    "note": "Narvaez edged Mexico's Orucuta on a split decision in one of his many Luna Park title defenses."
+   }
+  ]
+ },
+ {
+  "name": "Korakuen Hall",
+  "city": "Tokyo",
+  "country": "Japan",
+  "capacity": 2005,
+  "opened": 1962,
+  "closed": null,
+  "note": "Japan's boxing home since 1962: a compact hall of about 2,000 seats inside Tokyo Dome City where the country's champions are made, several nights a week, decade after decade.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/20170104_Korakuen_Hall.jpg/1280px-20170104_Korakuen_Hall.jpg",
+  "imageCredit": "Photo by Bject, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:20170104_Korakuen_Hall.jpg",
+  "fights": [
+   {
+    "year": 1995,
+    "fighterA": "Shinji Takehara",
+    "fighterB": "Jorge Fernando Castro",
+    "note": "Huge underdog Takehara outpointed Castro, a champion with 98 wins, in the tiny hall to become Japan's first world middleweight champion."
+   },
+   {
+    "year": 2020,
+    "fighterA": "Junto Nakatani",
+    "fighterB": "Giemel Magramo",
+    "note": "Nakatani stopped Magramo in eight rounds to win the WBO flyweight title in a near-empty pandemic-era hall."
+   }
+  ]
+ },
+ {
+  "name": "The Forum",
+  "city": "Inglewood",
+  "country": "United States",
+  "capacity": 17505,
+  "opened": 1967,
+  "closed": null,
+  "note": "The Fabulous Forum was Los Angeles boxing's palace in the 1970s, famous for its Latin fight nights, and returned to the big time in 2014 after a full renovation.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Forum_Inglewood.JPG/1280px-Forum_Inglewood.JPG",
+  "imageCredit": "Photo by Ritapepaj, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Forum_Inglewood.JPG",
+  "fights": [
+   {
+    "year": 1973,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Ken Norton",
+    "note": "Ali avenged his broken-jaw defeat, edging Norton on a split decision six months after their first fight."
+   },
+   {
+    "year": 1996,
+    "fighterA": "Marco Antonio Barrera",
+    "fighterB": "Kennedy McKinney",
+    "note": "Barrera survived a late knockdown in a wild war with McKinney in the first main event of HBO's Boxing After Dark."
+   },
+   {
+    "year": 2014,
+    "fighterA": "Juan Manuel Marquez",
+    "fighterB": "Mike Alvarado",
+    "note": "Marquez outpointed Alvarado in a slugfest that reopened the renovated Forum to big-time boxing."
+   }
+  ]
+ },
+ {
+  "name": "Boardwalk Hall",
+  "city": "Atlantic City",
+  "country": "United States",
+  "capacity": 14770,
+  "opened": 1929,
+  "closed": null,
+  "note": "The old Convention Hall on the Boardwalk was Atlantic City's fight palace: Tyson's most frightening night happened here, and so did the closing chapters of the Gatti and Ward war.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2014_Boardwalk_Hall_01_%28cropped%29.JPG/1280px-2014_Boardwalk_Hall_01_%28cropped%29.JPG",
+  "imageCredit": "Photo by Farragutful, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:2014_Boardwalk_Hall_01_(cropped).JPG",
+  "fights": [
+   {
+    "year": 1988,
+    "fighterA": "Mike Tyson",
+    "fighterB": "Michael Spinks",
+    "note": "91 seconds: Tyson annihilated the unbeaten Spinks in the most feared performance of his reign."
+   },
+   {
+    "year": 2003,
+    "fighterA": "Arturo Gatti",
+    "fighterB": "Micky Ward",
+    "note": "The trilogy ended as it had lived, ten rounds of pure war, Gatti winning the decision with a broken hand."
+   },
+   {
+    "year": 2007,
+    "fighterA": "Kelly Pavlik",
+    "fighterB": "Jermain Taylor",
+    "note": "Pavlik survived a second-round knockdown to stop the unbeaten Taylor in seven and take the middleweight crown."
+   }
+  ]
+ },
+ {
+  "name": "Chicago Stadium",
+  "city": "Chicago",
+  "country": "United States",
+  "capacity": 18676,
+  "opened": 1929,
+  "closed": 1994,
+  "note": "The Madhouse on Madison, the loudest indoor arena of its day, hosted three of the defining fights of the postwar years before falling to the wrecking ball in 1995.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Chicago_Stadium_1984.jpg/1280px-Chicago_Stadium_1984.jpg",
+  "imageCredit": "Photo by David Wilson from Oak Park, Illinois, USA, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Chicago_Stadium_1984.jpg",
+  "fights": [
+   {
+    "year": 1947,
+    "fighterA": "Tony Zale",
+    "fighterB": "Rocky Graziano",
+    "note": "Graziano took savage revenge, stopping Zale in the sixth round of the middle bout of their trilogy before 18,547 fans."
+   },
+   {
+    "year": 1951,
+    "fighterA": "Sugar Ray Robinson",
+    "fighterB": "Jake LaMotta",
+    "note": "The St Valentine's Day Massacre: Robinson battered LaMotta until the 13th round in the sixth and final chapter of their rivalry."
+   },
+   {
+    "year": 1953,
+    "fighterA": "Rocky Marciano",
+    "fighterB": "Jersey Joe Walcott",
+    "note": "Marciano knocked Walcott out in one round in their rematch, a count still argued about today."
+   }
+  ]
+ },
+ {
+  "name": "Royal Albert Hall",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 5272,
+  "opened": 1871,
+  "closed": null,
+  "note": "A Victorian concert hall that doubled as one of British boxing's most storied rooms, hosting the sport from 1918, losing its licence in 1999, and winning it back in 2012.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Royal_Albert_Hall%2C_London_-_Nov_2012.jpg/1280px-Royal_Albert_Hall%2C_London_-_Nov_2012.jpg",
+  "imageCredit": "Photo by Diliff, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Royal_Albert_Hall,_London_-_Nov_2012.jpg",
+  "fights": [
+   {
+    "year": 1999,
+    "fighterA": "Marco Antonio Barrera",
+    "fighterB": "Paul Lloyd",
+    "note": "Barrera overwhelmed Liverpool's Lloyd inside a round in what became the hall's last world title fight for 20 years."
+   },
+   {
+    "year": 2019,
+    "fighterA": "Nicola Adams",
+    "fighterB": "Maria Salinas",
+    "note": "Adams kept her WBO flyweight crown against Salinas as world title boxing returned to the hall after two decades."
+   }
+  ]
+ },
+ {
+  "name": "York Hall",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 1250,
+  "opened": 1929,
+  "closed": null,
+  "note": "The home of British small-hall boxing in Bethnal Green: 1,250 seats, a balcony almost on top of the ring, and a production line of future world champions since the late 1940s.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/York_Hall%2C_Old_Ford_Road%2C_E2_-_geograph.org.uk_-_394883.jpg",
+  "imageCredit": "Photo by Danny Robinson, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:York_Hall,_Old_Ford_Road,_E2_-_geograph.org.uk_-_394883.jpg",
+  "fights": [
+   {
+    "year": 2006,
+    "fighterA": "David Haye",
+    "fighterB": "Giacobbe Fragomeni",
+    "note": "Badly cut, Haye stopped Fragomeni in the ninth to keep his European cruiserweight title in a York Hall classic."
+   },
+   {
+    "year": 2009,
+    "fighterA": "Nathan Cleverly",
+    "fighterB": "Danny McIntosh",
+    "note": "Cleverly dropped McIntosh four times to win the British light heavyweight title in the hall's intimate bear pit."
+   }
+  ]
+ },
+ {
+  "name": "T-Mobile Arena",
+  "city": "Las Vegas",
+  "country": "United States",
+  "capacity": 20000,
+  "opened": 2016,
+  "closed": null,
+  "note": "The Strip's current superfight home, opened in 2016, and within eighteen months it had staged a crossover circus and the two biggest middleweight fights of the decade.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/T_Mobile_Arena_The_Strip_Las_Vegas_%2829798246202%29.jpg/1280px-T_Mobile_Arena_The_Strip_Las_Vegas_%2829798246202%29.jpg",
+  "imageCredit": "Photo by Tomás Del Coro from Las Vegas, Nevada, USA, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:T_Mobile_Arena_The_Strip_Las_Vegas_(29798246202).jpg",
+  "fights": [
+   {
+    "year": 2017,
+    "fighterA": "Canelo Alvarez",
+    "fighterB": "Gennady Golovkin",
+    "note": "A brilliant middleweight title fight ended in a disputed draw that demanded an immediate rematch."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Floyd Mayweather Jr.",
+    "fighterB": "Conor McGregor",
+    "note": "The UFC star crossed over, and Mayweather stopped him in the tenth round of one of the biggest pay-per-view events of all time."
+   },
+   {
+    "year": 2018,
+    "fighterA": "Canelo Alvarez",
+    "fighterB": "Gennady Golovkin",
+    "note": "Canelo took the rematch by majority decision, walking Golovkin down to claim the middleweight crown."
+   }
+  ]
+ },
+ {
+  "name": "Crypto.com Arena",
+  "city": "Los Angeles",
+  "country": "United States",
+  "capacity": 21000,
+  "opened": 1999,
+  "closed": null,
+  "note": "Opened as the Staples Center in 1999, Los Angeles' downtown arena gave the city a modern fight palace and, in its first decade, a run of heavyweight and welterweight nights to match its history.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Crypto.com_Arena_exterior_2023.jpg/1280px-Crypto.com_Arena_exterior_2023.jpg",
+  "imageCredit": "Photo by Troutfarm27, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_exterior_2023.jpg",
+  "fights": [
+   {
+    "year": 2000,
+    "fighterA": "Oscar De La Hoya",
+    "fighterB": "Shane Mosley",
+    "note": "Mosley took the decision in the arena's first great fight, a passing of the Los Angeles torch."
+   },
+   {
+    "year": 2003,
+    "fighterA": "Lennox Lewis",
+    "fighterB": "Vitali Klitschko",
+    "note": "Behind on the cards, Lewis kept his crown when Klitschko's terrible cuts ended it after six rounds; it was Lewis's last fight."
+   },
+   {
+    "year": 2009,
+    "fighterA": "Antonio Margarito",
+    "fighterB": "Shane Mosley",
+    "note": "On the night Margarito's illegal hand wraps were discovered before the bell, Mosley stopped him in nine rounds."
+   },
+   {
+    "year": 2018,
+    "fighterA": "Deontay Wilder",
+    "fighterB": "Tyson Fury",
+    "note": "Fury rose from a 12th-round knockdown that looked final, and the fight ended in a draw that set up the trilogy."
+   }
+  ]
+ },
+ {
+  "name": "Principality Stadium",
+  "city": "Cardiff",
+  "country": "United Kingdom",
+  "capacity": 78000,
+  "opened": 1999,
+  "closed": null,
+  "note": "Cardiff's retractable-roof giant, built as the Millennium Stadium, where Welsh boxing's greatest night and two Joshua stadium shows played out under a closed roof and a wall of noise.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Principality_Stadium_May_3%2C_2016.jpg/1280px-Principality_Stadium_May_3%2C_2016.jpg",
+  "imageCredit": "Photo by Clint Budd from About 15 miles North of Swansea, Wales, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Principality_Stadium_May_3,_2016.jpg",
+  "fights": [
+   {
+    "year": 2007,
+    "fighterA": "Joe Calzaghe",
+    "fighterB": "Mikkel Kessler",
+    "note": "Calzaghe outworked the unbeaten Kessler before some 50,000 Welsh fans to unify the super middleweight division."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Carlos Takam",
+    "note": "Takam, a late replacement, took Joshua ten rounds before a controversial stoppage under the closed roof."
+   },
+   {
+    "year": 2018,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Joseph Parker",
+    "note": "Joshua beat fellow unbeaten champion Parker on points to unify three heavyweight belts."
+   }
+  ]
+ },
+ {
+  "name": "The O2 Arena",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 20000,
+  "opened": 2007,
+  "closed": null,
+  "note": "The dome on the Greenwich peninsula is British boxing's modern big-night room: grudge matches, a heavyweight passing of the torch, and a landmark night for the women's sport.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/O2_Arena.jpg/1280px-O2_Arena.jpg",
+  "imageCredit": "Photo by Heuschrecke, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:O2_Arena.jpg",
+  "fights": [
+   {
+    "year": 2013,
+    "fighterA": "Carl Froch",
+    "fighterB": "Mikkel Kessler",
+    "note": "Froch avenged his 2010 defeat, outpointing Kessler in a twelve-round war that sold out the arena."
+   },
+   {
+    "year": 2015,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Dillian Whyte",
+    "note": "Whyte rocked Joshua early before Joshua finished him with a seventh-round uppercut in a domestic grudge match."
+   },
+   {
+    "year": 2017,
+    "fighterA": "David Haye",
+    "fighterB": "Tony Bellew",
+    "note": "Bellew, up from cruiserweight, stopped an injured Haye in the 11th in one of British boxing's great upsets."
+   },
+   {
+    "year": 2022,
+    "fighterA": "Claressa Shields",
+    "fighterB": "Savannah Marshall",
+    "note": "Shields outpointed Marshall to become undisputed middleweight champion on the first all-female card in British boxing history."
+   }
+  ]
+ },
+ {
+  "name": "Manchester Arena",
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "capacity": 23000,
+  "opened": 1995,
+  "closed": null,
+  "note": "The big room above Victoria station became the home of the Hatton army in the 2000s, 20,000 voices strong, and hosted Tyson's British tour at the turn of the century.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Manchester_Arena_exterior%2C_%283%29_May19.jpg/1280px-Manchester_Arena_exterior%2C_%283%29_May19.jpg",
+  "imageCredit": "Photo by G-13114, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Manchester_Arena_exterior,_(3)_May19.jpg",
+  "fights": [
+   {
+    "year": 2000,
+    "fighterA": "Mike Tyson",
+    "fighterB": "Julius Francis",
+    "note": "Tyson's British tour opened with a two-round demolition of Francis, who had the soles of his boots sponsored by a newspaper."
+   },
+   {
+    "year": 2005,
+    "fighterA": "Ricky Hatton",
+    "fighterB": "Kostya Tszyu",
+    "note": "Hatton mauled the great Tszyu until he quit on his stool after the 11th round, Manchester's greatest boxing night."
+   },
+   {
+    "year": 2009,
+    "fighterA": "Amir Khan",
+    "fighterB": "Marco Antonio Barrera",
+    "note": "A young Khan outboxed the legend Barrera until a clash of heads ended it on cuts in the fifth round."
+   }
+  ]
+ },
+ {
+  "name": "Barclays Center",
+  "city": "New York City",
+  "country": "United States",
+  "capacity": 16000,
+  "opened": 2012,
+  "closed": null,
+  "note": "Brooklyn's arena brought big-time boxing back to the borough in 2012 and quickly built a run of noisy, partisan title nights at Atlantic Avenue.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Barclays_Center_-_2026_%2855268559424%29.jpg/1280px-Barclays_Center_-_2026_%2855268559424%29.jpg",
+  "imageCredit": "Photo by Ajay Suresh, CC BY 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Barclays_Center_-_2026_(55268559424).jpg",
+  "fights": [
+   {
+    "year": 2013,
+    "fighterA": "Danny Garcia",
+    "fighterB": "Zab Judah",
+    "note": "Garcia dropped Brooklyn's own Judah and took a unanimous decision in a borough grudge match."
+   },
+   {
+    "year": 2014,
+    "fighterA": "Ruslan Provodnikov",
+    "fighterB": "Chris Algieri",
+    "note": "Algieri climbed off the canvas twice in the first round to outbox the Siberian Rocky and take his title."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Devin Haney",
+    "fighterB": "Ryan Garcia",
+    "note": "Garcia dropped Haney three times in a wild upset win, later ruled a no contest after a failed drugs test."
+   }
+  ]
+ },
+ {
+  "name": "AT&T Stadium",
+  "city": "Arlington",
+  "country": "United States",
+  "capacity": 80000,
+  "opened": 2009,
+  "closed": null,
+  "note": "Jerry Jones's billion-dollar football palace in Texas became boxing's American stadium venue, drawing 50,000 for its first fight and an indoor record crowd a decade later.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Arlington_June_2020_4_%28AT%26T_Stadium%29.jpg/1280px-Arlington_June_2020_4_%28AT%26T_Stadium%29.jpg",
+  "imageCredit": "Photo by Michael Barera, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_4_(AT%26T_Stadium).jpg",
+  "fights": [
+   {
+    "year": 2010,
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Joshua Clottey",
+    "note": "Pacquiao's stadium debut: 50,994 fans watched him shut out Clottey in the first boxing event at the Cowboys' home."
+   },
+   {
+    "year": 2010,
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Antonio Margarito",
+    "note": "Pacquiao battered the much bigger Margarito over twelve rounds to win a world title in an eighth weight class."
+   },
+   {
+    "year": 2021,
+    "fighterA": "Canelo Alvarez",
+    "fighterB": "Billy Joe Saunders",
+    "note": "73,126 fans, an American indoor record, saw Canelo fracture Saunders's eye socket and force an eighth-round retirement."
+   }
+  ]
+ },
+ {
+  "name": "Tottenham Hotspur Stadium",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 62850,
+  "opened": 2019,
+  "closed": null,
+  "note": "Spurs' gleaming home joined the stadium boxing circuit in 2021 and within four years had staged a heavyweight changing of the guard and the sons of two great rivals settling their fathers' feud.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/London_Tottenham_Hotspur_Stadium.jpg/1280px-London_Tottenham_Hotspur_Stadium.jpg",
+  "imageCredit": "Photo by Arne Müseler, CC BY-SA 3.0 de",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:London_Tottenham_Hotspur_Stadium.jpg",
+  "fights": [
+   {
+    "year": 2021,
+    "fighterA": "Anthony Joshua",
+    "fighterB": "Oleksandr Usyk",
+    "note": "Usyk, the former cruiserweight king, outclassed Joshua over twelve rounds to take three heavyweight belts."
+   },
+   {
+    "year": 2022,
+    "fighterA": "Tyson Fury",
+    "fighterB": "Derek Chisora",
+    "note": "Fury stopped his old friend Chisora in the tenth round of a one-sided trilogy fight on a freezing December night."
+   },
+   {
+    "year": 2025,
+    "fighterA": "Chris Eubank Jr",
+    "fighterB": "Conor Benn",
+    "note": "A generation on from their fathers' famous fights, Eubank Jr beat Benn on points in a thriller before 67,484 fans."
+   }
+  ]
+ },
+ {
+  "name": "Saitama Super Arena",
+  "city": "Saitama",
+  "country": "Japan",
+  "capacity": 22500,
+  "opened": 2000,
+  "closed": null,
+  "note": "Japan's biggest indoor arena north of Tokyo, a movable building that reconfigures itself, and the stage for the country's biggest modern fights.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Saitama_Super_Arena_02.jpg/1280px-Saitama_Super_Arena_02.jpg",
+  "imageCredit": "Photo by Kakidai, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Saitama_Super_Arena_02.jpg",
+  "fights": [
+   {
+    "year": 2009,
+    "fighterA": "Koki Kameda",
+    "fighterB": "Daisuke Naito",
+    "note": "Kameda outpointed his bitter rival Naito to take the WBC flyweight title in an all-Japan grudge match."
+   },
+   {
+    "year": 2019,
+    "fighterA": "Naoya Inoue",
+    "fighterB": "Nonito Donaire",
+    "note": "Inoue survived a fractured orbital bone to beat the veteran Donaire in the World Boxing Super Series final, the 2019 Fight of the Year."
+   },
+   {
+    "year": 2022,
+    "fighterA": "Gennady Golovkin",
+    "fighterB": "Ryota Murata",
+    "note": "Golovkin stopped Japan's Murata in nine rounds of a middleweight unification war."
+   }
+  ]
+ },
+ {
+  "name": "Michelob Ultra Arena",
+  "city": "Las Vegas",
+  "country": "United States",
+  "capacity": 12000,
+  "opened": 1999,
+  "closed": null,
+  "note": "Opened as the Mandalay Bay Events Center, a 12,000-seat room built with boxing in mind, and the stage for a golden run of featherweight and heavyweight classics at the turn of the century.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Evo_2017_at_Mandalay_Bay_Events_Center.jpg/1280px-Evo_2017_at_Mandalay_Bay_Events_Center.jpg",
+  "imageCredit": "Photo by NeoChaosX, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Evo_2017_at_Mandalay_Bay_Events_Center.jpg",
+  "fights": [
+   {
+    "year": 2000,
+    "fighterA": "Erik Morales",
+    "fighterB": "Marco Antonio Barrera",
+    "note": "The first Barrera and Morales war: Morales took a split decision so disputed that the feud ran for two more fights."
+   },
+   {
+    "year": 2000,
+    "fighterA": "Felix Trinidad",
+    "fighterB": "Fernando Vargas",
+    "note": "Five knockdowns shared: Trinidad stopped Vargas in the 12th round of a junior middleweight classic."
+   },
+   {
+    "year": 2001,
+    "fighterA": "Hasim Rahman",
+    "fighterB": "Lennox Lewis",
+    "note": "Lewis reclaimed the heavyweight crown by knocking Rahman flat with a perfect right hand in the fourth round."
+   }
+  ]
+ },
+ {
+  "name": "Dignity Health Sports Park",
+  "city": "Carson",
+  "country": "United States",
+  "capacity": 27000,
+  "opened": 2003,
+  "closed": null,
+  "note": "The Carson complex, known as the Home Depot Center and then the StubHub Center, staged its fights in an open-air tennis stadium that became famous as the home of the little giants' wars: nobody fought a quiet fight there.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/LA_Galaxy_vs_Minnesota_United%2C_Dignity_Health_Sports_Park%2C_2024.jpg/1280px-LA_Galaxy_vs_Minnesota_United%2C_Dignity_Health_Sports_Park%2C_2024.jpg",
+  "imageCredit": "Photo by Sander Valdre, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:LA_Galaxy_vs_Minnesota_United,_Dignity_Health_Sports_Park,_2024.jpg",
+  "fights": [
+   {
+    "year": 2008,
+    "fighterA": "Israel Vazquez",
+    "fighterB": "Rafael Marquez",
+    "note": "The third war in a year: Vazquez kept his crown with a split decision in the 2008 Fight of the Year."
+   },
+   {
+    "year": 2011,
+    "fighterA": "Andre Ward",
+    "fighterB": "Arthur Abraham",
+    "note": "Ward outclassed Abraham in their Super Six semi-final, a masterclass under the Carson sky."
+   },
+   {
+    "year": 2013,
+    "fighterA": "Timothy Bradley",
+    "fighterB": "Ruslan Provodnikov",
+    "note": "Bradley survived the final round on instinct alone to keep his title in a brutal Fight of the Year."
+   }
+  ]
+ },
+ {
+  "name": "Mohegan Sun Arena",
+  "city": "Uncasville",
+  "country": "United States",
+  "capacity": 10000,
+  "opened": 2001,
+  "closed": null,
+  "note": "A casino arena in the Connecticut woods that punched far above its size: one May night in 2002 it hosted the first chapter of the greatest trilogy of its era.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mohegan_Sun_Arena_-_June_20%2C_2025.jpg/1280px-Mohegan_Sun_Arena_-_June_20%2C_2025.jpg",
+  "imageCredit": "Photo by Sammythecat7, CC0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Mohegan_Sun_Arena_-_June_20,_2025.jpg",
+  "fights": [
+   {
+    "year": 2002,
+    "fighterA": "Micky Ward",
+    "fighterB": "Arturo Gatti",
+    "note": "Round nine alone made it immortal: Ward dropped Gatti, Gatti survived, and Ward took the decision in the first of their trilogy."
+   },
+   {
+    "year": 2007,
+    "fighterA": "Paulie Malignaggi",
+    "fighterB": "Lovemore N'dou",
+    "note": "Brooklyn's Malignaggi outboxed N'dou over twelve rounds to win his first world title."
+   }
+  ]
+ },
+ {
+  "name": "Edion Arena Osaka",
+  "city": "Osaka",
+  "country": "Japan",
+  "capacity": 8000,
+  "opened": 1987,
+  "closed": null,
+  "note": "Opened as the Osaka Prefectural Gymnasium in 1987, the Kansai region fight hall: the room where two Japanese champions unified world titles for the first time, and a regular stage for Osaka title fights ever since.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Osaka_Prefectural_Gymnasium_20191129.jpg/1280px-Osaka_Prefectural_Gymnasium_20191129.jpg",
+  "imageCredit": "Photo by KishujiRapid, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Osaka_Prefectural_Gymnasium_20191129.jpg",
+  "fights": [
+   {
+    "year": 2012,
+    "fighterA": "Kazuto Ioka",
+    "fighterB": "Akira Yaegashi",
+    "note": "The first unification between two Japanese champions: Ioka outpointed Yaegashi in a war that left both men marked."
+   },
+   {
+    "year": 2016,
+    "fighterA": "Shinsuke Yamanaka",
+    "fighterB": "Anselmo Moreno",
+    "note": "After a disputed first meeting, Yamanaka dropped Moreno early and stopped him in the seventh to settle their rivalry."
+   }
+  ]
+ },
+ {
+  "name": "Kingdom Arena",
+  "city": "Riyadh",
+  "country": "Saudi Arabia",
+  "capacity": 30000,
+  "opened": 2023,
+  "closed": null,
+  "note": "Built in 180 days and opened in October 2023, Riyadh's covered arena became heavyweight boxing's new capital almost overnight, staging an undisputed championship within seven months of its first fight night.",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Kingdom_Arena_during_Al_Hilal_vs_Al_Ahli.jpg",
+  "imageCredit": "Photo by بندر الساري, CC0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Kingdom_Arena_during_Al_Hilal_vs_Al_Ahli.jpg",
+  "fights": [
+   {
+    "year": 2023,
+    "fighterA": "Tyson Fury",
+    "fighterB": "Francis Ngannou",
+    "note": "The arena opened with a scare: debutant Ngannou floored Fury, who escaped with a split decision."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Tyson Fury",
+    "fighterB": "Oleksandr Usyk",
+    "note": "Usyk beat Fury on a split decision to become the first undisputed heavyweight champion of the four-belt era."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Artur Beterbiev",
+    "fighterB": "Dmitry Bivol",
+    "note": "Beterbiev edged Bivol by majority decision to become undisputed light heavyweight champion."
+   },
+   {
+    "year": 2024,
+    "fighterA": "Oleksandr Usyk",
+    "fighterB": "Tyson Fury",
+    "note": "Usyk beat Fury again, on points, to close their rivalry seven months after the first fight."
+   }
+  ]
+ }
+]
