@@ -14,12 +14,12 @@ import {
   cohortOf,
   funFactsFor,
   imagesForFighter,
-  quotesFor,
   ratingsFor,
   topByPrestige,
   venueByName,
   venuesForFighter,
 } from "../lib/derived";
+import { quotesFor } from "../lib/quotes";
 import { RIVALRIES, seriesLine } from "../lib/rivalries";
 import FactBadge from "./FactBadge";
 import { PhotoCredit } from "./Photo";

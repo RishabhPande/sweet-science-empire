@@ -3,7 +3,8 @@
 // Checks required fields, internal consistency of records, coordinate
 // ranges, duplicates, and career span sanity. Also writes the derived
 // nations summary to src/data/nations.json.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -556,6 +557,74 @@ for (const [name, list] of Object.entries(quotes)) {
 if (Object.keys(quotes).length < 25)
   fail(`quotes: expected at least 25 fighters with quotes, found ${Object.keys(quotes).length}`);
 if (quoteCount < 100) fail(`quotes: expected at least 100 quotes, found ${quoteCount}`);
+
+// Performance budget (v13). Two rules, both enforced here so a future
+// update cannot quietly make the site slow again:
+//
+// 1. Thumbnails only. Every photograph the app points at must be a
+//    Wikimedia thumbnail URL, never the full-resolution original.
+//    A card or a gallery tile never needs the multi-megabyte file,
+//    and the originals were the single biggest hidden download in
+//    the atlas before v13 converted them. A URL counts as a
+//    thumbnail when it sits on thumb.wikimedia.org or carries the
+//    /thumb/ path segment.
+// 2. The initial download stays on a budget. Since v13 the app is
+//    split by view: index.html pulls the entry JS and the CSS, and
+//    every other view arrives as a lazy chunk when it is opened.
+//    The entry plus CSS, gzipped, must stay at or under
+//    INITIAL_GZIP_BUDGET bytes. The chunk table is printed on every
+//    run so growth is visible, and crossing the budget fails the
+//    run. The dist checks only bite when dist/ exists: the shipping
+//    gate is npm run build followed by npm test. See PERFORMANCE.md.
+const isThumbUrl = (u) =>
+  typeof u === "string" &&
+  (u.startsWith("https://thumb.wikimedia.org/") || u.includes("/thumb/"));
+for (const im of images ?? []) {
+  if (im.image && !isThumbUrl(im.image))
+    fail(`budget: image ${im.id} points at a full-resolution original instead of a thumbnail: ${im.image}`);
+}
+for (const v of venues ?? []) {
+  if (v.image && !isThumbUrl(v.image))
+    fail(`budget: venue ${v.name} image points at a full-resolution original instead of a thumbnail: ${v.image}`);
+}
+
+const INITIAL_GZIP_BUDGET = 345000;
+const distIndex = join(root, "dist", "index.html");
+const distAssets = join(root, "dist", "assets");
+if (existsSync(distIndex) && existsSync(distAssets)) {
+  const html = readFileSync(distIndex, "utf8");
+  const initialRefs = new Set(
+    [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+\.(?:js|css))"/g)].map((m) => m[1])
+  );
+  let initialRaw = 0;
+  let initialGzip = 0;
+  const chunkRows = [];
+  for (const name of readdirSync(distAssets)) {
+    const buf = readFileSync(join(distAssets, name));
+    const gz = gzipSync(buf).length;
+    const initial = initialRefs.has(`assets/${name}`);
+    if (initial) {
+      initialRaw += buf.length;
+      initialGzip += gz;
+    }
+    chunkRows.push({ name, raw: buf.length, gz, initial });
+  }
+  chunkRows.sort((a, b) => b.raw - a.raw);
+  console.log("performance budget: dist chunks (raw / gzip bytes):");
+  for (const r of chunkRows)
+    console.log(`  ${r.initial ? "initial" : "lazy   "} ${r.name}: ${r.raw} / ${r.gz}`);
+  console.log(
+    `performance budget: initial load is ${initialRaw} raw / ${initialGzip} gzip, budget is ${INITIAL_GZIP_BUDGET} gzip`
+  );
+  if (initialGzip > INITIAL_GZIP_BUDGET)
+    fail(
+      `budget: initial load gzip ${initialGzip} exceeds the budget of ${INITIAL_GZIP_BUDGET} bytes (see PERFORMANCE.md)`
+    );
+} else {
+  console.log(
+    "performance budget: dist/ not found, chunk sizes not checked. Run npm run build, then npm test again, before shipping."
+  );
+}
 
 console.log(
   `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights), iconic images: ${images.length}, quotes: ${Object.keys(quotes).length} fighters, ${quoteCount} quotes`

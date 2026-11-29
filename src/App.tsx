@@ -1,40 +1,56 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import HomeBand, { HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
-import FighterProfile from "./components/FighterProfile";
-import Explorer from "./components/Explorer";
-import Simulator from "./components/Simulator";
-import Tournament from "./components/Tournament";
-import DreamCard from "./components/DreamCard";
-import Compare from "./components/Compare";
-import GoatIndex from "./components/GoatIndex";
-import Advisors from "./components/Advisors";
-import Timeline from "./components/Timeline";
-import Lineage from "./components/Lineage";
-import Rivalries from "./components/Rivalries";
-import Upcoming from "./components/Upcoming";
-import Results from "./components/Results";
-import Wonders from "./components/Wonders";
-import FunFacts from "./components/FunFacts";
-import Search from "./components/Search";
-import Venues from "./components/Venues";
-import Gallery from "./components/Gallery";
 import FactBadge from "./components/FactBadge";
-import { PhotoCredit, SectionBackdrop } from "./components/Photo";
-import { Methodology, Sources } from "./components/InfoPages";
 import {
   FIGHTERS,
-  FIGHTS,
   Fighter,
   LENSES,
   LensKey,
   VENUES,
   Venue,
   countryAggregates,
-  fightPhotoFor,
-  imageById,
 } from "./lib/derived";
+
+/* View-level code splitting (v13): the entry bundle carries the     */
+/* shell and the home (map) view only. Every other view is a lazy    */
+/* chunk the browser fetches the first time the reader opens it, so  */
+/* the first download stays small no matter how many views the atlas */
+/* grows. A cold load on a fighter or venue deep link sets the view  */
+/* state from the hash exactly as before; Suspense shows the loading */
+/* note while that view's chunk arrives, then the page renders.      */
+const Explorer = lazy(() => import("./components/Explorer"));
+const FighterProfile = lazy(() => import("./components/FighterProfile"));
+const Search = lazy(() => import("./components/Search"));
+const Venues = lazy(() => import("./components/Venues"));
+const FunFacts = lazy(() => import("./components/FunFacts"));
+const Gallery = lazy(() => import("./components/Gallery"));
+const Simulator = lazy(() => import("./components/Simulator"));
+const Tournament = lazy(() => import("./components/Tournament"));
+const DreamCard = lazy(() => import("./components/DreamCard"));
+const Compare = lazy(() => import("./components/Compare"));
+const GoatIndex = lazy(() => import("./components/GoatIndex"));
+const Advisors = lazy(() => import("./components/Advisors"));
+const Timeline = lazy(() => import("./components/Timeline"));
+const Lineage = lazy(() => import("./components/Lineage"));
+const Rivalries = lazy(() => import("./components/Rivalries"));
+const Wonders = lazy(() => import("./components/Wonders"));
+const LegendaryFights = lazy(() => import("./components/LegendaryFights"));
+const Upcoming = lazy(() => import("./components/Upcoming"));
+const Results = lazy(() => import("./components/Results"));
+const Methodology = lazy(() =>
+  import("./components/InfoPages").then((m) => ({ default: m.Methodology }))
+);
+const Sources = lazy(() =>
+  import("./components/InfoPages").then((m) => ({ default: m.Sources }))
+);
+
+const ViewLoading = () => (
+  <div className="py-16 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-faded">
+    Loading the atlas
+  </div>
+);
 
 /* Deep links (v12): #/fighter/<slug> and #/venue/<slug>, where the
    slug is the name lowercased with every run of non-alphanumerics
@@ -339,6 +355,7 @@ export default function App() {
           </div>
         )}
 
+        <Suspense fallback={<ViewLoading />}>
         {view === "explorer" && (
           <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
             <Explorer onSelect={setSelected} />
@@ -406,78 +423,7 @@ export default function App() {
 
         {view === "wonders" && <Wonders onSelect={openProfile} />}
 
-        {view === "fights" && (
-          <div>
-            <div className="relative overflow-hidden border border-line bg-card">
-              {imageById("soldier-field-1927") && (
-                <SectionBackdrop image={imageById("soldier-field-1927")!} />
-              )}
-              <div className="relative max-w-3xl p-6">
-                <h2 className="poster-title text-4xl text-bone md:text-5xl">
-                  Legendary <span className="text-crimson">Fights</span>
-                </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
-                  The nights the sport still talks about. Significance is an editorial score from 1 to 100:
-                  cultural weight, what was at stake, and how long the argument has lasted. Where Wikimedia
-                  Commons holds a free photograph of the fight, or of its men in that era, the card carries
-                  it; the rest wear the poster treatment rather than a borrowed image.
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {[...FIGHTS]
-                .sort((a, b) => b.year - a.year)
-                .map((f) => {
-                  const photo = fightPhotoFor(f.name);
-                  return (
-                    <article
-                      key={f.name}
-                      className="overflow-hidden border border-line bg-card transition duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
-                    >
-                      {photo ? (
-                        <figure className="border-b border-line">
-                          <img
-                            src={photo.image}
-                            alt={`${photo.title}. ${photo.caption}`}
-                            loading="lazy"
-                            width={photo.width}
-                            height={photo.height}
-                            className="photo-duotone h-44 w-full object-cover"
-                          />
-                          <PhotoCredit image={photo} />
-                        </figure>
-                      ) : (
-                        <div
-                          className="flex h-24 items-center justify-center border-b border-line bg-coal px-4 text-center"
-                          aria-label={`No photograph available for ${f.name}`}
-                        >
-                          <div>
-                            <div className="poster-title text-xl text-gold/60">{f.name}</div>
-                            <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.25em] text-faded">
-                              No Commons photograph yet
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                      <div className="p-4">
-                        <div className="flex items-baseline justify-between">
-                          <span className="poster-title text-2xl text-gold">{f.year}</span>
-                          <span className="font-mono text-[11px] uppercase tracking-widest text-crimson">
-                            Significance {f.significance}
-                          </span>
-                        </div>
-                        <h4 className="mt-1 text-lg font-bold">{f.name}</h4>
-                        <div className="font-mono text-xs text-faded">
-                          {f.fighterA} vs {f.fighterB} · {f.venue}, {f.city}, {f.country}
-                        </div>
-                        <p className="mt-2 text-sm leading-relaxed text-bone/85">{f.result}</p>
-                      </div>
-                    </article>
-                  );
-                })}
-            </div>
-          </div>
-        )}
+        {view === "fights" && <LegendaryFights />}
 
         {view === "upcoming" && <Upcoming />}
 
@@ -485,6 +431,7 @@ export default function App() {
 
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}
+        </Suspense>
 
         {view === "advisors" && selected && (
           <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
