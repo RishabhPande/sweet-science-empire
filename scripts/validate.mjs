@@ -53,6 +53,11 @@ const COUNTRIES = [
   "Montenegro", "Bahamas", "Kenya", "Spain", "Trinidad and Tobago",
   "Turkey", "Malawi", "Croatia", "Bulgaria", "Mongolia", "Czech Republic",
   "Pakistan", "Kyrgyzstan", "India", "Guyana", "Israel", "Senegal",
+  "Albania", "Angola", "Belize", "Bolivia", "Bosnia and Herzegovina",
+  "Egypt", "Guatemala", "Iraq", "Laos", "Libya", "Lithuania", "Malaysia",
+  "Malta", "Monaco", "Morocco", "Namibia", "Nepal", "Paraguay", "Serbia",
+  "Sierra Leone", "Slovenia", "Syria", "Tajikistan", "Tanzania",
+  "Tunisia", "Vietnam", "Zambia",
 ];
 for (const f of fighters) {
   for (const k of required) {

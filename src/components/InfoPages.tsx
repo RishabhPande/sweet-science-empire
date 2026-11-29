@@ -184,6 +184,18 @@ export function Methodology() {
           Veeraphol Sahaprom, Vitali Klitschko, Cecilia Braekhus, Fritzie Zivic, Rosenbloom), so
           78 fighters now carry one.
         </p>
+        <p className="mt-1">
+          Version 7 is the small nations round: 121 more fighters take the roster to 774, and 27
+          countries appear on the map for the first time, from Albania and Angola to Vietnam and
+          Zambia. The new flags arrive with their heroes: Verno Phillips of Belize, Taoufik
+          Belbouli of Tunisia, Lottie Mwale of Zambia, Jan Zaveck of Slovenia, and Nguyen Thi Thu
+          Nhi, the first Vietnamese world champion. The thin countries of the earlier versions get
+          depth, too: the Bahamas add their first world champion, Elisha Obed; Panama add Frazer,
+          Pinder and Mosquera; the Netherlands go from one fighter to five behind Regilio Tuur.
+          Twelve women join, led by Hanna Gabriels, a four division champion from Costa Rica. The
+          standards did not move: every record was checked on the fighter's Wikipedia page, and
+          anyone whose page argued with itself was left out.
+        </p>
       </section>
 
       <section>
@@ -214,7 +226,7 @@ export function Methodology() {
           2004: the chain recognizes Wladimir Klitschko from his 2009 stoppage of Ruslan Chagaev,
           where some lists wait for the 2013 Alexander Povetkin win. Reasonable lists differ at
           exactly these points; the chain says which side it took and why. Three holders (Braddock,
-          Leon Spinks, and Shannon Briggs) are not among the 653 roster
+          Leon Spinks, and Shannon Briggs) are not among the 774 roster
           fighters and appear as plain nodes; Michael Spinks and Buster Douglas, plain nodes when
           this view shipped in v4, joined the roster in v5. The validator checks the chain mechanically on every
           build: every non-vacancy link must name the previous holder as the man beaten, and the
