@@ -62,7 +62,9 @@ export const GYMS = gymsRaw as Gym[];
 /* them, so coverage again matches the current top 50. Fighters who    */
 /* dropped out of the top 50 keep their timelines, and v4.1 added     */
 /* Frazier, Tyson and Leonard; v5 added Halmich, Serrano, Koseki,      */
-/* Torres, Narvaez, Shields and McCallum, so 72 fighters carry one.    */
+/* Torres, Narvaez, Shields and McCallum, so 72 fighters carried one;  */
+/* v6 added Elorde, Veeraphol, Vitali Klitschko and Braekhus, whom    */
+/* the bigger roster pushed into the top 50, so 78 fighters carry one, v6 also adding Zivic and Rosenbloom. */
 /* These are                                                         */
 /* NOT complete records, only key bouts from widely published          */
 /* bout summaries. Method and rounds are included only where they are  */
@@ -250,6 +252,30 @@ export const COUNTRY_ID: Record<string, string> = {
   Latvia: "428",
   Uganda: "800",
   Uzbekistan: "860",
+  "Dominican Republic": "214",
+  Peru: "604",
+  Uruguay: "858",
+  Finland: "246",
+  Greece: "300",
+  Cameroon: "120",
+  Zimbabwe: "716",
+  Montenegro: "499",
+  Bahamas: "044",
+  Kenya: "404",
+  Spain: "724",
+  "Trinidad and Tobago": "780",
+  Turkey: "792",
+  Malawi: "454",
+  Croatia: "191",
+  Bulgaria: "100",
+  Mongolia: "496",
+  "Czech Republic": "203",
+  Pakistan: "586",
+  Kyrgyzstan: "417",
+  India: "356",
+  Guyana: "328",
+  Israel: "376",
+  Senegal: "686",
 };
 
 /* --------------------------- lenses ------------------------------- */

@@ -171,6 +171,19 @@ export function Methodology() {
           Uzbekistan) take the map to 47 nations. Seven fighters gained career timelines, among them
           Halmich, Amanda Serrano and Omar Narvaez, so 72 fighters now carry one.
         </p>
+        <p className="mt-1">
+          Version 6 is the biggest expansion yet: 247 more fighters take the roster to 653, and the
+          women's roster more than doubles, from 48 to 109, with Germany's champions (Ina Menzer,
+          Hulya Sahin, Sarah Bormann), Mexico's (Yessica Chavez, Yazmin Rivas, Lourdes Juarez),
+          Japan's atomweights (Etsuko Tada, Tenkai Tsunami, Yuko Kuroki), the heavyweight women
+          (Vonda Ward, Natascha Ragosina, Lani Daniels) and the modern era in depth (Anne Sophie
+          Mathis, Ebanie Bridges, Skye Nicolson, Kim Clavel, Estelle Mossely). The men gain the
+          missing champions of every era, from Battling Siki, Maxie Rosenbloom and Gabriel Elorde
+          to the Korean and Thai champions of the eighties and today's contenders, and 24 new
+          countries take the map to 71 nations. Six fighters gained career timelines (Elorde,
+          Veeraphol Sahaprom, Vitali Klitschko, Cecilia Braekhus, Fritzie Zivic, Rosenbloom), so
+          78 fighters now carry one.
+        </p>
       </section>
 
       <section>
@@ -201,7 +214,7 @@ export function Methodology() {
           2004: the chain recognizes Wladimir Klitschko from his 2009 stoppage of Ruslan Chagaev,
           where some lists wait for the 2013 Alexander Povetkin win. Reasonable lists differ at
           exactly these points; the chain says which side it took and why. Three holders (Braddock,
-          Leon Spinks, and Shannon Briggs) are not among the 406 roster
+          Leon Spinks, and Shannon Briggs) are not among the 653 roster
           fighters and appear as plain nodes; Michael Spinks and Buster Douglas, plain nodes when
           this view shipped in v4, joined the roster in v5. The validator checks the chain mechanically on every
           build: every non-vacancy link must name the previous holder as the man beaten, and the
@@ -212,7 +225,7 @@ export function Methodology() {
       <section>
         <h4 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h4>
         <p className="mt-1">
-          The Rivalries view is derived, not written: it is computed at load from the 72 career
+          The Rivalries view is derived, not written: it is computed at load from the 78 career
           timelines. A meeting appears only when the fight is in at least one man's key-bout
           timeline and the opponent also carries a timeline, so the web shows famous meetings, not
           complete records; two men who really fought are absent if the fight made neither

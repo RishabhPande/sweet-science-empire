@@ -48,7 +48,11 @@ const COUNTRIES = [
   "Armenia", "Democratic Republic of the Congo", "Saudi Arabia", "France",
   "Poland", "Romania", "Hungary", "Colombia", "Venezuela", "South Africa",
   "Indonesia", "South Korea", "Netherlands", "Norway", "Belgium",
-  "Costa Rica", "Latvia", "Uganda", "Uzbekistan",
+  "Costa Rica", "Latvia", "Uganda", "Uzbekistan", "Dominican Republic",
+  "Peru", "Uruguay", "Finland", "Greece", "Cameroon", "Zimbabwe",
+  "Montenegro", "Bahamas", "Kenya", "Spain", "Trinidad and Tobago",
+  "Turkey", "Malawi", "Croatia", "Bulgaria", "Mongolia", "Czech Republic",
+  "Pakistan", "Kyrgyzstan", "India", "Guyana", "Israel", "Senegal",
 ];
 for (const f of fighters) {
   for (const k of required) {
@@ -133,16 +137,17 @@ writeFileSync(
 // close the famous gaps in the rivalry web, so it held 65; v5 added
 // timelines for Halmich, Serrano, Koseki, Torres and Narvaez, plus
 // Shields and McCallum, whom the bigger roster pushed into the top 50,
-// so it now holds 72. The
-// checks here are: the set holds
-// exactly 72 fighters, every fighter in the current Prestige top 50 has
+// so it held 72; v6 added Elorde, Veeraphol, Vitali Klitschko and
+// Braekhus, pushed into the top 50 by the v6 roster, and v6 also added timelines for Fritzie Zivic and Maxie Rosenbloom, so it now holds 78.
+// The checks here are: the set holds
+// exactly 78 fighters, every fighter in the current Prestige top 50 has
 // a timeline (Prestige computed with the same formula as
 // src/lib/derived.ts), every timeline fighter exists in the roster, and
 // every timeline is internally sound (fields, chronology, years inside
 // the career, and W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-if (Object.keys(bouts).length !== 72)
-  fail(`bouts: expected 72 timeline fighters, found ${Object.keys(bouts).length}`);
+if (Object.keys(bouts).length !== 78)
+  fail(`bouts: expected 78 timeline fighters, found ${Object.keys(bouts).length}`);
 const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
 const prestigeOf = (f) => {
   const totalBouts = f.wins + f.losses + f.draws;
