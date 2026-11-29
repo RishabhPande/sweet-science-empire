@@ -97,6 +97,18 @@ button {
   outline-offset: 5px;
 }
 
+/* Photography treatment (v9): every Commons photo is pulled toward the
+   house palette, grayscale with a warm gold sepia, so a 1938 wire
+   photo and a 2012 digital shot sit comfortably on the same page. The
+   hero gets a deeper, darker grade so the poster type stays on top. */
+.photo-duotone {
+  filter: grayscale(1) sepia(0.32) contrast(1.06) brightness(0.94);
+}
+
+.photo-hero {
+  filter: grayscale(1) sepia(0.3) contrast(1.1) brightness(0.66);
+}
+
 @keyframes viewIn {
   from {
     opacity: 0;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Fighter, VENUES, Venue, byName } from "../lib/derived";
+import { Fighter, VENUES, Venue, byName, imageById } from "../lib/derived";
+import { SectionBackdrop } from "./Photo";
 
 // The 30 rooms (v8): an index of poster cards with Commons photographs
 // and credits, and a detail view per venue with its iconic fights.
@@ -168,16 +169,22 @@ export default function Venues({
   const withPhotos = VENUES.filter((v) => v.image).length;
   return (
     <div>
-      <div className="max-w-3xl">
-        <h2 className="poster-title text-4xl text-bone md:text-5xl">
-          The <span className="text-crimson">Rooms</span>
-        </h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-bone/85">
-          Thirty stadiums and arenas where boxing history was made, from the Garden to Korakuen
-          Hall. {withPhotos} carry a Wikimedia Commons photograph, credited under each picture;
-          the rest wear a poster placeholder rather than a borrowed image. Open a room for the
-          nights that made it famous.
-        </p>
+      <div className="relative overflow-hidden border border-line bg-card">
+        {imageById("mgm-ring-2008") && <SectionBackdrop image={imageById("mgm-ring-2008")!} />}
+        <div className="relative max-w-3xl p-6">
+          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+            The <span className="text-crimson">Rooms</span>
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
+            Thirty stadiums and arenas where boxing history was made, from the Garden to Korakuen
+            Hall. {withPhotos} carry a Wikimedia Commons photograph, credited under each picture;
+            the rest wear a poster placeholder rather than a borrowed image. Open a room for the
+            nights that made it famous.
+          </p>
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-faded">
+            Behind the type: the MGM Grand ring set for Pacquiao and De La Hoya, 2008, CC BY 2.0
+          </p>
+        </div>
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

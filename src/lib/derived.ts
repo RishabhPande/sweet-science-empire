@@ -4,6 +4,7 @@ import gymsRaw from "../data/gyms.json";
 import boutsRaw from "../data/bouts.json";
 import funFactsRaw from "../data/funfacts.json";
 import venuesRaw from "../data/venues.json";
+import imagesRaw from "../data/images.json";
 
 export interface Fighter {
   name: string;
@@ -90,6 +91,85 @@ export const VENUES = venuesRaw as Venue[];
 
 export const venueByName = (name: string): Venue | undefined =>
   VENUES.find((v) => v.name === name);
+
+/* ------------------------- iconic images -------------------------- */
+/* The v9 photography layer. Every image is a Wikimedia Commons file  */
+/* verified public domain or CC0 / CC BY / CC BY-SA on its Commons    */
+/* page before it was added, with the photographer credit and        */
+/* license carried in the data and shown wherever the photo appears. */
+/* Famous is not the same as free: the copyrighted wire classics     */
+/* (the Leifer Ali and Liston shot above all) are deliberately not   */
+/* here. The set leans on the public domain goldmine: Bain News,     */
+/* the Library of Congress, the World Telegram archive, the LA Daily */
+/* News collection at UCLA, and the Smithsonian.                     */
+
+export type ImageCategory =
+  | "fight"
+  | "portrait"
+  | "training"
+  | "gloves"
+  | "ring"
+  | "weigh-in"
+  | "crowd";
+
+export interface IconicImage {
+  id: string;
+  title: string;
+  category: ImageCategory;
+  year: number | null;
+  fighter: string | null;
+  fight: string | null;
+  caption: string;
+  image: string;
+  imageCredit: string;
+  imageSource: string;
+  width: number;
+  height: number;
+}
+
+export const IMAGES = imagesRaw as IconicImage[];
+
+export const imageById = (id: string): IconicImage | undefined =>
+  IMAGES.find((i) => i.id === id);
+
+/* The landing hero: Louis over Schmeling, 1938. */
+export const HERO_IMAGE = imageById("louis-schmeling-1938")!;
+
+/* Fighter card photographs. Only the Prestige top group, and only    */
+/* where Commons holds a verified free portrait or action shot of    */
+/* the man in his era. Everyone else keeps the clean typographic     */
+/* card rather than a borrowed or modern publicity photo.            */
+const CARD_PHOTO: Record<string, string> = {
+  "Henry Armstrong": "armstrong-portrait-1940",
+  "Joe Louis": "louis-portrait-1938",
+  "Willie Pep": "pep-stoltz-1943",
+  "Sugar Ray Robinson": "robinson-wanes-1950",
+  "Muhammad Ali": "ali-portrait-1967",
+  "Archie Moore": "moore-portrait-1950s",
+  "Floyd Mayweather Jr.": "mayweather-marquez-2009",
+};
+
+export const cardPhotoFor = (name: string): IconicImage | undefined => {
+  const id = CARD_PHOTO[name];
+  return id ? imageById(id) : undefined;
+};
+
+/* Legendary Fights photographs, keyed by the fight's name in         */
+/* fights.json. Only fights where Commons holds a free photograph    */
+/* of the fight itself, or of its fighters in that era, get one;     */
+/* the rest keep the poster placeholder treatment.                   */
+const FIGHT_PHOTO: Record<string, string> = {
+  "The Long Count Fight": "long-count-1927",
+  "Louis vs Schmeling II": "louis-schmeling-1938",
+  "The St. Valentine's Day Massacre": "robinson-wanes-1950",
+  "Marciano vs Walcott I": "marciano-1953",
+  "Ali vs Liston II": "ali-liston-1965",
+};
+
+export const fightPhotoFor = (name: string): IconicImage | undefined => {
+  const id = FIGHT_PHOTO[name];
+  return id ? imageById(id) : undefined;
+};
 
 /* --------------------- career timeline bouts ---------------------- */
 /* Key bouts for the current top 50 by Prestige. The first timelines   */

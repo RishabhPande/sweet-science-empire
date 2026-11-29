@@ -6,11 +6,13 @@ import {
   Fighter,
   RatingMode,
   boutsFor,
+  cardPhotoFor,
   cohortOf,
   funFactsFor,
   ratingsFor,
 } from "../lib/derived";
 import FactBadge from "./FactBadge";
+import { PhotoCredit } from "./Photo";
 
 function Bar({ label, value, color }: { label: string; value: number; color: string }) {
   return (
@@ -67,9 +69,23 @@ export default function FighterCard({
   const cohort = cohortOf(fighter);
   const timeline = boutsFor(fighter.name);
   const funFacts = funFactsFor(fighter.name);
+  const photo = cardPhotoFor(fighter.name);
   const record = `${fighter.wins}-${fighter.losses}-${fighter.draws}`;
   return (
     <div className="border border-line bg-card p-5 shadow-2xl">
+      {photo && (
+        <figure className="-mx-5 -mt-5 mb-4 border-b border-line">
+          <img
+            src={photo.image}
+            alt={`${photo.title}. ${photo.caption}`}
+            loading="lazy"
+            width={photo.width}
+            height={photo.height}
+            className="photo-duotone h-48 w-full object-cover object-top"
+          />
+          <PhotoCredit image={photo} />
+        </figure>
+      )}
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-widest text-gold">

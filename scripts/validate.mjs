@@ -17,6 +17,7 @@ const lineage = JSON.parse(readFileSync(join(root, "src/data/lineage.json"), "ut
 const upcoming = JSON.parse(readFileSync(join(root, "src/data/upcoming.json"), "utf8"));
 const recent = JSON.parse(readFileSync(join(root, "src/data/recent.json"), "utf8"));
 const venues = JSON.parse(readFileSync(join(root, "src/data/venues.json"), "utf8"));
+const images = JSON.parse(readFileSync(join(root, "src/data/images.json"), "utf8"));
 
 let failures = 0;
 const fail = (msg) => {
@@ -473,8 +474,57 @@ for (const v of venues ?? []) {
   }
 }
 
+// Iconic images (v9). The photography layer. Every entry is a
+// Wikimedia Commons file verified public domain or CC0 / CC BY /
+// CC BY-SA on its Commons page before admission: the image URL must
+// sit on upload.wikimedia.org or thumb.wikimedia.org, the source
+// must be the Commons file page, and the credit must name the free
+// license. Captions, titles and credits carry no em-dash or en-dash.
+// A linked fighter must be in the roster and a linked fight must be
+// in fights.json, so the gallery and card lookups can never dangle.
+const IMAGE_CATEGORIES = ["fight", "portrait", "training", "gloves", "ring", "weigh-in", "crowd"];
+if (!Array.isArray(images) || images.length < 15 || images.length > 30)
+  fail(`images: expected 15 to 30 curated images, found ${Array.isArray(images) ? images.length : "none"}`);
+const imageIds = new Set();
+const fightNames = new Set(fights.map((f) => f.name));
+for (const im of images ?? []) {
+  const tag = `images: ${im.id ?? "?"}`;
+  for (const k of ["id", "title", "category", "year", "fighter", "fight", "caption", "image", "imageCredit", "imageSource", "width", "height"]) {
+    if (!(k in im)) fail(`${tag}: missing field ${k}`);
+  }
+  if (imageIds.has(im.id)) fail(`${tag}: duplicate image id`);
+  imageIds.add(im.id);
+  if (!IMAGE_CATEGORIES.includes(im.category)) fail(`${tag}: unknown category ${im.category}`);
+  if (typeof im.title !== "string" || im.title.trim().length < 4)
+    fail(`${tag}: title missing or too short`);
+  else if (/[—–]/.test(im.title)) fail(`${tag}: title contains an em-dash or en-dash`);
+  if (typeof im.caption !== "string" || im.caption.trim().length < 40)
+    fail(`${tag}: caption missing or too short`);
+  else if (/[—–]/.test(im.caption)) fail(`${tag}: caption contains an em-dash or en-dash`);
+  if (im.year !== null && (!Number.isInteger(im.year) || im.year < 1900 || im.year > 2026))
+    fail(`${tag}: year ${im.year} out of range`);
+  if (im.fighter !== null && !byFighterName.has(im.fighter))
+    fail(`${tag}: fighter ${im.fighter} is not in the roster`);
+  if (im.fight !== null && !fightNames.has(im.fight))
+    fail(`${tag}: fight ${im.fight} is not in fights.json`);
+  if (!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(im.image ?? ""))
+    fail(`${tag}: image is not a Wikimedia URL: ${im.image}`);
+  if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(im.imageSource ?? ""))
+    fail(`${tag}: image source is not a Commons file page: ${im.imageSource}`);
+  if (!FREE_LICENSE.test(im.imageCredit ?? ""))
+    fail(`${tag}: image credit names no free license: ${im.imageCredit}`);
+  else if (/[—–]/.test(im.imageCredit)) fail(`${tag}: credit contains an em-dash or en-dash`);
+  if (!Number.isInteger(im.width) || im.width < 300 || !Number.isInteger(im.height) || im.height < 300)
+    fail(`${tag}: implausible dimensions ${im.width}x${im.height}`);
+}
+// The three structural anchors the UI hard-codes must exist: the
+// landing hero, and one backdrop image for each dressed section.
+for (const anchor of ["louis-schmeling-1938", "tunney-gloves-1927", "mgm-ring-2008", "armstrong-wraps", "soldier-field-1927"]) {
+  if (!imageIds.has(anchor)) fail(`images: UI anchor image ${anchor} is missing`);
+}
+
 console.log(
-  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights)`
+  `fighters: ${fighters.length}, fights: ${fights.length}, gyms/arenas: ${gyms.length}, nations: ${nationsList.length}, timelines: ${Object.keys(bouts).length} fighters, ${boutCount} key bouts, fun facts: ${Object.keys(funfacts).length} fighters, ${funFactCount} facts, lineage: ${lineage.length} links (${lineageInRoster} holders in the roster), mirrored rivalry records: ${mirroredPairs}, upcoming: ${upcoming.fights.length} fights, recent: ${recent.fights.length} results, venues: ${venues.length} (${venuePhotoCount} with Commons photos, ${venueFightCount} iconic fights), iconic images: ${images.length}`
 );
 if (failures > 0) {
   console.error(`${failures} validation failure(s)`);

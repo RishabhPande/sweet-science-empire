@@ -4,8 +4,10 @@ import {
   FUN_FACTS,
   Fighter,
   byName,
+  imageById,
 } from "../lib/derived";
 import FactBadge from "./FactBadge";
+import { SectionBackdrop } from "./Photo";
 
 type FlatFact = { fighter: Fighter; fact: string; career: boolean };
 
@@ -47,16 +49,24 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
 
   return (
     <div>
-      <div className="max-w-3xl">
-        <h2 className="poster-title text-4xl text-bone md:text-5xl">
-          Fun <span className="text-crimson">Facts</span>
-        </h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-bone/85">
-          {FLAT.length} stories from {FACT_FIGHTERS.length} careers, gathered from the fighters' own
-          histories. The record books hold the numbers; these are the tales fans trade. Draw one at
-          random, or browse fighter by fighter. A gold Facts marker follows these fighters everywhere
-          else in the atlas, so you can spot them in the Explorer, the rankings and the map.
-        </p>
+      <div className="relative overflow-hidden border border-line bg-card">
+        {imageById("tunney-gloves-1927") && (
+          <SectionBackdrop image={imageById("tunney-gloves-1927")!} />
+        )}
+        <div className="relative max-w-3xl p-6">
+          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+            Fun <span className="text-crimson">Facts</span>
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
+            {FLAT.length} stories from {FACT_FIGHTERS.length} careers, gathered from the fighters' own
+            histories. The record books hold the numbers; these are the tales fans trade. Draw one at
+            random, or browse fighter by fighter. A gold Facts marker follows these fighters everywhere
+            else in the atlas, so you can spot them in the Explorer, the rankings and the map.
+          </p>
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-faded">
+            Behind the type: the gloves Gene Tunney wore in the Long Count Fight, Smithsonian, CC0
+          </p>
+        </div>
       </div>
 
       <section className="poster-frame mt-6 bg-card p-6 md:p-8" aria-live="polite">

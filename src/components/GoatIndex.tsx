@@ -6,8 +6,10 @@ import {
   GoatComponentKey,
   RatingMode,
   goatRanking,
+  imageById,
 } from "../lib/derived";
 import FactBadge from "./FactBadge";
+import { SectionBackdrop } from "./Photo";
 
 export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void }) {
   const [mode, setMode] = useState<RatingMode>("raw");
@@ -28,13 +30,24 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
 
   return (
     <div>
-      <p className="max-w-3xl text-[15px] text-bone/85">
-        One ranking of the whole roster, built from six components: Prestige, Power, Chin, Ring IQ,
-        Heart, and Resume, the championship body of work. The composite is a weighted mean of the six.
-        Move the sliders and the list reorders live: the ranking is an argument, and the weights are
-        where the argument lives. The default weights and the Resume formula are written out on the
-        Methodology page.
-      </p>
+      <div className="relative overflow-hidden border border-line bg-card">
+        {imageById("armstrong-wraps") && <SectionBackdrop image={imageById("armstrong-wraps")!} />}
+        <div className="relative max-w-3xl p-6">
+          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+            The GOAT <span className="text-crimson">Index</span>
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
+            One ranking of the whole roster, built from six components: Prestige, Power, Chin, Ring IQ,
+            Heart, and Resume, the championship body of work. The composite is a weighted mean of the six.
+            Move the sliders and the list reorders live: the ranking is an argument, and the weights are
+            where the argument lives. The default weights and the Resume formula are written out on the
+            Methodology page.
+          </p>
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-faded">
+            Behind the type: Henry Armstrong has his hands wrapped, Los Angeles Daily News, CC BY 4.0
+          </p>
+        </div>
+      </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[340px_1fr]">
         <div className="border border-line bg-card p-4">
