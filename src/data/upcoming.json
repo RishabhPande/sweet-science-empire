@@ -71,6 +71,16 @@
    "watch": "DAZN"
   },
   {
+   "city": "Accra",
+   "date": "2026-12-20",
+   "fighterA": "Jarrell Miller",
+   "fighterB": "Tony Yoka",
+   "note": "Miller, the WBA's No. 1 heavyweight, faces the 2016 Olympic gold medallist in the main event of Matchroom's second show in Accra.",
+   "stakes": null,
+   "venue": "The Grand Arena",
+   "watch": "DAZN"
+  },
+  {
    "city": "Dubai",
    "date": "2026-12-24",
    "fighterA": "Jake Paul",
@@ -97,7 +107,17 @@
    "fighterB": "Skye Falzon",
    "note": null,
    "stakes": "WBA and WBO women's featherweight titles",
-   "venue": "TBA",
+   "venue": "Coliseo de Puerto Rico",
+   "watch": "TNT and DAZN"
+  },
+  {
+   "city": "San Juan",
+   "date": "2027-01-09",
+   "fighterA": "Oscar Collazo",
+   "fighterB": "Joey Canoy",
+   "note": "Co-main event on the Serrano card; Collazo defends his minimumweight title at home in Puerto Rico.",
+   "stakes": "WBA minimumweight title",
+   "venue": "Coliseo de Puerto Rico",
    "watch": "TNT and DAZN"
   },
   {
@@ -151,5 +171,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-11-29"
+ "lastUpdated": "2026-11-30"
 }
