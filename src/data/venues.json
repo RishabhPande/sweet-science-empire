@@ -952,5 +952,403 @@
     "note": "Usyk beat Fury again, on points, to close their rivalry seven months after the first fight."
    }
   ]
+ },
+ {
+  "name": "Grand Olympic Auditorium",
+  "city": "Los Angeles",
+  "country": "United States",
+  "capacity": 10400,
+  "opened": 1925,
+  "closed": 2005,
+  "note": "Los Angeles boxing landmark that hosted weekly cards for decades and staged Oscar De La Hoya's first world title win in 1994.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Exterior_view_of_the_Olympic_Auditorium_in_Los_Angeles,_ca.1920-1929_(CHS-35279).jpg/1024px-Exterior_view_of_the_Olympic_Auditorium_in_Los_Angeles,_ca.1920-1929_(CHS-35279).jpg",
+  "imageCredit": "Photo by unknown author, public domain",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_Olympic_Auditorium_in_Los_Angeles,_ca.1920-1929_(CHS-35279).jpg",
+  "fights": [
+   {
+    "year": 1994,
+    "fighterA": "Oscar De La Hoya",
+    "fighterB": "Jimmi Bredahl",
+    "note": "De La Hoya won his first world title, the WBO super featherweight crown, by 10th round stoppage."
+   },
+   {
+    "year": 1994,
+    "fighterA": "James Toney",
+    "fighterB": "Tim Littles",
+    "note": "Toney stopped Littles in round four to keep his IBF super middleweight title on the arena reopening card."
+   },
+   {
+    "year": 1994,
+    "fighterA": "Oscar De La Hoya",
+    "fighterB": "John Avila",
+    "note": "De La Hoya stopped Avila in round nine to retain his WBO lightweight title."
+   }
+  ]
+ },
+ {
+  "name": "Wembley Arena",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 12500,
+  "opened": 1934,
+  "closed": null,
+  "note": "London's historic indoor arena, opened as the Empire Pool in 1934, famous for Marvin Hagler's title win over Alan Minter in 1980.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Wembley_Arena.jpg/1024px-Wembley_Arena.jpg",
+  "imageCredit": "Photo by Peter Stevens, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Wembley_Arena.jpg",
+  "fights": [
+   {
+    "year": 1980,
+    "fighterA": "Alan Minter",
+    "fighterB": "Marvin Hagler",
+    "note": "Hagler stopped Minter in three rounds to win the world middleweight title amid crowd trouble."
+   },
+   {
+    "year": 2011,
+    "fighterA": "Ricky Burns",
+    "fighterB": "Michael Katsidis",
+    "note": "Burns outpointed Katsidis to win the interim WBO lightweight title."
+   },
+   {
+    "year": 2020,
+    "fighterA": "Oleksandr Usyk",
+    "fighterB": "Derek Chisora",
+    "note": "Usyk outpointed Chisora over 12 rounds in his second heavyweight outing."
+   }
+  ]
+ },
+ {
+  "name": "Alamodome",
+  "city": "San Antonio",
+  "country": "United States",
+  "capacity": 64000,
+  "opened": 1993,
+  "closed": null,
+  "note": "San Antonio's giant domed stadium, home to major pay per view cards including the controversial Whitaker vs Chavez draw of 1993.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Gfp-texas-san-antonio-large-complex_%281%29.jpg/1024px-Gfp-texas-san-antonio-large-complex_%281%29.jpg",
+  "imageCredit": "Photo by Yinan Chen, public domain",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Gfp-texas-san-antonio-large-complex_(1).jpg",
+  "fights": [
+   {
+    "year": 1993,
+    "fighterA": "Pernell Whitaker",
+    "fighterB": "Julio Cesar Chavez",
+    "note": "Their WBC welterweight title fight ended in a majority draw widely seen as a robbery of Whitaker."
+   },
+   {
+    "year": 2013,
+    "fighterA": "Canelo Alvarez",
+    "fighterB": "Austin Trout",
+    "note": "Canelo outpointed Trout to unify the WBC and WBA super welterweight titles."
+   },
+   {
+    "year": 2020,
+    "fighterA": "Canelo Alvarez",
+    "fighterB": "Callum Smith",
+    "note": "Canelo outpointed Smith to win the WBC, WBA and Ring super middleweight titles."
+   }
+  ]
+ },
+ {
+  "name": "Houston Astrodome",
+  "city": "Houston",
+  "country": "United States",
+  "capacity": 50000,
+  "opened": 1965,
+  "closed": 2008,
+  "note": "The world's first domed stadium, where Muhammad Ali headlined four heavyweight fights between 1966 and 1971.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Astrodome_in_Houston,_Texas_-_NARA_-_100310901.jpg/770px-Astrodome_in_Houston,_Texas_-_NARA_-_100310901.jpg",
+  "imageCredit": "Photo by US National Archives and Records Administration, public domain",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Astrodome_in_Houston,_Texas_-_NARA_-_100310901.jpg",
+  "fights": [
+   {
+    "year": 1966,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Cleveland Williams",
+    "note": "Ali stopped Williams in three rounds before a record indoor crowd of 35,460 fans."
+   },
+   {
+    "year": 1967,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Ernie Terrell",
+    "note": "Ali outpointed Terrell over 15 rounds in the famous what's my name title fight."
+   },
+   {
+    "year": 1982,
+    "fighterA": "Larry Holmes",
+    "fighterB": "Randall Tex Cobb",
+    "note": "Holmes outpointed Cobb over 15 rounds to retain the WBC heavyweight title."
+   }
+  ]
+ },
+ {
+  "name": "Diriyah Arena",
+  "city": "Diriyah",
+  "country": "Saudi Arabia",
+  "capacity": 15000,
+  "opened": 2019,
+  "closed": null,
+  "note": "Purpose built Saudi arena that staged the Anthony Joshua vs Andy Ruiz Jr. rematch, the biggest heavyweight fight held in the Middle East.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "year": 2019,
+    "fighterA": "Andy Ruiz Jr.",
+    "fighterB": "Anthony Joshua",
+    "note": "Joshua outpointed Ruiz to regain his heavyweight titles in the Clash on the Dunes rematch."
+   },
+   {
+    "year": 2023,
+    "fighterA": "Jake Paul",
+    "fighterB": "Tommy Fury",
+    "note": "Fury beat Paul by split decision in a crossover bout watched around the world."
+   }
+  ]
+ },
+ {
+  "name": "Coliseo Roberto Clemente",
+  "city": "San Juan",
+  "country": "Puerto Rico",
+  "capacity": 12500,
+  "opened": 1973,
+  "closed": null,
+  "note": "Puerto Rico's national boxing stage, host of the only world heavyweight title fight held on the island and many Wilfredo Gomez classics.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "year": 1976,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Jean-Pierre Coopman",
+    "note": "Ali knocked out Coopman in round five in the only world heavyweight title fight held in Puerto Rico."
+   },
+   {
+    "year": 1978,
+    "fighterA": "Wilfredo Gomez",
+    "fighterB": "Carlos Zarate",
+    "note": "Gomez knocked out the unbeaten Zarate in round five to keep his WBC super bantamweight title in a classic rivalry fight."
+   },
+   {
+    "year": 1983,
+    "fighterA": "Edwin Rosario",
+    "fighterB": "Jose Luis Ramirez",
+    "note": "Rosario outpointed Ramirez over 12 rounds to win the vacant WBC lightweight title."
+   }
+  ]
+ },
+ {
+  "name": "Motorpoint Arena Nottingham",
+  "city": "Nottingham",
+  "country": "United Kingdom",
+  "capacity": 10000,
+  "opened": 2000,
+  "closed": null,
+  "note": "Home arena of Carl Froch, whose 2012 upset of Lucian Bute there is remembered as one of the great British fight nights.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Motorpoint_Arena_-_Nottingham_(geograph_7094777).jpg/1024px-Motorpoint_Arena_-_Nottingham_(geograph_7094777).jpg",
+  "imageCredit": "Photo by Dave Thompson, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Motorpoint_Arena_-_Nottingham_(geograph_7094777).jpg",
+  "fights": [
+   {
+    "year": 2012,
+    "fighterA": "Carl Froch",
+    "fighterB": "Lucian Bute",
+    "note": "Froch stopped the unbeaten Bute in round five to win the IBF super middleweight title in his hometown."
+   },
+   {
+    "year": 2012,
+    "fighterA": "Carl Froch",
+    "fighterB": "Yusaf Mack",
+    "note": "Froch knocked out Mack to retain his IBF super middleweight title in front of his home crowd."
+   },
+   {
+    "year": 2022,
+    "fighterA": "Leigh Wood",
+    "fighterB": "Michael Conlan",
+    "note": "Wood knocked out Conlan in the final round to keep his WBA featherweight title in a fight of the year classic."
+   }
+  ]
+ },
+ {
+  "name": "SSE Arena Belfast",
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "capacity": 11058,
+  "opened": 2000,
+  "closed": null,
+  "note": "Northern Ireland's biggest indoor arena and the home stage for Belfast world champions Carl Frampton and Ryan Burnett.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "year": 2010,
+    "fighterA": "Carl Frampton",
+    "fighterB": "Mark Quon",
+    "note": "Frampton stopped Quon in round four to win the Commonwealth super bantamweight title in his first fight at the arena."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Ryan Burnett",
+    "fighterB": "Lee Haskins",
+    "note": "Burnett outpointed Haskins to win the IBF bantamweight world title."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Ryan Burnett",
+    "fighterB": "Zhanat Zhakiyanov",
+    "note": "Burnett outpointed Zhakiyanov to add the WBA title and unify at bantamweight."
+   }
+  ]
+ },
+ {
+  "name": "Veltins Arena",
+  "city": "Gelsenkirchen",
+  "country": "Germany",
+  "capacity": 62271,
+  "opened": 2001,
+  "closed": null,
+  "note": "Schalke's football stadium in Gelsenkirchen, which drew about 60,000 fans for Wladimir Klitschko vs Ruslan Chagaev in 2009.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Veltins_Arena_by_Arne_Mueseler.jpg/1024px-Veltins_Arena_by_Arne_Mueseler.jpg",
+  "imageCredit": "Photo by Arne Müseler, CC BY-SA 3.0 DE",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Veltins_Arena_by_Arne_Mueseler.jpg",
+  "fights": [
+   {
+    "year": 2009,
+    "fighterA": "Wladimir Klitschko",
+    "fighterB": "Ruslan Chagaev",
+    "note": "Klitschko stopped Chagaev after nine rounds before about 60,000 fans, Germany's biggest boxing crowd since 1939."
+   },
+   {
+    "year": 2010,
+    "fighterA": "Vitali Klitschko",
+    "fighterB": "Albert Sosnowski",
+    "note": "Klitschko knocked out Sosnowski in round ten to retain the WBC heavyweight title."
+   }
+  ]
+ },
+ {
+  "name": "Copper Box Arena",
+  "city": "London",
+  "country": "United Kingdom",
+  "capacity": 7500,
+  "opened": 2011,
+  "closed": null,
+  "note": "Olympic Park arena from London 2012 that became a regular small hall boxing venue, hosting James DeGale's shock 2017 title loss.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Copper_Box_Arena_(geograph_3642114).jpg/1024px-Copper_Box_Arena_(geograph_3642114).jpg",
+  "imageCredit": "Photo by Paul Gillett, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Copper_Box_Arena_(geograph_3642114).jpg",
+  "fights": [
+   {
+    "year": 2013,
+    "fighterA": "Billy Joe Saunders",
+    "fighterB": "John Ryder",
+    "note": "Saunders outpointed Ryder in the first boxing show held at the Copper Box, keeping his British middleweight title."
+   },
+   {
+    "year": 2017,
+    "fighterA": "James DeGale",
+    "fighterB": "Caleb Truax",
+    "note": "Truax outpointed DeGale in a huge upset to take the IBF super middleweight title."
+   },
+   {
+    "year": 2017,
+    "fighterA": "Lee Selby",
+    "fighterB": "Eduardo Ramirez",
+    "note": "Selby outpointed Ramirez to retain his IBF featherweight world title."
+   }
+  ]
+ },
+ {
+  "name": "Fantasy Springs Resort Casino",
+  "city": "Indio",
+  "country": "United States",
+  "capacity": 3700,
+  "opened": 2004,
+  "closed": null,
+  "note": "Desert casino venue in Indio, California, a regular Golden Boy fight night stop known for the Cancio vs Machado upset of 2019.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "year": 2019,
+    "fighterA": "Alberto Machado",
+    "fighterB": "Andrew Cancio",
+    "note": "Cancio rose from a first round knockdown to knock out Machado in round four and take the WBA super featherweight title."
+   },
+   {
+    "year": 2019,
+    "fighterA": "Andrew Cancio",
+    "fighterB": "Alberto Machado",
+    "note": "Cancio stopped Machado in round three of their rematch to keep the WBA super featherweight title."
+   },
+   {
+    "year": 2019,
+    "fighterA": "Angel Acosta",
+    "fighterB": "Elwin Soto",
+    "note": "Soto knocked out Acosta in the final round to win the WBO light flyweight title in a major upset."
+   }
+  ]
+ },
+ {
+  "name": "Nippon Budokan",
+  "city": "Tokyo",
+  "country": "Japan",
+  "capacity": 14471,
+  "opened": 1964,
+  "closed": null,
+  "note": "Tokyo's martial arts hall, built for the 1964 Olympics, which hosted Muhammad Ali twice, including his 1976 bout with Antonio Inoki.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Nippon_Budokan_2010.jpg/1024px-Nippon_Budokan_2010.jpg",
+  "imageCredit": "Photo by Wiiii, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Nippon_Budokan_2010.jpg",
+  "fights": [
+   {
+    "year": 1972,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Mac Foster",
+    "note": "Ali outpointed Foster over 15 rounds in a heavyweight bout at the Budokan."
+   },
+   {
+    "year": 1976,
+    "fighterA": "Muhammad Ali",
+    "fighterB": "Antonio Inoki",
+    "note": "The hybrid rules bout between Ali and wrestler Inoki ended in a draw and foreshadowed mixed martial arts."
+   }
+  ]
+ },
+ {
+  "name": "Turning Stone Resort Casino",
+  "city": "Verona",
+  "country": "United States",
+  "capacity": 5000,
+  "opened": 1993,
+  "closed": null,
+  "note": "Upstate New York casino arena famous for Laila Ali's 1999 professional debut and the historic Ali vs Frazier daughters fight of 2001.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "year": 1999,
+    "fighterA": "Laila Ali",
+    "fighterB": "April Fowler",
+    "note": "Laila Ali won her professional debut in 31 seconds with her father Muhammad watching ringside."
+   },
+   {
+    "year": 2001,
+    "fighterA": "Laila Ali",
+    "fighterB": "Jacqui Frazier-Lyde",
+    "note": "Ali beat Frazier-Lyde on points in Ali-Frazier IV, the first pay per view card headlined by women."
+   },
+   {
+    "year": 2018,
+    "fighterA": "Sadam Ali",
+    "fighterB": "Jaime Munguia",
+    "note": "Munguia stopped Ali in round four to win the WBO super welterweight title."
+   }
+  ]
  }
 ]

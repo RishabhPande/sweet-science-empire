@@ -6635,5 +6635,103 @@
    "method": "UD",
    "rounds": 10
   }
+ ],
+ "Siriporn Thaweesuk": [
+  {
+   "year": 2005,
+   "opponent": "Maneenil Por Sirisuek",
+   "result": "W",
+   "method": "UD",
+   "rounds": 4,
+   "note": "Pro debut, fought at a correctional institute in Pathum Thani while serving a prison sentence"
+  },
+  {
+   "year": 2006,
+   "opponent": "Nanako Kikuchi",
+   "result": "L",
+   "method": "UD",
+   "rounds": 10,
+   "note": "First title shot, for the WBC strawweight crown at Klong Prem Prison"
+  },
+  {
+   "year": 2007,
+   "opponent": "Ayaka Miyao",
+   "result": "W",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Won the vacant WBC light flyweight title in a ring inside Klong Prem Prison, earning her early release"
+  },
+  {
+   "year": 2007,
+   "opponent": "Momo Koseki",
+   "result": "W",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Retained the WBC light flyweight title in Bangkok"
+  },
+  {
+   "year": 2008,
+   "opponent": "Kayoko Ebata",
+   "result": "W",
+   "method": "MD",
+   "rounds": 10,
+   "note": "Won on a majority decision in Phnom Penh"
+  },
+  {
+   "year": 2010,
+   "opponent": "Jujeath Nagaowa",
+   "result": "W",
+   "method": "TKO",
+   "rounds": 4,
+   "note": "Won the vacant WIBA mini flyweight title"
+  },
+  {
+   "year": 2011,
+   "opponent": "Gretchen Abaniel",
+   "result": "W",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Won the vacant WIBA mini flyweight title again in Bangkok"
+  },
+  {
+   "year": 2012,
+   "opponent": "Nadia Raoui",
+   "result": "L",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Fell short in a WIBA flyweight title shot in Germany"
+  },
+  {
+   "year": 2013,
+   "opponent": "Ying Li",
+   "result": "W",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Retained the WIBA mini flyweight title"
+  },
+  {
+   "year": 2015,
+   "opponent": "Marcela Soto",
+   "result": "W",
+   "method": "TKO",
+   "rounds": 9,
+   "note": "Retained the WIBA mini flyweight title"
+  },
+  {
+   "year": 2018,
+   "opponent": "Joana Pastrana",
+   "result": "L",
+   "method": "TKO",
+   "rounds": 7,
+   "note": "Stopped in an IBF mini flyweight title shot in Spain, her only stoppage loss"
+  },
+  {
+   "year": 2024,
+   "opponent": "Tenkai Tsunami",
+   "result": "L",
+   "method": "UD",
+   "rounds": 10,
+   "note": "Final fight, a WBC Silver mini flyweight title shot in Bangkok at 41"
+  }
  ]
 }

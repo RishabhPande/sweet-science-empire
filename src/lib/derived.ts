@@ -430,6 +430,7 @@ export const COUNTRY_ID: Record<string, string> = {
   Serbia: "688",
   "Sierra Leone": "694",
   Slovenia: "705",
+  Somalia: "706",
   Syria: "760",
   Tajikistan: "762",
   Tanzania: "834",

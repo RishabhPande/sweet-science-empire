@@ -60,7 +60,7 @@ const COUNTRIES = [
   "Albania", "Angola", "Belize", "Bolivia", "Bosnia and Herzegovina",
   "Egypt", "Guatemala", "Iraq", "Laos", "Libya", "Lithuania", "Malaysia",
   "Malta", "Monaco", "Morocco", "Namibia", "Nepal", "Paraguay", "Serbia",
-  "Sierra Leone", "Slovenia", "Syria", "Tajikistan", "Tanzania",
+  "Sierra Leone", "Slovenia", "Somalia", "Syria", "Tajikistan", "Tanzania",
   "Tunisia", "Vietnam", "Zambia",
 ];
 for (const f of fighters) {
@@ -147,16 +147,18 @@ writeFileSync(
 // timelines for Halmich, Serrano, Koseki, Torres and Narvaez, plus
 // Shields and McCallum, whom the bigger roster pushed into the top 50,
 // so it held 72; v6 added Elorde, Veeraphol, Vitali Klitschko and
-// Braekhus, pushed into the top 50 by the v6 roster, and v6 also added timelines for Fritzie Zivic and Maxie Rosenbloom, so it now holds 78.
+// Braekhus, pushed into the top 50 by the v6 roster, and v6 also added timelines for Fritzie Zivic and Maxie Rosenbloom, so it now holds 78;
+// v14 added Siriporn Thaweesuk, whom the v14 roster expansion pushed
+// into the top 50, so it now holds 79.
 // The checks here are: the set holds
-// exactly 78 fighters, every fighter in the current Prestige top 50 has
+// exactly 79 fighters, every fighter in the current Prestige top 50 has
 // a timeline (Prestige computed with the same formula as
 // src/lib/derived.ts), every timeline fighter exists in the roster, and
 // every timeline is internally sound (fields, chronology, years inside
 // the career, and W/L/D counts that never exceed the man's real record).
 const byFighterName = new Map(fighters.map((f) => [f.name, f]));
-if (Object.keys(bouts).length !== 78)
-  fail(`bouts: expected 78 timeline fighters, found ${Object.keys(bouts).length}`);
+if (Object.keys(bouts).length !== 79)
+  fail(`bouts: expected 79 timeline fighters, found ${Object.keys(bouts).length}`);
 const clamp99 = (v) => Math.max(1, Math.min(99, Math.round(v)));
 const prestigeOf = (f) => {
   const totalBouts = f.wins + f.losses + f.draws;
@@ -384,15 +386,15 @@ if (Array.isArray(recent.fights)) {
   }
 }
 
-// Venues (v8). Exactly 30 rooms. Every venue carries its facts (city,
+// Venues (v8, extended in v14). Exactly 43 rooms. Every venue carries its facts (city,
 // country, capacity, opened, closed), a significance note with no
 // em-dash or en-dash, and 2 to 4 iconic fights with a year and a
 // one-line note each. A venue either carries a complete Commons photo
 // set (image URL on upload.wikimedia.org or thumb.wikimedia.org, a
 // photographer credit naming a free license, and the Commons file
 // page) or carries all three as null and renders a poster placeholder.
-if (!Array.isArray(venues) || venues.length !== 30)
-  fail(`venues: expected exactly 30 venues, found ${Array.isArray(venues) ? venues.length : "none"}`);
+if (!Array.isArray(venues) || venues.length !== 43)
+  fail(`venues: expected exactly 43 venues, found ${Array.isArray(venues) ? venues.length : "none"}`);
 const venueNames = new Set();
 let venueFightCount = 0;
 let venuePhotoCount = 0;
