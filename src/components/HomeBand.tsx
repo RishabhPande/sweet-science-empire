@@ -15,6 +15,9 @@ import {
   topByPrestige,
 } from "../lib/derived";
 import { PhotoCredit } from "./Photo";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+import Stat from "./ui/Stat";
 
 // The home band (v12). The old Enter the Empire gate is gone: the
 // atlas opens on the map, and this band carries the landing page's
@@ -25,11 +28,15 @@ import { PhotoCredit } from "./Photo";
 
 export type HomePath = "explorer" | "funfacts" | "venues" | "gallery" | "goat";
 
+/* The counts in these blurbs are read from the data, never typed
+   by hand: they drifted once already (the tiles said 30 arenas and
+   222 photographs long after the data held 43 and 252). */
+const totalFacts = Object.values(FUN_FACTS).reduce((s, fs) => s + fs.length, 0);
 const PATHS: { key: HomePath; label: string; blurb: string }[] = [
   { key: "explorer", label: "Explorer", blurb: "Every fighter, filterable" },
-  { key: "funfacts", label: "Fun Facts", blurb: "494 stories fans trade" },
-  { key: "venues", label: "The Rooms", blurb: "30 arenas that made history" },
-  { key: "gallery", label: "Iconic Images", blurb: "222 free photographs" },
+  { key: "funfacts", label: "Fun Facts", blurb: `${totalFacts} stories fans trade` },
+  { key: "venues", label: "The Rooms", blurb: `${VENUES.length} arenas that made history` },
+  { key: "gallery", label: "Iconic Images", blurb: `${IMAGES.length} free photographs` },
   { key: "goat", label: "GOAT Index", blurb: "Settle the argument your way" },
 ];
 
@@ -110,12 +117,9 @@ export default function HomeBand({
               autoComplete="off"
               className="min-w-0 flex-1 border border-gold/50 bg-night/80 px-4 py-3 font-mono text-sm text-bone placeholder:text-faded focus:border-gold"
             />
-            <button
-              type="submit"
-              className="shrink-0 border border-gold bg-gold px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-night transition hover:bg-transparent hover:text-gold"
-            >
+            <Button type="submit" variant="primary" className="shrink-0">
               Search
-            </button>
+            </Button>
           </form>
           <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
             {[
@@ -125,12 +129,7 @@ export default function HomeBand({
               { v: `${Object.keys(BOUTS).length}`, k: "career timelines" },
               { v: `${FIGHTS.length} fights · ${GYMS.length} halls`, k: "legendary nights and gyms" },
             ].map((s) => (
-              <div key={s.k}>
-                <div className="poster-title text-2xl text-goldbright">{s.v}</div>
-                <div className="mt-0.5 font-mono text-[9px] uppercase tracking-widest text-faded">
-                  {s.k}
-                </div>
-              </div>
+              <Stat key={s.k} value={s.v} label={s.k} size="lg" />
             ))}
           </div>
           <div className="mt-4 font-mono text-[9px] text-bone/50">
@@ -160,7 +159,7 @@ export default function HomeBand({
           </figcaption>
         </figure>
 
-        <article className="poster-frame overflow-hidden bg-card">
+        <Card frame elevation="none" className="overflow-hidden">
           {featuredPhoto && (
             <img
               src={featuredPhoto.image}
@@ -180,16 +179,17 @@ export default function HomeBand({
               {daily.fighter.wins}-{daily.fighter.losses}-{daily.fighter.draws} ·{" "}
               {daily.fighter.division} · {daily.fighter.country}
             </div>
-            <button
+            <Button
+              size="sm"
               onClick={() => onOpenFighter(daily.fighter)}
-              className="mt-3 border border-gold/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
+              className="mt-3"
             >
               Open the profile
-            </button>
+            </Button>
           </div>
-        </article>
+        </Card>
 
-        <article className="poster-frame overflow-hidden bg-card">
+        <Card frame elevation="none" className="overflow-hidden">
           {daily.venue.image && (
             <img
               src={daily.venue.image}
@@ -207,14 +207,15 @@ export default function HomeBand({
               {daily.venue.city}, {daily.venue.country} · {daily.venue.fights.length} iconic
               fights
             </div>
-            <button
+            <Button
+              size="sm"
               onClick={() => onOpenVenue(daily.venue)}
-              className="mt-3 border border-gold/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
+              className="mt-3"
             >
               Enter the room
-            </button>
+            </Button>
           </div>
-        </article>
+        </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
