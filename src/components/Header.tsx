@@ -86,7 +86,9 @@ export default function Header({
   onQueryChange,
   onSearchSubmit,
 }: {
-  view: NavKey;
+  /* The current view. A view with no nav item of its own (the
+     fighter profile) passes its own key and nothing highlights. */
+  view: string;
   onNavigate: (v: NavKey) => void;
   query: string;
   onQueryChange: (q: string) => void;

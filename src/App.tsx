@@ -158,7 +158,7 @@ export default function App() {
   return (
     <div className="grain min-h-screen">
       <Header
-        view={view === "profile" ? "map" : view}
+        view={view}
         onNavigate={goView}
         query={searchQuery}
         onQueryChange={setSearchQuery}
