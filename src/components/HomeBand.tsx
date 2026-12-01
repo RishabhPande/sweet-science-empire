@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   BOUTS,
   FIGHTERS,
@@ -19,12 +19,15 @@ import Button from "./ui/Button";
 import Card from "./ui/Card";
 import Stat from "./ui/Stat";
 
-// The home band (v12). The old Enter the Empire gate is gone: the
-// atlas opens on the map, and this band carries the landing page's
-// photography and title treatment into the app itself, followed by
-// the day's rotating features. Rotation is by calendar day (days
-// since the epoch), so every visitor on a given day sees the same
-// fact, fighter and venue, and the picks roll over at midnight UTC.
+// The home band (v12, split in Phase 3). The old Enter the Empire
+// gate is gone: the atlas opens on the map. Phase 3 splits the band
+// in two so the map is the landing's second screenful, not its
+// fifth: HomeHero carries the poster, the one-line promise, the
+// single primary call to action and the headline numbers; the App
+// then renders the lens switcher and the live map; HomeDaily
+// carries the day's rotating features below the map. Rotation is
+// by calendar day (days since the epoch), so every visitor on a
+// given day sees the same fact, fighter and venue.
 
 export type HomePath = "explorer" | "funfacts" | "venues" | "gallery" | "goat";
 
@@ -40,21 +43,73 @@ const PATHS: { key: HomePath; label: string; blurb: string }[] = [
   { key: "goat", label: "GOAT Index", blurb: "Settle the argument your way" },
 ];
 
-export default function HomeBand({
-  onSearch,
+export function HomeHero({ onExploreMap }: { onExploreMap: () => void }) {
+  const totalKOs = FIGHTERS.reduce((s, f) => s + f.kos, 0);
+  const totalDefenses = FIGHTERS.reduce((s, f) => s + f.titleDefenses, 0);
+
+  return (
+    <div className="relative overflow-hidden border border-line">
+      <div aria-hidden className="absolute inset-0">
+        <img
+          src={HERO_IMAGE.image}
+          alt=""
+          width={HERO_IMAGE.width}
+          height={HERO_IMAGE.height}
+          className="photo-hero h-full w-full object-cover object-[center_30%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/85 via-night/60 to-night" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 50% at 50% 30%, rgba(143,14,36,0.22), transparent 60%), radial-gradient(ellipse 50% 40% at 50% 85%, rgba(201,162,39,0.12), transparent 60%)",
+          }}
+        />
+      </div>
+      <div className="relative px-6 py-9 text-center md:py-11">
+        <div className="font-mono text-[11px] uppercase tracking-[0.35em] text-gold">
+          1926 to 2026 · one hundred years of the fight game
+        </div>
+        <h1 className="poster-title mt-3 text-5xl text-bone md:text-7xl">
+          Sweet Science <span className="text-crimson">Empire</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-bone/90">
+          A century of boxing on one map: every star, the rooms they made famous, and ratings
+          that finally settle the argument.
+        </p>
+        <div className="mt-6">
+          <Button variant="primary" onClick={onExploreMap} className="px-8">
+            Explore the map
+          </Button>
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
+          {[
+            { v: String(FIGHTERS.length), k: "fighters mapped" },
+            { v: totalKOs.toLocaleString(), k: "knockouts counted" },
+            { v: totalDefenses.toLocaleString(), k: "title defenses" },
+            { v: `${Object.keys(BOUTS).length}`, k: "career timelines" },
+            { v: `${FIGHTS.length} fights · ${GYMS.length} halls`, k: "legendary nights and gyms" },
+          ].map((s) => (
+            <Stat key={s.k} value={s.v} label={s.k} size="lg" />
+          ))}
+        </div>
+        <div className="mt-4 font-mono text-[9px] text-bone/50">
+          Yankee Stadium, 1938: Louis over Schmeling. {HERO_IMAGE.imageCredit} · Wikimedia Commons
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function HomeDaily({
   onOpenFighter,
   onOpenVenue,
   onNavigate,
 }: {
-  onSearch: (q: string) => void;
   onOpenFighter: (f: Fighter) => void;
   onOpenVenue: (v: Venue) => void;
   onNavigate: (p: HomePath) => void;
 }) {
-  const [q, setQ] = useState("");
-  const totalKOs = FIGHTERS.reduce((s, f) => s + f.kos, 0);
-  const totalDefenses = FIGHTERS.reduce((s, f) => s + f.titleDefenses, 0);
-
   const daily = useMemo(() => {
     const day = Math.floor(Date.now() / 86400000);
     const facts = Object.entries(FUN_FACTS).flatMap(([name, fs]) =>
@@ -71,74 +126,8 @@ export default function HomeBand({
   const featuredPhoto = cardPhotoFor(daily.fighter.name);
 
   return (
-    <div className="mb-6">
-      <div className="relative overflow-hidden border border-line">
-        <div aria-hidden className="absolute inset-0">
-          <img
-            src={HERO_IMAGE.image}
-            alt=""
-            width={HERO_IMAGE.width}
-            height={HERO_IMAGE.height}
-            className="photo-hero h-full w-full object-cover object-[center_30%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-night/85 via-night/60 to-night" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 70% 50% at 50% 30%, rgba(179,18,46,0.20), transparent 60%), radial-gradient(ellipse 50% 40% at 50% 85%, rgba(201,162,39,0.12), transparent 60%)",
-            }}
-          />
-        </div>
-        <div className="relative px-6 py-10 text-center md:py-12">
-          <div className="font-mono text-[11px] uppercase tracking-[0.35em] text-gold">
-            1926 to 2026 · one hundred years of the fight game
-          </div>
-          <h2 className="poster-title mt-3 text-5xl text-bone md:text-7xl">
-            Sweet Science <span className="text-crimson">Empire</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-bone/90">
-            Every star of the last hundred years on one map. Records turned into lenses, ratings
-            and arguments you can finally settle. No gate, no signup: start anywhere.
-          </p>
-          <form
-            className="mx-auto mt-6 flex max-w-lg gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              onSearch(q);
-            }}
-          >
-            <input
-              type="text"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search a fighter, a fact, a room: try Ali, Manila, the Garden"
-              aria-label="Search the atlas"
-              autoComplete="off"
-              className="min-w-0 flex-1 border border-gold/50 bg-night/80 px-4 py-3 font-mono text-sm text-bone placeholder:text-faded focus:border-gold"
-            />
-            <Button type="submit" variant="primary" className="shrink-0">
-              Search
-            </Button>
-          </form>
-          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
-            {[
-              { v: String(FIGHTERS.length), k: "fighters mapped" },
-              { v: totalKOs.toLocaleString(), k: "knockouts counted" },
-              { v: totalDefenses.toLocaleString(), k: "title defenses" },
-              { v: `${Object.keys(BOUTS).length}`, k: "career timelines" },
-              { v: `${FIGHTS.length} fights · ${GYMS.length} halls`, k: "legendary nights and gyms" },
-            ].map((s) => (
-              <Stat key={s.k} value={s.v} label={s.k} size="lg" />
-            ))}
-          </div>
-          <div className="mt-4 font-mono text-[9px] text-bone/50">
-            Yankee Stadium, 1938: Louis over Schmeling. {HERO_IMAGE.imageCredit} · Wikimedia Commons
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+    <div className="mt-8">
+      <div className="grid gap-4 lg:grid-cols-3">
         <figure className="poster-frame bg-card p-5">
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-crimson">
             Fact of the day
@@ -148,7 +137,7 @@ export default function HomeBand({
             {factFighter ? (
               <button
                 onClick={() => onOpenFighter(factFighter)}
-                className="text-gold underline decoration-gold/50 underline-offset-2 transition-colors hover:text-goldbright"
+                className="text-gold underline decoration-gold/50 underline-offset-2 transition-colors duration-fast hover:text-goldbright"
               >
                 {daily.fact.name}
               </button>
@@ -175,7 +164,7 @@ export default function HomeBand({
               Featured fighter
             </div>
             <h3 className="poster-title mt-1 text-2xl text-bone">{daily.fighter.name}</h3>
-            <div className="font-mono text-xs text-faded">
+            <div className="tnum font-mono text-xs text-faded">
               {daily.fighter.wins}-{daily.fighter.losses}-{daily.fighter.draws} ·{" "}
               {daily.fighter.division} · {daily.fighter.country}
             </div>
@@ -195,7 +184,7 @@ export default function HomeBand({
               src={daily.venue.image}
               alt={`${daily.venue.name}, ${daily.venue.city}`}
               loading="lazy"
-              className="h-32 w-full object-cover"
+              className="photo-duotone h-32 w-full object-cover"
             />
           )}
           <div className="p-5">
@@ -223,7 +212,7 @@ export default function HomeBand({
           <button
             key={p.key}
             onClick={() => onNavigate(p.key)}
-            className="border border-line bg-card p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-gold/60"
+            className="min-h-11 border border-line bg-card p-4 text-left transition duration-base hover:-translate-y-0.5 hover:border-gold/60"
           >
             <div className="poster-title text-lg text-bone">{p.label}</div>
             <div className="mt-0.5 text-xs text-faded">{p.blurb}</div>

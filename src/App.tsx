@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import HomeBand, { HomePath } from "./components/HomeBand";
+import { HomeDaily, HomeHero, HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import FactBadge from "./components/FactBadge";
@@ -213,15 +213,14 @@ export default function App() {
       <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
         {view === "map" && (
           <div>
-            <HomeBand
-              onSearch={(q) => {
-                setSearchQuery(q);
-                goView("search");
-              }}
-              onOpenFighter={openProfile}
-              onOpenVenue={openVenue}
-              onNavigate={(p: HomePath) => goView(p)}
+            <HomeHero
+              onExploreMap={() =>
+                document
+                  .getElementById("atlas-map")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
             />
+            <div id="atlas-map" className="mt-6 scroll-mt-40">
             <div className="flex flex-wrap items-center gap-2">
               <SegmentedControl
                 wrap
@@ -242,7 +241,7 @@ export default function App() {
             </div>
             <p className="mt-3 max-w-3xl text-[15px] text-bone/85">{lens.blurb}</p>
 
-            <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_340px]">
+            <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
               <WorldMap
                 lens={lens}
                 rankings={rankings}
@@ -283,7 +282,7 @@ export default function App() {
                       <h3 className="poster-title text-lg text-gold">{country}</h3>
                       <button
                         onClick={() => setCountry(null)}
-                        className="font-mono text-[11px] text-faded hover:text-gold"
+                        className="inline-flex min-h-11 items-center font-mono text-[11px] text-faded transition-colors duration-fast hover:text-gold"
                       >
                         clear
                       </button>
@@ -313,6 +312,12 @@ export default function App() {
                 )}
               </div>
             </div>
+            </div>
+            <HomeDaily
+              onOpenFighter={openProfile}
+              onOpenVenue={openVenue}
+              onNavigate={(p: HomePath) => goView(p)}
+            />
           </div>
         )}
 
