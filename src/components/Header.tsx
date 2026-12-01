@@ -1,0 +1,156 @@
+import { FormEvent } from "react";
+
+/* The site header (Phase 2). The 21 views are grouped into five
+   families; the labels themselves are unchanged. Every target is
+   at least 44px tall. On phones the nav is one scroll strip with a
+   fading right edge to hint that more sits off screen. The search
+   box no longer hijacks the reader: typing only fills the box, and
+   the search view opens on Enter, so a tap mid-article costs
+   nothing. Escape clears the box. */
+export type NavKey =
+  | "map"
+  | "explorer"
+  | "search"
+  | "venues"
+  | "funfacts"
+  | "gallery"
+  | "simulator"
+  | "tournament"
+  | "dreamcard"
+  | "compare"
+  | "goat"
+  | "advisors"
+  | "timeline"
+  | "lineage"
+  | "rivalries"
+  | "wonders"
+  | "fights"
+  | "upcoming"
+  | "results"
+  | "methodology"
+  | "sources";
+
+const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[] }[] = [
+  {
+    label: "Explore",
+    items: [
+      { key: "map", label: "Map" },
+      { key: "explorer", label: "Explorer" },
+      { key: "search", label: "Search" },
+      { key: "timeline", label: "Timeline" },
+    ],
+  },
+  {
+    label: "Fighters",
+    items: [
+      { key: "goat", label: "GOAT Index" },
+      { key: "compare", label: "Compare" },
+      { key: "lineage", label: "Lineage" },
+      { key: "rivalries", label: "Rivalries" },
+    ],
+  },
+  {
+    label: "Play",
+    items: [
+      { key: "simulator", label: "Simulator" },
+      { key: "tournament", label: "Tournament" },
+      { key: "dreamcard", label: "Dream Card" },
+      { key: "advisors", label: "Advisors" },
+    ],
+  },
+  {
+    label: "Rooms and nights",
+    items: [
+      { key: "venues", label: "Venues" },
+      { key: "fights", label: "Legendary Fights" },
+      { key: "wonders", label: "Wonders" },
+      { key: "gallery", label: "Iconic Images" },
+      { key: "funfacts", label: "Fun Facts" },
+    ],
+  },
+  {
+    label: "The record",
+    items: [
+      { key: "upcoming", label: "Upcoming" },
+      { key: "results", label: "Results" },
+      { key: "methodology", label: "Methodology" },
+      { key: "sources", label: "Sources" },
+    ],
+  },
+];
+
+export default function Header({
+  view,
+  onNavigate,
+  query,
+  onQueryChange,
+  onSearchSubmit,
+}: {
+  view: NavKey;
+  onNavigate: (v: NavKey) => void;
+  query: string;
+  onQueryChange: (q: string) => void;
+  onSearchSubmit: () => void;
+}) {
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    onSearchSubmit();
+  };
+  return (
+    <header className="sticky top-0 z-40 border-b border-gold/25 bg-night/95 shadow-header backdrop-blur">
+      <div className="mx-auto max-w-7xl px-4 py-2">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <button
+            onClick={() => onNavigate("map")}
+            className="poster-title flex min-h-11 items-center text-lg text-bone transition-colors hover:text-goldbright sm:text-xl"
+          >
+            Sweet Science&nbsp;<span className="text-crimson">Empire</span>
+          </button>
+          <form onSubmit={submit} className="min-w-[150px] flex-1 sm:flex-none">
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") onQueryChange("");
+              }}
+              placeholder="Search fighters, facts, venues"
+              aria-label="Search fighters, facts and venues. Press Enter to search."
+              autoComplete="off"
+              className="h-11 w-full border border-line bg-coal px-3 font-mono text-[11px] text-bone placeholder:text-faded focus:border-gold sm:w-60"
+            />
+          </form>
+        </div>
+        <nav
+          aria-label="Atlas sections"
+          className="scroll-thin mt-1 flex max-w-full flex-nowrap gap-x-4 overflow-x-auto pb-1 max-md:[mask-image:linear-gradient(to_right,black_92%,transparent_100%)] md:flex-wrap md:overflow-visible"
+        >
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label} className="flex items-center gap-1">
+              <span
+                aria-hidden
+                className="whitespace-nowrap pr-1 font-mono text-[10px] uppercase tracking-[0.25em] text-faded/60"
+              >
+                {g.label}
+              </span>
+              {g.items.map((n) => (
+                <button
+                  key={n.key}
+                  onClick={() => onNavigate(n.key)}
+                  aria-current={view === n.key ? "page" : undefined}
+                  className={`inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-mono text-[11px] uppercase tracking-widest transition-colors duration-fast ${
+                    view === n.key
+                      ? "bg-gold font-bold text-night"
+                      : "text-faded hover:bg-coal hover:text-gold"
+                  }`}
+                >
+                  {n.label}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}

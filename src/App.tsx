@@ -3,6 +3,11 @@ import HomeBand, { HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import FactBadge from "./components/FactBadge";
+import Header, { NavKey } from "./components/Header";
+import Card from "./components/ui/Card";
+import SegmentedControl from "./components/ui/SegmentedControl";
+import Drawer from "./components/ui/Drawer";
+import { SkeletonView } from "./components/ui/Skeleton";
 import {
   FIGHTERS,
   Fighter,
@@ -46,11 +51,7 @@ const Sources = lazy(() =>
   import("./components/InfoPages").then((m) => ({ default: m.Sources }))
 );
 
-const ViewLoading = () => (
-  <div className="py-16 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-faded">
-    Loading the atlas
-  </div>
-);
+const ViewLoading = () => <SkeletonView />;
 
 /* Deep links (v12): #/fighter/<slug> and #/venue/<slug>, where the
    slug is the name lowercased with every run of non-alphanumerics
@@ -62,53 +63,7 @@ const slugify = (s: string): string =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-type View =
-  | "map"
-  | "explorer"
-  | "profile"
-  | "search"
-  | "venues"
-  | "funfacts"
-  | "gallery"
-  | "simulator"
-  | "tournament"
-  | "dreamcard"
-  | "compare"
-  | "goat"
-  | "advisors"
-  | "timeline"
-  | "lineage"
-  | "rivalries"
-  | "wonders"
-  | "fights"
-  | "upcoming"
-  | "results"
-  | "methodology"
-  | "sources";
-
-const NAV: { key: View; label: string }[] = [
-  { key: "map", label: "Map" },
-  { key: "explorer", label: "Explorer" },
-  { key: "search", label: "Search" },
-  { key: "venues", label: "Venues" },
-  { key: "funfacts", label: "Fun Facts" },
-  { key: "gallery", label: "Iconic Images" },
-  { key: "simulator", label: "Simulator" },
-  { key: "tournament", label: "Tournament" },
-  { key: "dreamcard", label: "Dream Card" },
-  { key: "compare", label: "Compare" },
-  { key: "goat", label: "GOAT Index" },
-  { key: "advisors", label: "Advisors" },
-  { key: "timeline", label: "Timeline" },
-  { key: "lineage", label: "Lineage" },
-  { key: "rivalries", label: "Rivalries" },
-  { key: "wonders", label: "Wonders" },
-  { key: "fights", label: "Legendary Fights" },
-  { key: "upcoming", label: "Upcoming" },
-  { key: "results", label: "Results" },
-  { key: "methodology", label: "Methodology" },
-  { key: "sources", label: "Sources" },
-];
+type View = NavKey | "profile";
 
 export default function App() {
   const [view, setView] = useState<View>("map");
@@ -202,47 +157,13 @@ export default function App() {
 
   return (
     <div className="grain min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-gold/25 bg-night/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
-          <button
-            onClick={() => goView("map")}
-            className="poster-title text-xl text-bone transition-colors hover:text-goldbright"
-          >
-            Sweet Science <span className="text-crimson">Empire</span>
-          </button>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              if (view !== "search") setView("search");
-            }}
-            onFocus={() => {
-              if (view !== "search") setView("search");
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setSearchQuery("");
-            }}
-            placeholder="Search fighters, facts, venues"
-            aria-label="Search fighters, facts and venues"
-            autoComplete="off"
-            className="w-44 border border-line bg-coal px-3 py-1.5 font-mono text-[11px] text-bone placeholder:text-faded focus:border-gold sm:w-60"
-          />
-          <nav className="scroll-thin -mx-1 flex max-w-full flex-nowrap gap-1 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible md:pb-0">
-            {NAV.map((n) => (
-              <button
-                key={n.key}
-                onClick={() => goView(n.key)}
-                className={`whitespace-nowrap px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-widest transition-colors ${
-                  view === n.key ? "bg-gold font-bold text-night" : "text-faded hover:bg-coal hover:text-gold"
-                }`}
-              >
-                {n.label}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <Header
+        view={view === "profile" ? "map" : view}
+        onNavigate={goView}
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        onSearchSubmit={() => goView("search")}
+      />
 
       <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
         {view === "map" && (
@@ -257,20 +178,15 @@ export default function App() {
               onNavigate={(p: HomePath) => goView(p)}
             />
             <div className="flex flex-wrap items-center gap-2">
-              {LENSES.map((l) => (
-                <button
-                  key={l.key}
-                  onClick={() => setLensKey(l.key)}
-                  className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                    lensKey === l.key
-                      ? "border-gold bg-gold font-bold text-night"
-                      : "border-line text-faded hover:border-gold hover:text-gold"
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-              <label className="ml-2 flex cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faded">
+              <SegmentedControl
+                wrap
+                size="sm"
+                ariaLabel="Map lens"
+                options={LENSES.map((l) => ({ value: l.key, label: l.label }))}
+                value={lensKey}
+                onChange={setLensKey}
+              />
+              <label className="ml-2 flex min-h-11 cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-faded">
                 <input
                   type="checkbox"
                   checked={showHubs}
@@ -294,7 +210,7 @@ export default function App() {
                 {selected ? (
                   <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
                 ) : (
-                  <div className="border border-line bg-card p-4">
+                  <Card className="p-4">
                     <h3 className="poster-title text-lg text-gold">Country rankings</h3>
                     <p className="mb-2 font-mono text-[11px] text-faded">Under the {lens.label} lens. Click a row or a country.</p>
                     <ol className="divide-y divide-line">
@@ -302,22 +218,22 @@ export default function App() {
                         <li key={r.country}>
                           <button
                             onClick={() => setCountry(r.country)}
-                            className="flex w-full items-baseline justify-between py-1.5 text-left transition-colors hover:text-gold"
+                            className="flex min-h-11 w-full items-center justify-between text-left transition-colors hover:text-gold"
                           >
                             <span>
-                              <span className="mr-2 font-mono text-xs text-crimson">{i + 1}</span>
+                              <span className="tnum mr-2 font-mono text-xs text-crimson">{i + 1}</span>
                               <span className="font-semibold">{r.country}</span>
                             </span>
-                            <span className="font-mono text-xs text-faded">{lens.format(r.value)}</span>
+                            <span className="tnum font-mono text-xs text-faded">{lens.format(r.value)}</span>
                           </button>
                         </li>
                       ))}
                     </ol>
-                  </div>
+                  </Card>
                 )}
 
                 {country && (
-                  <div className="border border-line bg-card p-4">
+                  <Card className="p-4">
                     <div className="flex items-baseline justify-between">
                       <h3 className="poster-title text-lg text-gold">{country}</h3>
                       <button
@@ -332,13 +248,13 @@ export default function App() {
                         <li key={f.name}>
                           <button
                             onClick={() => setSelected(f)}
-                            className="flex w-full items-baseline justify-between py-1.5 text-left transition-colors hover:text-gold"
+                            className="flex min-h-11 w-full items-center justify-between text-left transition-colors hover:text-gold"
                           >
                             <span className="font-semibold">
                               {f.name}
                               <FactBadge name={f.name} />
                             </span>
-                            <span className="font-mono text-xs text-faded">
+                            <span className="tnum font-mono text-xs text-faded">
                               {f.wins}-{f.losses}-{f.draws} · {f.division}
                             </span>
                           </button>
@@ -348,7 +264,7 @@ export default function App() {
                         <li className="py-2 text-sm text-faded">No dataset fighters from here yet.</li>
                       )}
                     </ul>
-                  </div>
+                  </Card>
                 )}
               </div>
             </div>
@@ -361,7 +277,7 @@ export default function App() {
             <Explorer onSelect={setSelected} />
             <div>
               {selected && (
-                <div className="xl:sticky xl:top-20">
+                <div className="xl:sticky xl:top-32">
                   <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
                 </div>
               )}
@@ -433,10 +349,12 @@ export default function App() {
         {view === "sources" && <Sources />}
         </Suspense>
 
-        {view === "advisors" && selected && (
-          <div className="fixed bottom-4 right-4 z-50 w-[min(92vw,380px)]">
-            <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
-          </div>
+        {view === "advisors" && (
+          <Drawer open={!!selected} onClose={() => setSelected(null)} label="Fighter card">
+            {selected && (
+              <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
+            )}
+          </Drawer>
         )}
       </main>
 
