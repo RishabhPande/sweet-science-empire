@@ -184,6 +184,36 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
       .style("stroke", "#131110")
       .style("stroke-width", "3px")
       .text((f) => f.name);
+
+    /* Declutter: the extremes of the two axes can share a corner
+       (the knockout kings are often the defense kings), so walk
+       the labels top to bottom and nudge each one down until its
+       box clears the boxes already placed. Capped at five steps,
+       so a label never wanders far from its dot. */
+    const placed: { x1: number; x2: number; y: number }[] = [];
+    const items = svg
+      .selectAll<SVGTextElement, Fighter>("text.outlier")
+      .nodes()
+      .map((n) => {
+        const f = d3.select(n).datum() as Fighter;
+        const lx = Number(n.getAttribute("x"));
+        const w = f.name.length * 6.6 + 4;
+        const end = n.getAttribute("text-anchor") === "end";
+        return { n, y: Number(n.getAttribute("y")), x1: end ? lx - w : lx, x2: end ? lx : lx + w };
+      })
+      .sort((a, b) => a.y - b.y);
+    for (const it of items) {
+      let y = it.y;
+      for (let step = 0; step < 5; step++) {
+        const clash = placed.some(
+          (p) => it.x1 < p.x2 && it.x2 > p.x1 && y > p.y - 12 && y < p.y + 4
+        );
+        if (!clash) break;
+        y += 13;
+      }
+      it.n.setAttribute("y", String(y));
+      placed.push({ x1: it.x1, x2: it.x2, y });
+    }
   }, [xStat, yStat, division, onSelect, chartW]);
 
   const selectCls =
