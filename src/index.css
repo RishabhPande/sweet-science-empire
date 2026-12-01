@@ -202,8 +202,11 @@ button {
   }
 }
 
+/* 250ms: the --duration-slow token (Phase 3). The class cannot
+   reference the token because --duration-slow is a Tailwind theme
+   variable, not a root custom property; keep the two in step. */
 .view-enter {
-  animation: viewIn 0.3s ease both;
+  animation: viewIn 0.25s ease both;
 }
 
 @keyframes factIn {
