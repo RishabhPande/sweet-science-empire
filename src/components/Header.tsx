@@ -93,6 +93,7 @@ export default function Header({
   query,
   onQueryChange,
   onSearchSubmit,
+  onOpenPalette,
 }: {
   /* The current view. A view with no nav item of its own (the
      fighter profile) passes its own key and nothing highlights. */
@@ -101,6 +102,8 @@ export default function Header({
   query: string;
   onQueryChange: (q: string) => void;
   onSearchSubmit: () => void;
+  /* Opens the Ctrl K command palette (Phase 3). */
+  onOpenPalette?: () => void;
 }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -130,6 +133,16 @@ export default function Header({
               className="h-11 w-full border border-line bg-coal px-3 font-mono text-[11px] text-bone placeholder:text-faded focus:border-gold sm:w-60"
             />
           </form>
+          {onOpenPalette && (
+            <button
+              onClick={onOpenPalette}
+              className="hidden min-h-11 items-center gap-2 border border-line px-3 font-mono text-[11px] uppercase tracking-widest text-faded transition-colors duration-fast hover:border-gold hover:text-gold sm:inline-flex"
+              aria-label="Open the jump-to palette, Control K"
+            >
+              Jump to
+              <kbd className="border border-line px-1 py-0.5 text-[10px]">Ctrl K</kbd>
+            </button>
+          )}
         </div>
         <nav
           aria-label="Atlas sections"

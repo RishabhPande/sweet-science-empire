@@ -4,6 +4,7 @@ import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import FactBadge from "./components/FactBadge";
 import Header, { NAV_KEYS, NAV_LABELS, NavKey } from "./components/Header";
+import CommandPalette from "./components/CommandPalette";
 import Card from "./components/ui/Card";
 import SegmentedControl from "./components/ui/SegmentedControl";
 import Drawer from "./components/ui/Drawer";
@@ -76,6 +77,20 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [venueFocus, setVenueFocus] = useState<Venue | null>(null);
   const [profileFighter, setProfileFighter] = useState<Fighter | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  /* Ctrl K or Cmd K toggles the command palette from anywhere,
+     including while a form field has focus. */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const lens = LENSES.find((l) => l.key === lensKey)!;
   const rankings = useMemo(() => countryAggregates(lens), [lens]);
@@ -184,6 +199,15 @@ export default function App() {
         query={searchQuery}
         onQueryChange={setSearchQuery}
         onSearchSubmit={() => goView("search")}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onNavigate={goView}
+        onOpenFighter={openProfile}
+        onOpenVenue={openVenue}
       />
 
       <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
