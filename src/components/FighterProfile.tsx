@@ -23,6 +23,9 @@ import { quotesFor } from "../lib/quotes";
 import { RIVALRIES, seriesLine } from "../lib/rivalries";
 import FactBadge from "./FactBadge";
 import { PhotoCredit } from "./Photo";
+import Button from "./ui/Button";
+import SegmentedControl from "./ui/SegmentedControl";
+import { RatingBars } from "./ui/RatingBar";
 
 // The full fighter profile page (v10). Every fighter in the roster
 // gets one: header with photo and record, a rotating featured quote,
@@ -30,20 +33,6 @@ import { PhotoCredit } from "./Photo";
 // happened in (with two-way links to the venue pages), every verified
 // quote, fun facts, photographs, rivalries, related fighters, and
 // prev/next navigation by Prestige so a fan can keep walking.
-
-function Bar({ label, value, color }: { label: string; value: number; color: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="w-20 shrink-0 font-mono text-[11px] uppercase tracking-wider text-faded">
-        {label}
-      </div>
-      <div className="stat-bar flex-1">
-        <div style={{ width: `${value}%`, background: color }} />
-      </div>
-      <div className="w-8 text-right font-mono text-sm font-bold text-bone">{value}</div>
-    </div>
-  );
-}
 
 const METHOD_LABEL: Record<string, string> = {
   KO: "Knockout",
@@ -264,43 +253,31 @@ export default function FighterProfile({
 
           <div className="mt-6 grid gap-8 lg:grid-cols-2">
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex gap-1">
-                  {(
-                    [
-                      ["raw", "Raw"],
-                      ["era", "Era-adjusted"],
-                    ] as [RatingMode, string][]
-                  ).map(([m, label]) => (
-                    <button
-                      key={m}
-                      onClick={() => setMode(m)}
-                      className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                        mode === m
-                          ? "border-gold bg-gold font-bold text-night"
-                          : "border-line text-faded hover:border-gold hover:text-gold"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-faded">
+              <div className="flex items-center justify-between gap-2">
+                <SegmentedControl
+                  size="sm"
+                  ariaLabel="Rating mode"
+                  options={[
+                    { value: "raw", label: "Raw" },
+                    { value: "era", label: "Era-adjusted" },
+                  ]}
+                  value={mode}
+                  onChange={(m) => setMode(m)}
+                />
+                <span className="tnum font-mono text-[10px] uppercase tracking-wider text-faded">
                   Overall {r.overall}
                 </span>
               </div>
-              <div className="mt-2 space-y-2">
-                <Bar label="Power" value={r.power} color="#e02644" />
-                <Bar label="Chin" value={r.chin} color="#c9a227" />
-                <Bar label="Ring IQ" value={r.ringIQ} color="#7fb2d9" />
-                <Bar label="Heart" value={r.heart} color="#e07840" />
-                <Bar label="Prestige" value={r.prestige} color="#e8c766" />
+              <div className="mt-3">
+                <RatingBars
+                  ratings={r}
+                  caption={
+                    mode === "raw"
+                      ? "Derived ratings, 1 to 99. Formulas on the Methodology page."
+                      : `Era-adjusted: scored against the ${cohort.label} cohort (${cohort.from} to ${cohort.to}). 50 is that era's average.`
+                  }
+                />
               </div>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-faded">
-                {mode === "raw"
-                  ? "Derived ratings, 1 to 99. Formulas on the Methodology page."
-                  : `Era-adjusted: scored against the ${cohort.label} cohort (${cohort.from} to ${cohort.to}). 50 is that era's average.`}
-              </p>
             </div>
             <dl className="space-y-1.5 text-[15px]">
               <div className="flex gap-2">
@@ -335,12 +312,13 @@ export default function FighterProfile({
             </dl>
           </div>
 
-          <button
+          <Button
+            variant="danger"
             onClick={() => onSimulate(fighter)}
-            className="mt-6 border border-crimson bg-crimson/15 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-blood transition-colors hover:bg-crimson hover:text-white"
+            className="mt-6"
           >
             Send to the Simulator
-          </button>
+          </Button>
         </div>
       </div>
 

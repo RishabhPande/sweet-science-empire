@@ -176,8 +176,8 @@ export default function Venues({
             The <span className="text-crimson">Rooms</span>
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
-            Thirty stadiums and arenas where boxing history was made, from the Garden to Korakuen
-            Hall. {withPhotos} carry a Wikimedia Commons photograph, credited under each picture;
+            {VENUES.length} stadiums and arenas where boxing history was made, from the Garden to
+            Korakuen Hall. {withPhotos} carry a Wikimedia Commons photograph, credited under each picture;
             the rest wear a poster placeholder rather than a borrowed image. Open a room for the
             nights that made it famous.
           </p>
