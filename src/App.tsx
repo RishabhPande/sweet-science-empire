@@ -323,15 +323,19 @@ export default function App() {
 
         <Suspense fallback={<ViewLoading />}>
         {view === "explorer" && (
-          <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
+          <div
+            className={
+              selected ? "grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]" : "min-w-0"
+            }
+          >
             <Explorer onSelect={setSelected} />
-            <div>
-              {selected && (
+            {selected && (
+              <div className="min-w-0">
                 <div className="xl:sticky xl:top-32">
                   <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         )}
 
