@@ -93,7 +93,7 @@ export function HomeHero({ onExploreMap }: { onExploreMap: () => void }) {
             <Stat key={s.k} value={s.v} label={s.k} size="lg" />
           ))}
         </div>
-        <div className="mt-4 font-mono text-[9px] text-bone/50">
+        <div className="mt-4 font-mono text-[10px] text-bone/70">
           Yankee Stadium, 1938: Louis over Schmeling. {HERO_IMAGE.imageCredit} · Wikimedia Commons
         </div>
       </div>
