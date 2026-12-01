@@ -30,7 +30,7 @@ export type NavKey =
   | "methodology"
   | "sources";
 
-const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[] }[] = [
+export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[] }[] = [
   {
     label: "Explore",
     items: [
@@ -78,6 +78,14 @@ const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[] }[] =
     ],
   },
 ];
+
+/* Every navigable view key, for the hash router and the command
+   palette (Phase 3). Derived from the groups so the three never
+   drift apart. */
+export const NAV_KEYS: NavKey[] = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.key));
+export const NAV_LABELS: Record<string, string> = Object.fromEntries(
+  NAV_GROUPS.flatMap((g) => g.items.map((i) => [i.key, i.label] as [string, string]))
+);
 
 export default function Header({
   view,

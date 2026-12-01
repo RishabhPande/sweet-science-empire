@@ -3,7 +3,7 @@ import HomeBand, { HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
 import FighterCard from "./components/FighterCard";
 import FactBadge from "./components/FactBadge";
-import Header, { NavKey } from "./components/Header";
+import Header, { NAV_KEYS, NAV_LABELS, NavKey } from "./components/Header";
 import Card from "./components/ui/Card";
 import SegmentedControl from "./components/ui/SegmentedControl";
 import Drawer from "./components/ui/Drawer";
@@ -85,26 +85,41 @@ export default function App() {
   );
 
   /* Apply a deep link hash to state. Runs on first load and on every
-     hashchange, which is what makes the back button walk profiles
-     and venues. Idempotent: applying the hash for the fighter or
-     venue already on screen changes nothing. */
+     hashchange, which is what makes the back button walk profiles,
+     venues and views. Idempotent: applying the hash for the fighter,
+     venue or view already on screen changes nothing.
+     Hash forms (Phase 3 extended the v12 pair to every view):
+       #/fighter/<slug>   a fighter profile
+       #/venue/<slug>     a venue page
+       #/view/<nav key>   any other view, so every screen in the
+                          atlas can be linked, refreshed into and
+                          shared, not just profiles and rooms. */
   const applyHash = useCallback(() => {
-    const m = window.location.hash.match(/^#\/(fighter|venue)\/(.+)$/);
-    if (!m) return;
-    if (m[1] === "fighter") {
-      const f = FIGHTERS.find((x) => slugify(x.name) === m[2]);
-      if (f) {
-        setProfileFighter(f);
-        setSelected(null);
-        setView("profile");
-      }
-    } else {
-      const v = VENUES.find((x) => slugify(x.name) === m[2]);
-      if (v) {
-        setVenueFocus(v);
-        setView("venues");
-      }
+    const hash = window.location.hash;
+    const vm = hash.match(/^#\/view\/(.+)$/);
+    if (vm) {
+      if ((NAV_KEYS as string[]).includes(vm[1])) setView(vm[1] as View);
+      return;
     }
+    const m = hash.match(/^#\/(fighter|venue)\/(.+)$/);
+    if (m) {
+      if (m[1] === "fighter") {
+        const f = FIGHTERS.find((x) => slugify(x.name) === m[2]);
+        if (f) {
+          setProfileFighter(f);
+          setSelected(null);
+          setView("profile");
+        }
+      } else {
+        const v = VENUES.find((x) => slugify(x.name) === m[2]);
+        if (v) {
+          setVenueFocus(v);
+          setView("venues");
+        }
+      }
+      return;
+    }
+    if (!hash || hash === "#/") setView("map");
   }, []);
 
   useEffect(() => {
@@ -113,27 +128,33 @@ export default function App() {
     return () => window.removeEventListener("hashchange", applyHash);
   }, [applyHash]);
 
-  const clearHash = () => {
-    if (window.location.hash) {
-      window.history.pushState(null, "", window.location.pathname + window.location.search);
-    }
-  };
-
+  /* Navigating writes the view's own hash with pushState (which
+     does not fire hashchange, so there is no apply loop), and the
+     back button then walks views exactly as it walks profiles. */
   const goView = (v: View) => {
     setView(v);
-    clearHash();
+    const h = `#/view/${v}`;
+    if (window.location.hash !== h) window.history.pushState(null, "", h);
   };
+
+  /* The tab title names the current view: a small where-am-I cue
+     for readers with several atlas tabs open. */
+  useEffect(() => {
+    const label =
+      view === "profile" && profileFighter
+        ? profileFighter.name
+        : (NAV_LABELS[view] ?? "Map");
+    document.title = `${label} · Sweet Science Empire`;
+  }, [view, profileFighter]);
 
   const goSimulate = (f: Fighter) => {
     setSimPreset({ a: f, b: null });
-    setView("simulator");
-    clearHash();
+    goView("simulator");
   };
 
   const goSimulatePair = (a: Fighter, b: Fighter) => {
     setSimPreset({ a, b });
-    setView("simulator");
-    clearHash();
+    goView("simulator");
   };
 
   // The full profile page (v10). List views route their fighter
