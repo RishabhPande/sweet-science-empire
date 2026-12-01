@@ -52,8 +52,9 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
   const [selected, setSelected] = useState<Rivalry | null>(null);
   const [labelMode, setLabelMode] = useState<"all" | "hubs">("all");
   const [focused, setFocused] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
 
-  const { nodes, links } = useMemo(() => {
+  const { nodes, links, labelOk } = useMemo(() => {
     const names = [...RIVALRY_PARTNERS.keys()].sort();
     const simNodes = names.map((name, i) => {
       const partners = RIVALRY_PARTNERS.get(name)!.length;
@@ -79,25 +80,37 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
         d3
           .forceLink(simLinks)
           .id((d) => (d as GNode).name)
-          .distance(130)
-          .strength(0.55)
+          .distance(150)
+          .strength(0.5)
       )
-      .force("charge", d3.forceManyBody().strength(-340))
+      .force("charge", d3.forceManyBody().strength(-470))
       .force("center", d3.forceCenter(W / 2, H / 2))
+      /* Collision is label-aware: a name at 10.5px mono runs about
+         6.3px per character, so two small nodes can sit 40px apart
+         while their names need 100px. The radius is whichever is
+         larger, the node's own clearance or half the name's width.
+         Whatever crowding survives is settled by the greedy label
+         pass below, not by more force. */
       .force(
         "collide",
-        d3.forceCollide<(typeof simNodes)[number]>((d) => d.radius + 24)
+        d3
+          .forceCollide<(typeof simNodes)[number]>((d) =>
+            Math.max(d.radius + 24, d.name.length * 3.0)
+          )
+          .iterations(2)
       )
-      .force("x", d3.forceX(W / 2).strength(0.04))
-      .force("y", d3.forceY(H / 2).strength(0.04));
+      .force("x", d3.forceX(W / 2).strength(0.05))
+      .force("y", d3.forceY(H / 2).strength(0.05));
     sim.stop();
-    sim.tick(300);
+    sim.tick(500);
+    /* Wide clamps: a name is wider than its node, so centers stay
+       a label's width inside the frame and edge names never clip. */
     const settledNodes: GNode[] = simNodes.map((n) => ({
       name: n.name,
       partners: n.partners,
       radius: n.radius,
-      x: Math.max(30, Math.min(W - 30, n.x ?? W / 2)),
-      y: Math.max(24, Math.min(H - 30, n.y ?? H / 2)),
+      x: Math.max(58, Math.min(W - 58, n.x ?? W / 2)),
+      y: Math.max(38, Math.min(H - 38, n.y ?? H / 2)),
     }));
     const settled = new Map(settledNodes.map((n) => [n.name, n]));
     const settledLinks: SettledLink[] = RIVALRIES.map((r) => ({
@@ -105,7 +118,27 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
       b: settled.get(r.b)!,
       rivalry: r,
     }));
-    return { nodes: settledNodes, links: settledLinks };
+    /* Greedy label placement, the cartographer's pass: take the
+       names in web order (most rivalries first) and keep a name
+       only if its box clears every name already kept. A name that
+       loses sits out until its node is hovered or tabbed to, when
+       it draws anyway. No two printed names ever overlap. */
+    const labelOk = new Set<string>();
+    const boxes: { x1: number; y1: number; x2: number; y2: number }[] = [];
+    for (const n of [...settledNodes].sort((a, b) => b.partners - a.partners)) {
+      const w = n.name.length * 6.3 + 10;
+      const box = {
+        x1: n.x - w / 2,
+        x2: n.x + w / 2,
+        y1: n.y + n.radius + 4,
+        y2: n.y + n.radius + 20,
+      };
+      if (!boxes.some((b) => box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1)) {
+        boxes.push(box);
+        labelOk.add(n.name);
+      }
+    }
+    return { nodes: settledNodes, links: settledLinks, labelOk };
   }, []);
 
   /* Zoom, attached once, same contract as the world map. */
@@ -146,7 +179,13 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
   };
 
   const totalMeetings = RIVALRIES.reduce((s, r) => s + r.bouts.length, 0);
-  const showLabel = (n: GNode) => labelMode === "all" || n.partners >= 3;
+  /* All names means every name the greedy pass could place without
+     an overlap, plus the name of the node under the pointer or the
+     tab focus right now. Hubs only means the web's connectors. */
+  const showLabel = (n: GNode) =>
+    focused === n.name ||
+    hovered === n.name ||
+    (labelMode === "hubs" ? n.partners >= 3 : labelOk.has(n.name));
 
   const zoomBtn =
     "flex min-h-11 min-w-11 items-center justify-center border border-line bg-night/85 font-mono text-base text-bone transition-colors duration-fast hover:border-gold hover:text-gold";
@@ -228,6 +267,8 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
                 }}
                 onFocus={() => setFocused(n.name)}
                 onBlur={() => setFocused(null)}
+                onMouseEnter={() => setHovered(n.name)}
+                onMouseLeave={() => setHovered(null)}
               >
                 <circle
                   r={n.radius}
