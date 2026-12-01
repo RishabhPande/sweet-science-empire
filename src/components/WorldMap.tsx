@@ -311,7 +311,7 @@ export default function WorldMap({ lens, rankings, year, showHubs, onSelectFight
           </>
         )}
         <span>{dots.length} fighters on the map{year !== null ? ` in ${year}` : ""}</span>
-        <span className="text-faded/70">Drag, scroll or pinch to zoom</span>
+        <span className="text-faded">Drag, scroll or pinch to zoom</span>
       </div>
     </div>
   );

@@ -152,7 +152,7 @@ export default function Header({
             <div key={g.label} className="flex items-center gap-1">
               <span
                 aria-hidden
-                className="whitespace-nowrap pr-1 font-mono text-[10px] uppercase tracking-[0.25em] text-faded/60"
+                className="whitespace-nowrap pr-1 font-mono text-[10px] uppercase tracking-[0.25em] text-faded"
               >
                 {g.label}
               </span>
