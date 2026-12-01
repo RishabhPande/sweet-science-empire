@@ -1,29 +1,111 @@
 @import "tailwindcss";
 
+/* Design tokens (Phase 2). One source of truth for the poster system:
+   fight poster up front (Anton, gold, crimson), data desk underneath
+   (tabular numbers, AA contrast, a 4 and 8px spacing rhythm). The two
+   reds were brightened in Phase 2 so both pass WCAG AA at small text
+   sizes on every house surface: crimson #eb4257 is 5.16:1 on night,
+   4.63:1 on card, 4.89:1 on coal; blood #f2495f is 5.58:1 on night,
+   5.01:1 on card. The old deep red survives as oxblood, for large
+   display type and fills that carry bone text (7.43:1), never for
+   small text on a dark ground. */
 @theme {
+  /* Base surfaces, darkest to lightest */
   --color-night: #0a0908;
   --color-coal: #131110;
   --color-card: #1a1714;
   --color-line: #2c2620;
+  --color-track: #241f1a;
+
+  /* Accents: one gold, one crimson family */
   --color-gold: #c9a227;
   --color-goldbright: #e8c766;
-  --color-crimson: #b3122e;
-  --color-blood: #e02644;
+  --color-crimson: #eb4257;
+  --color-blood: #f2495f;
+  --color-oxblood: #8f0e24;
+
+  /* Text */
   --color-bone: #ece5d8;
   --color-faded: #a79c8a;
+
+  /* Data hues, promoted from the charts: steel for the scatter's
+     second series, ember for the warm middle of a scale */
+  --color-steel: #7fb2d9;
+  --color-ember: #e07840;
+
+  /* Semantic colors, drawn from the palette above */
+  --color-win: #8fae4c;
+  --color-loss: #f2495f;
+  --color-draw: #a79c8a;
+  --color-warn: #e07840;
+  --color-info: #7fb2d9;
+  --color-danger: #f2495f;
+
+  /* Type: Anton for display, Archivo for text, JetBrains Mono for
+     labels and data dressing. The scale gives poster sizes real
+     names and sets a 12px floor for labels (text-label). */
   --font-display: "Anton", "Archivo", sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-display-sm: 1.875rem;
+  --text-display-sm--line-height: 0.95;
+  --text-display: 2.5rem;
+  --text-display--line-height: 0.95;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 0.95;
+  --text-display-xl: 4.5rem;
+  --text-display-xl--line-height: 0.95;
+
+  /* Spacing rhythm: a 4px base unit, so every step is 4 or 8px
+     friendly (Tailwind derives the whole scale from this one value) */
+  --spacing: 0.25rem;
+
+  /* Radii: poster corners are square. Chips may soften by 2px, dots
+     and bullets stay round. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+
+  /* Elevation: borders do most of the work on a dark poster; shadows
+     are reserved for lift, the sticky header, and overlays */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-header: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 24px 48px rgba(0, 0, 0, 0.55);
+
+  /* Motion: 150 to 250ms, out-easing for entrances, plain ease for
+     state changes. Reduced motion is honored globally below. */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-view-in: viewIn 0.3s ease both;
+  --animate-fact-in: factIn 0.35s ease both;
+  --animate-drawer-in: drawerIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fadeIn 0.15s ease both;
 }
 
 html {
   background: var(--color-night);
+  color-scheme: dark;
 }
 
 body {
   background: var(--color-night);
   color: var(--color-bone);
   font-family: var(--font-body);
+}
+
+/* Tabular numerals: every comparable number in the atlas lines up.
+   Archivo carries tabular figures; JetBrains Mono is fixed width by
+   design. Use on stat values, table cells, records and rankings. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .grain::before {
@@ -45,14 +127,14 @@ body {
 
 .stat-bar {
   height: 8px;
-  background: #241f1a;
-  border: 1px solid #2c2620;
+  background: var(--color-track);
+  border: 1px solid var(--color-line);
   overflow: hidden;
 }
 
 .stat-bar > div {
   height: 100%;
-  transition: width 0.5s ease;
+  transition: width var(--duration-slow) var(--ease-out);
 }
 
 input[type="range"] {
@@ -76,8 +158,8 @@ input[type="text"] {
 }
 
 ::selection {
-  background: var(--color-crimson);
-  color: var(--color-bone);
+  background: var(--color-gold);
+  color: var(--color-night);
 }
 
 button {
@@ -139,7 +221,35 @@ button {
   animation: factIn 0.35s ease both;
 }
 
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .view-enter,
   .fact-swap {
     animation: none;
