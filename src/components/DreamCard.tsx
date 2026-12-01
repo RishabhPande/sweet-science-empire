@@ -71,7 +71,7 @@ function FighterSelect({
         {label}
       </span>
       <select
-        className="w-full border border-line bg-coal px-2 py-2 font-body text-sm text-bone focus:border-gold"
+        className="min-h-11 w-full border border-line bg-coal px-2 py-2 font-body text-sm text-bone focus:border-gold"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -150,7 +150,7 @@ export default function DreamCard() {
   const reportOrder = results ? [...results].sort((x, y) => y.slot - x.slot) : [];
 
   const btnCls =
-    "border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded hover:border-gold hover:text-gold";
+    "inline-flex min-h-11 items-center border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded hover:border-gold hover:text-gold";
 
   return (
     <div>
@@ -175,7 +175,7 @@ export default function DreamCard() {
               </span>
               <input
                 type="text"
-                className="w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
+                className="min-h-11 w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
                 placeholder="e.g. The Century Card"
                 value={cardName}
                 onChange={(e) => {
@@ -189,7 +189,7 @@ export default function DreamCard() {
                 Venue (optional)
               </span>
               <select
-                className="w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
+                className="min-h-11 w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
                 value={venue}
                 onChange={(e) => {
                   setVenue(e.target.value);
@@ -277,7 +277,7 @@ export default function DreamCard() {
             <button
               onClick={runCard}
               disabled={!canRun}
-              className="border border-gold bg-gold px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-night hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 border border-gold bg-gold px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-night hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
             >
               Fight night
             </button>

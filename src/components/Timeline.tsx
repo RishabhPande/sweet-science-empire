@@ -67,7 +67,7 @@ export default function Timeline({
         max={2026}
         value={year}
         onChange={(e) => setYear(Number(e.target.value))}
-        className="mt-4 w-full"
+        className="mt-4 h-11 w-full"
         aria-label="Scrub the year"
       />
 

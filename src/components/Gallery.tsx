@@ -84,7 +84,7 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
               setFilter(f.key);
               setShown(PAGE);
             }}
-            className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+            className={`inline-flex min-h-11 items-center border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
               filter === f.key
                 ? "border-gold bg-gold font-bold text-night"
                 : "border-line text-faded hover:border-gold hover:text-gold"
@@ -102,7 +102,7 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
               setEra(e.key);
               setShown(PAGE);
             }}
-            className={`border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+            className={`inline-flex min-h-11 items-center border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
               era === e.key
                 ? "border-crimson bg-crimson font-bold text-white"
                 : "border-line text-faded hover:border-crimson hover:text-blood"
@@ -139,7 +139,7 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
                 {fighter && (
                   <button
                     onClick={() => onSelect(fighter)}
-                    className="mt-3 border border-gold/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
+                    className="mt-3 inline-flex min-h-11 items-center border border-gold/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
                   >
                     Open the {fighter.name} profile
                   </button>
@@ -159,7 +159,7 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
         <div className="mt-8 text-center">
           <button
             onClick={() => setShown((s) => s + PAGE)}
-            className="border border-gold/60 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
+            className="min-h-11 border border-gold/60 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
           >
             Show more frames ({filtered.length - shown} left)
           </button>

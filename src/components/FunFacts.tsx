@@ -93,13 +93,13 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
         <div className="mt-6 flex flex-wrap gap-2">
           <button
             onClick={() => setPick((p) => randomIndex(p))}
-            className="border-2 border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-night transition hover:bg-transparent hover:text-gold"
+            className="min-h-11 border-2 border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-night transition hover:bg-transparent hover:text-gold"
           >
             Another fact
           </button>
           <button
             onClick={() => onSelect(current.fighter)}
-            className="border border-line px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-faded transition hover:border-gold hover:text-gold"
+            className="min-h-11 border border-line px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-faded transition hover:border-gold hover:text-gold"
           >
             Full fighter card
           </button>
@@ -114,7 +114,7 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search the fact fighters"
-            className="border border-line bg-coal px-3 py-2 font-mono text-xs text-bone placeholder:text-faded focus:border-gold"
+            className="min-h-11 border border-line bg-coal px-3 py-2 font-mono text-xs text-bone placeholder:text-faded focus:border-gold"
           />
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -154,7 +154,7 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
               </div>
               <button
                 onClick={() => onSelect(browseFighter)}
-                className="border border-crimson bg-crimson/15 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-blood transition hover:bg-crimson hover:text-white"
+                className="min-h-11 border border-crimson bg-crimson/15 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-blood transition hover:bg-crimson hover:text-white"
               >
                 Full fighter card
               </button>

@@ -87,7 +87,7 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
                     step={1}
                     value={w}
                     onChange={(e) => setWeights((prev) => ({ ...prev, [c.key]: Number(e.target.value) }))}
-                    className="w-full"
+                    className="h-11 w-full"
                     aria-label={`${c.label} weight`}
                   />
                 </div>
