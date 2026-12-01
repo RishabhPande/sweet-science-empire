@@ -10,6 +10,9 @@ import {
 } from "../lib/derived";
 import FactBadge from "./FactBadge";
 import { SectionBackdrop } from "./Photo";
+import Button from "./ui/Button";
+import DataTable from "./ui/DataTable";
+import SegmentedControl from "./ui/SegmentedControl";
 
 export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void }) {
   const [mode, setMode] = useState<RatingMode>("raw");
@@ -49,30 +52,20 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[340px_1fr]">
-        <div className="border border-line bg-card p-4">
-          <div className="flex items-center justify-between">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <div className="min-w-0 border border-line bg-card p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="poster-title text-lg text-gold">The weights</h4>
-            <div className="flex gap-1">
-              {(
-                [
-                  ["raw", "Raw"],
-                  ["era", "Era-adjusted"],
-                ] as [RatingMode, string][]
-              ).map(([m, label]) => (
-                <button
-                  key={m}
-                  onClick={() => setMode(m)}
-                  className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                    mode === m
-                      ? "border-gold bg-gold font-bold text-night"
-                      : "border-line text-faded hover:border-gold hover:text-gold"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              size="sm"
+              ariaLabel="Rating mode"
+              options={[
+                { value: "raw", label: "Raw" },
+                { value: "era", label: "Era-adjusted" },
+              ]}
+              value={mode}
+              onChange={(m) => setMode(m)}
+            />
           </div>
 
           <div className="mt-3 space-y-3">
@@ -102,16 +95,17 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
             })}
           </div>
 
-          <button
+          <Button
+            variant="secondary"
             onClick={() => {
               setWeights({ ...GOAT_DEFAULT_WEIGHTS });
               setMode("raw");
             }}
             disabled={isDefault}
-            className="mt-4 w-full border border-gold px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-gold hover:bg-gold hover:text-night disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-4 w-full"
           >
             Reset to defaults
-          </button>
+          </Button>
           <p className="mt-3 font-mono text-[10px] leading-relaxed tracking-wider text-faded">
             Defaults: Prestige 30, Ring IQ 20, Power 15, Resume 15, Chin 10, Heart 10.
             {mode === "era" &&
@@ -125,7 +119,7 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
             </span>
             <input
               type="text"
-              className="w-full border border-line bg-coal px-3 py-2 text-sm text-bone focus:border-gold"
+              className="min-h-11 w-full border border-line bg-coal px-3 py-2 text-sm text-bone focus:border-gold"
               placeholder="Name"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -133,58 +127,53 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
           </label>
         </div>
 
-        <div className="border border-line">
-          <div className="scroll-thin max-h-[720px] overflow-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="sticky top-0 bg-card">
-                <tr>
-                  <th className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-faded">#</th>
-                  <th className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-faded">Fighter</th>
-                  <th className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-faded">Score</th>
-                  <th className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-faded">Strongest</th>
-                  <th className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-faded">Record</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((r) => {
-                  const rank = rows.indexOf(r) + 1;
-                  return (
-                    <tr
-                      key={r.fighter.name}
-                      onClick={() => onSelect(r.fighter)}
-                      className="cursor-pointer border-t border-line transition-colors hover:bg-card"
-                    >
-                      <td className="px-3 py-2 font-mono font-bold text-crimson">{rank}</td>
-                      <td className="px-3 py-2">
-                        <span className="font-semibold text-bone">{r.fighter.name}</span>
-                        <FactBadge name={r.fighter.name} />
-                        <span className="ml-2 font-mono text-[10px] uppercase text-faded">
-                          {r.fighter.division} · {r.fighter.country}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2 font-mono text-base font-bold text-gold">
-                        {r.score.toFixed(1)}
-                      </td>
-                      <td className="px-3 py-2 font-mono text-xs text-faded">
-                        {r.strongest.label} {r.strongest.value}
-                      </td>
-                      <td className="px-3 py-2 font-mono text-faded">
-                        {r.fighter.wins}-{r.fighter.losses}-{r.fighter.draws}
-                      </td>
-                    </tr>
-                  );
-                })}
-                {visible.length === 0 && (
-                  <tr>
-                    <td colSpan={5} className="px-3 py-4 text-faded">
-                      No fighter matches that name.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-          <div className="flex items-center justify-between border-t border-line px-3 py-2">
+        <div className="min-w-0">
+          <DataTable
+            caption="The GOAT ranking under the current weights. Activate a name to open the fighter profile."
+            containerClassName="max-h-[720px]"
+            onRowClick={(i) => visible[i] && onSelect(visible[i].fighter)}
+            columns={[
+              { key: "rank", label: "#", numeric: true },
+              { key: "fighter", label: "Fighter" },
+              { key: "score", label: "Score", numeric: true },
+              { key: "strongest", label: "Strongest" },
+              { key: "record", label: "Record" },
+            ]}
+            rows={
+              visible.length
+                ? visible.map((r) => [
+                    <span key="rk" className="font-bold text-crimson">
+                      {rows.indexOf(r) + 1}
+                    </span>,
+                    <span key="n">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelect(r.fighter);
+                        }}
+                        className="text-left font-semibold text-bone transition-colors duration-fast hover:text-goldbright"
+                      >
+                        {r.fighter.name}
+                      </button>
+                      <FactBadge name={r.fighter.name} />
+                      <span className="ml-2 font-mono text-[10px] uppercase text-faded">
+                        {r.fighter.division} · {r.fighter.country}
+                      </span>
+                    </span>,
+                    <span key="s" className="text-base font-bold text-gold">
+                      {r.score.toFixed(1)}
+                    </span>,
+                    <span key="st" className="font-mono text-xs text-faded">
+                      {r.strongest.label} {r.strongest.value}
+                    </span>,
+                    <span key="rc" className="tnum font-mono text-faded">
+                      {r.fighter.wins}-{r.fighter.losses}-{r.fighter.draws}
+                    </span>,
+                  ])
+                : [[<span key="e" className="text-faded">No fighter matches that name.</span>, "", "", "", ""]]
+            }
+          />
+          <div className="flex items-center justify-between border border-t-0 border-line px-3 py-1">
             <span className="font-mono text-[11px] text-faded">
               Showing {visible.length} of {filtered.length} fighters
               {mode === "era" ? " · era-adjusted components" : " · raw components"}
@@ -192,7 +181,7 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
             {filtered.length > 50 && (
               <button
                 onClick={() => setShowAll((s) => !s)}
-                className="font-mono text-[11px] uppercase tracking-wider text-gold hover:text-goldbright"
+                className="inline-flex min-h-11 items-center px-2 font-mono text-[11px] uppercase tracking-wider text-gold transition-colors duration-fast hover:text-goldbright"
               >
                 {showAll ? "Show top 50" : "Show all"}
               </button>
