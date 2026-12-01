@@ -85,11 +85,17 @@ export default function FighterProfile({
   onSelect,
   onOpenVenue,
   onSimulate,
+  onBack,
+  onHome,
 }: {
   fighter: Fighter;
   onSelect: (f: Fighter) => void;
   onOpenVenue: (v: Venue) => void;
   onSimulate: (f: Fighter) => void;
+  /* Wayfinding (Phase 3): back to the fighters index, and the
+     breadcrumb's first crumb back to the map. */
+  onBack?: () => void;
+  onHome?: () => void;
 }) {
   const [mode, setMode] = useState<RatingMode>("raw");
   const [quoteIdx, setQuoteIdx] = useState(0);
@@ -187,21 +193,59 @@ export default function FighterProfile({
 
   return (
     <div>
-      {/* Header */}
-      <div className="poster-frame bg-card">
-        {photo && (
-          <figure className="border-b border-line">
-            <img
-              src={photo.image}
-              alt={`${photo.title}. ${photo.caption}`}
-              width={photo.width}
-              height={photo.height}
-              className="photo-duotone h-64 w-full object-cover object-top md:h-80"
-            />
-            <PhotoCredit image={photo} />
-          </figure>
+      {/* Wayfinding: the venue pages had a Back button and the
+          profile had none. Now both, plus a breadcrumb that says
+          where in the atlas this page sits. */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="inline-flex min-h-11 items-center border border-line px-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-faded transition-colors duration-fast hover:border-gold hover:text-gold"
+          >
+            Back to the fighters
+          </button>
         )}
-        <div className="p-6 md:p-8">
+        <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-widest text-faded">
+          {onHome && (
+            <button onClick={onHome} className="transition-colors duration-fast hover:text-gold">
+              Atlas
+            </button>
+          )}
+          {onHome && <span aria-hidden> / </span>}
+          {onBack && (
+            <button onClick={onBack} className="transition-colors duration-fast hover:text-gold">
+              Fighters
+            </button>
+          )}
+          {onBack && <span aria-hidden> / </span>}
+          <span aria-current="page" className="text-gold">
+            {fighter.name}
+          </span>
+        </nav>
+      </div>
+
+      {/* Header. Portrait-led since Phase 3: the photograph gets a
+          portrait column of its own instead of a wide banner crop.
+          The banner showed the top of a portrait's head and no face
+          at desktop widths (the audit's Ali capture); a 300px column
+          at the photo's own kind of aspect keeps the face in frame
+          at every width. On phones the photo stacks as a banner,
+          where the top crop was always the good one. */}
+      <div className="poster-frame mt-4 bg-card">
+        <div className={photo ? "grid md:grid-cols-[300px_minmax(0,1fr)]" : ""}>
+          {photo && (
+            <figure className="flex flex-col border-b border-line md:border-b-0 md:border-r">
+              <img
+                src={photo.image}
+                alt={`${photo.title}. ${photo.caption}`}
+                width={photo.width}
+                height={photo.height}
+                className="photo-duotone h-60 w-full object-cover object-top md:min-h-0 md:flex-1"
+              />
+              <PhotoCredit image={photo} />
+            </figure>
+          )}
+          <div className="p-6 md:p-8">
           <div className="font-mono text-[11px] uppercase tracking-widest text-gold">
             {fighter.division} · {fighter.country} · {fighter.stance} · {cohort.label} (
             {cohort.from} to {cohort.to})
@@ -222,7 +266,7 @@ export default function FighterProfile({
               { k: "Defenses", v: String(fighter.titleDefenses) },
             ].map((s) => (
               <div key={s.k} className="border border-line bg-coal px-1 py-3">
-                <div className="font-mono text-xl font-bold text-bone">{s.v}</div>
+                <div className="tnum font-mono text-xl font-bold text-bone">{s.v}</div>
                 <div className="font-mono text-[10px] uppercase tracking-wider text-faded">
                   {s.k}
                 </div>
@@ -243,7 +287,7 @@ export default function FighterProfile({
               {quotes && quotes.length > 1 && (
                 <button
                   onClick={() => setQuoteIdx((i) => i + 1)}
-                  className="mt-3 border border-gold/60 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-night"
+                  className="mt-3 inline-flex min-h-11 items-center border border-gold/60 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold transition-colors duration-fast hover:bg-gold hover:text-night"
                 >
                   Another line
                 </button>
@@ -319,6 +363,7 @@ export default function FighterProfile({
           >
             Send to the Simulator
           </Button>
+          </div>
         </div>
       </div>
 

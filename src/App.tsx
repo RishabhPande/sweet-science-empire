@@ -341,6 +341,8 @@ export default function App() {
             onSelect={openProfile}
             onOpenVenue={openVenue}
             onSimulate={goSimulate}
+            onBack={() => goView("goat")}
+            onHome={() => goView("map")}
           />
         )}
 
