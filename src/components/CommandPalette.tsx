@@ -38,9 +38,15 @@ export default function CommandPalette({
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (open) {
+      // Remember what had focus so closing hands it back (Phase 4):
+      // a modal that drops focus on the body strands keyboard
+      // readers at the top of the page.
+      restoreRef.current = document.activeElement as HTMLElement | null;
       setQuery("");
       setActive(0);
       // Focus after the panel paints, so the keystroke that opened
@@ -48,7 +54,29 @@ export default function CommandPalette({
       const t = window.setTimeout(() => inputRef.current?.focus(), 30);
       return () => window.clearTimeout(t);
     }
+    if (restoreRef.current) {
+      restoreRef.current.focus?.();
+      restoreRef.current = null;
+    }
   }, [open ]);
+
+  /* Tab stays inside the panel while it is open (Phase 4): the
+     backdrop covers the page, so tabbing into it would put focus
+     on controls the reader cannot see. */
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== "Tab" || !panelRef.current) return;
+    const els = panelRef.current.querySelectorAll<HTMLElement>("input, button");
+    if (els.length === 0) return;
+    const first = els[0];
+    const last = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
 
   const items = useMemo<Item[]>(() => {
     const q = fold(query.trim());
@@ -120,8 +148,10 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="mx-auto mt-[9vh] max-w-xl border border-gold/40 bg-card shadow-overlay"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={trapTab}
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <span aria-hidden className="poster-title text-lg text-gold">
@@ -139,7 +169,7 @@ export default function CommandPalette({
             placeholder="A fighter, a room, a view: try Ali, the Garden, GOAT"
             aria-label="Jump to a fighter, a room, or a view"
             autoComplete="off"
-            className="h-12 min-w-0 flex-1 bg-transparent font-mono text-sm text-bone placeholder:text-faded focus:outline-none"
+            className="h-12 min-w-0 flex-1 bg-transparent font-mono text-sm text-bone placeholder:text-faded"
           />
           <kbd className="shrink-0 border border-line px-1.5 py-0.5 font-mono text-[10px] text-faded">
             ESC

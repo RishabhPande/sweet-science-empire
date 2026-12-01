@@ -193,6 +193,16 @@ export default function App() {
 
   return (
     <div className="grain min-h-screen">
+      {/* Skip link (Phase 4): the first tab stop on every view.
+          Visually hidden until focused, then a gold block at the
+          top left. It lands on main, which is focusable for this
+          purpose only. */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-gold focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-widest focus:text-night"
+      >
+        Skip to the atlas
+      </a>
       <Header
         view={view}
         onNavigate={goView}
@@ -210,7 +220,7 @@ export default function App() {
         onOpenVenue={openVenue}
       />
 
-      <main key={view} className="view-enter mx-auto max-w-7xl px-4 py-6">
+      <main key={view} id="main-content" tabIndex={-1} className="view-enter mx-auto max-w-7xl px-4 py-6">
         {view === "map" && (
           <div>
             <HomeHero
