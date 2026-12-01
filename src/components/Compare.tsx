@@ -10,8 +10,13 @@ import {
   cohortOf,
   ratingsFor,
 } from "../lib/derived";
+import Button from "./ui/Button";
+import SegmentedControl from "./ui/SegmentedControl";
+import ViewHeader from "./ui/ViewHeader";
 
-const COLOR_A = "#e02644";
+/* The two corners, in the Phase 2 data tokens: blood for fighter
+   one, steel for fighter two (the old private red failed AA). */
+const COLOR_A = "#f2495f";
 const COLOR_B = "#7fb2d9";
 
 const AXES: { key: keyof RatingSet; label: string }[] = [
@@ -40,7 +45,7 @@ function FighterPick({
         {label}
       </span>
       <select
-        className="w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
+        className="min-h-11 w-full border border-line bg-coal px-3 py-2 font-body text-base text-bone focus:border-gold"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -183,36 +188,25 @@ export default function Compare({
 
   return (
     <div>
-      <p className="max-w-3xl text-[15px] text-bone/85">
-        Any two fighters in the dataset, side by side: the six ratings as a radar chart, the recorded
-        numbers as a table, and, when both men carry a career timeline, the two careers interleaved year
-        by year. Ratings follow the same Raw and Era-adjusted toggle as the fighter cards.
-      </p>
+      <ViewHeader
+        eyebrow="Fighters"
+        title="Head to head"
+        intro="Any two fighters in the dataset, side by side: the six ratings as a radar chart, the recorded numbers as a table, and, when both men carry a career timeline, the two careers interleaved year by year. Ratings follow the same Raw and Era-adjusted toggle as the fighter cards."
+      />
 
-      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-end">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <FighterPick label="Fighter one" value={aName} onChange={setAName} color={COLOR_A} />
         <div className="poster-title pb-1 text-center text-2xl text-gold">vs</div>
         <FighterPick label="Fighter two" value={bName} onChange={setBName} color={COLOR_B} />
-        <div className="flex gap-1 pb-0.5">
-          {(
-            [
-              ["raw", "Raw"],
-              ["era", "Era-adjusted"],
-            ] as [RatingMode, string][]
-          ).map(([m, label]) => (
-            <button
-              key={m}
-              onClick={() => setMode(m)}
-              className={`border px-3 py-2 font-mono text-[11px] uppercase tracking-wider ${
-                mode === m
-                  ? "border-gold bg-gold font-bold text-night"
-                  : "border-line text-faded hover:border-gold hover:text-gold"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          ariaLabel="Rating mode"
+          options={[
+            { value: "raw", label: "Raw" },
+            { value: "era", label: "Era-adjusted" },
+          ]}
+          value={mode}
+          onChange={(m) => setMode(m)}
+        />
       </div>
 
       <div className="mt-4 border border-line bg-coal px-4 py-3">
@@ -261,18 +255,15 @@ export default function Compare({
               {rows.map((r) => (
                 <tr key={r.label} className="border-b border-line/60">
                   <td className="py-1.5 pr-2 font-mono text-[11px] uppercase tracking-wider text-faded">{r.label}</td>
-                  <td className="py-1.5 pr-2 font-semibold text-bone">{r.va}</td>
-                  <td className="py-1.5 font-semibold text-bone">{r.vb}</td>
+                  <td className="tnum py-1.5 pr-2 font-semibold text-bone">{r.va}</td>
+                  <td className="tnum py-1.5 font-semibold text-bone">{r.vb}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <button
-            onClick={() => onSimulatePair(a, b)}
-            className="mt-4 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood hover:bg-crimson hover:text-white"
-          >
+          <Button variant="danger" onClick={() => onSimulatePair(a, b)} className="mt-4 w-full">
             Simulate this fight
-          </button>
+          </Button>
           <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-faded">
             Opens the Simulator with this pairing set. The simulation is a model, not a prediction.
           </p>
