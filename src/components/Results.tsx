@@ -1,4 +1,5 @@
 import { RECENT, RECENT_UPDATED, formatDate } from "../lib/schedule";
+import ViewHeader from "./ui/ViewHeader";
 
 const METHOD_LABEL: Record<string, string> = {
   KO: "Knockout",
@@ -14,15 +15,16 @@ const METHOD_LABEL: Record<string, string> = {
 export default function Results() {
   return (
     <div>
-      <p className="max-w-3xl text-[15px] text-bone/85">
-        What just happened: the significant results of the last ninety days or so, newest first.
-        Scorecards appear only where a published report carried all three judges' scores; the
-        rest stand on the result alone rather than a reconstructed card.
-      </p>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-faded">
-        Results updated {formatDate(RECENT_UPDATED)} · Compiled from published reports, refreshed
-        daily
-      </p>
+      <ViewHeader
+        eyebrow="The record"
+        title="Recent results"
+        intro="What just happened: the significant results of the last ninety days or so, newest first. Scorecards appear only where a published report carried all three judges' scores; the rest stand on the result alone rather than a reconstructed card."
+      >
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-faded">
+          Results updated {formatDate(RECENT_UPDATED)} · Compiled from published reports, refreshed
+          daily
+        </p>
+      </ViewHeader>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {RECENT.map((f) => (

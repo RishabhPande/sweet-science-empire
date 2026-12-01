@@ -451,7 +451,7 @@ export default function FighterProfile({
                       src={v.image}
                       alt={`${v.name}, ${v.city}`}
                       loading="lazy"
-                      className="h-36 w-full object-cover"
+                      className="photo-duotone h-36 w-full object-cover"
                     />
                     {v.imageCredit && (
                       <figcaption className="bg-coal px-3 py-1.5 font-mono text-[10px] leading-relaxed text-faded">

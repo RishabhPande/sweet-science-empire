@@ -8,6 +8,7 @@ import {
   seedField,
   seedNumbers,
 } from "../lib/tournament";
+import ViewHeader from "./ui/ViewHeader";
 
 const DIVISIONS = [
   "Heavyweight",
@@ -82,23 +83,21 @@ export default function Tournament() {
   );
 
   const btnCls =
-    "border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded hover:border-gold hover:text-gold";
+    "inline-flex min-h-11 items-center border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded transition-colors duration-fast hover:border-gold hover:text-gold";
   const btnActive =
     "border-gold bg-gold font-bold text-night hover:text-night";
 
   return (
     <div>
+      <ViewHeader
+        eyebrow="Play"
+        title="The Tournament"
+        intro="Sixteen fighters across the century, seeded by Prestige, one ring. Play it round by round or run the whole bracket. Every match is deterministic for its bracket seed: rebuild with the same seed and the same men win the same fights, so you can share a bracket and argue about the identical results."
+      />
       <div className="border border-crimson/50 bg-crimson/10 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-blood">
         Simulation. A seeded bracket played by the same model as the Simulator. It settles nothing, and
         it is honest about that.
       </div>
-
-      <p className="mt-4 max-w-3xl text-[15px] text-bone/85">
-        Sixteen fighters across the century, seeded by Prestige, one ring. Play it round by round or run
-        the whole bracket. Every match is deterministic for its bracket seed: rebuild with the same seed
-        and the same men win the same fights, so you can share a bracket and argue about the identical
-        results.
-      </p>
 
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <label className="block">
@@ -122,7 +121,7 @@ export default function Tournament() {
           <label className="block">
             <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-faded">Division</span>
             <select
-              className="border border-line bg-coal px-2 py-1.5 font-mono text-xs text-bone focus:border-gold"
+              className="min-h-11 border border-line bg-coal px-2 py-1.5 font-mono text-xs text-bone focus:border-gold"
               value={division}
               onChange={(e) => setDivision(e.target.value)}
             >
@@ -135,7 +134,7 @@ export default function Tournament() {
         <button
           onClick={buildField}
           disabled={pickMode === "custom" && picks.length !== 16}
-          className="border border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-night hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 border border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-night transition-colors duration-fast hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
         >
           Build the bracket
         </button>
@@ -159,7 +158,7 @@ export default function Tournament() {
             </span>
             <input
               type="text"
-              className="border border-line bg-night px-2 py-1.5 font-mono text-xs text-bone focus:border-gold"
+              className="min-h-11 border border-line bg-night px-2 py-1.5 font-mono text-xs text-bone focus:border-gold"
               placeholder="Search fighters"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -174,7 +173,7 @@ export default function Tournament() {
             {pickable.map((f) => (
               <label
                 key={f.name}
-                className="flex cursor-pointer items-baseline gap-2 py-1 text-sm hover:text-gold"
+                className="flex min-h-11 cursor-pointer items-center gap-2 py-1 text-sm transition-colors duration-fast hover:text-gold"
               >
                 <input
                   type="checkbox"
@@ -205,7 +204,7 @@ export default function Tournament() {
             <button
               onClick={() => setRevealed((r) => Math.min(4, r + 1))}
               disabled={revealed >= 4}
-              className="border border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-night hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 border border-gold bg-gold px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-night transition-colors duration-fast hover:bg-goldbright disabled:cursor-not-allowed disabled:opacity-40"
             >
               {revealed === 0
                 ? "Play the round of 16"

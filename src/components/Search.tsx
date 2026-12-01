@@ -155,7 +155,7 @@ export default function Search({
               <button
                 key={hint}
                 onClick={() => setQuery(hint === "southpaw stories" ? "southpaw" : hint)}
-                className="border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex min-h-11 items-center border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-faded transition-colors duration-fast hover:border-gold hover:text-gold"
               >
                 {hint}
               </button>

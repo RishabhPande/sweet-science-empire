@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { DERIVED, ERAS, FIGHTERS, FIGHTS, Fighter, Lens, eraOf } from "../lib/derived";
 import WorldMap from "./WorldMap";
+import SegmentedControl from "./ui/SegmentedControl";
 
 export default function Timeline({
   year,
@@ -45,20 +46,18 @@ export default function Timeline({
             title
           </div>
         </div>
-        <div className="ml-auto flex gap-1">
-          {ERAS.map((e) => (
-            <button
-              key={e.key}
-              onClick={() => setYear(e.from)}
-              className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                era.key === e.key
-                  ? "border-gold text-gold"
-                  : "border-line text-faded hover:border-gold hover:text-gold"
-              }`}
-            >
-              {e.label}
-            </button>
-          ))}
+        <div className="ml-auto">
+          <SegmentedControl
+            wrap
+            size="sm"
+            ariaLabel="Jump to an era"
+            options={ERAS.map((e) => ({ value: e.key, label: e.label }))}
+            value={era.key}
+            onChange={(key) => {
+              const e = ERAS.find((x) => x.key === key);
+              if (e) setYear(e.from);
+            }}
+          />
         </div>
       </div>
 
@@ -100,9 +99,9 @@ export default function Timeline({
               const d = DERIVED.get(f.name)!;
               return (
                 <li key={f.name}>
-                  <button onClick={() => onSelect(f)} className="flex w-full items-baseline justify-between py-2 text-left hover:text-gold">
+                  <button onClick={() => onSelect(f)} className="flex min-h-11 w-full items-center justify-between text-left transition-colors duration-fast hover:text-gold">
                     <span className="font-semibold">{f.name}</span>
-                    <span className="font-mono text-xs text-faded">
+                    <span className="tnum font-mono text-xs text-faded">
                       {f.division} · prestige {d.prestige} · {f.titleDefenses} defenses
                     </span>
                   </button>

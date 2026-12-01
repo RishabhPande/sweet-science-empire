@@ -5,6 +5,7 @@ import {
   daysUntil,
   formatDate,
 } from "../lib/schedule";
+import ViewHeader from "./ui/ViewHeader";
 
 export default function Upcoming() {
   const fights = UPCOMING.filter((f) => daysUntil(f.date) >= 0).sort((a, b) =>
@@ -12,15 +13,16 @@ export default function Upcoming() {
   );
   return (
     <div>
-      <p className="max-w-3xl text-[15px] text-bone/85">
-        The fights that matter next: title fights and major headliners, in date order, with the
-        venue and how to watch in the US. Compiled from public broadcaster and publication
-        listings and refreshed daily, so dates and cards can still move.
-      </p>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-faded">
-        Schedule updated {formatDate(UPCOMING_UPDATED)} · Subject to change · Fights drop off
-        this page once their date passes
-      </p>
+      <ViewHeader
+        eyebrow="The record"
+        title="Upcoming fights"
+        intro="The fights that matter next: title fights and major headliners, in date order, with the venue and how to watch in the US. Compiled from public broadcaster and publication listings and refreshed daily, so dates and cards can still move."
+      >
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-faded">
+          Schedule updated {formatDate(UPCOMING_UPDATED)} · Subject to change · Fights drop off
+          this page once their date passes
+        </p>
+      </ViewHeader>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {fights.map((f) => (

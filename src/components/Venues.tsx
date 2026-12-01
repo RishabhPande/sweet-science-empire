@@ -29,7 +29,7 @@ function VenuePhoto({ venue, tall }: { venue: Venue; tall?: boolean }) {
         src={venue.image}
         alt={`${venue.name}, ${venue.city}`}
         loading="lazy"
-        className={`w-full ${tall ? "h-64 object-cover md:h-80" : "h-44 object-cover"}`}
+        className={`photo-duotone w-full ${tall ? "h-64 object-cover md:h-80" : "h-44 object-cover"}`}
       />
       {venue.imageCredit && (
         <figcaption className="bg-coal px-3 py-1.5 font-mono text-[10px] leading-relaxed text-faded">
@@ -80,12 +80,26 @@ export default function Venues({
     const v = selected;
     return (
       <div>
-        <button
-          onClick={() => setSelected(null)}
-          className="border border-line px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-faded transition hover:border-gold hover:text-gold"
-        >
-          Back to all venues
-        </button>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            onClick={() => setSelected(null)}
+            className="inline-flex min-h-11 items-center border border-line px-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-faded transition-colors duration-fast hover:border-gold hover:text-gold"
+          >
+            Back to all venues
+          </button>
+          <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-widest text-faded">
+            <button
+              onClick={() => setSelected(null)}
+              className="transition-colors duration-fast hover:text-gold"
+            >
+              The Rooms
+            </button>
+            <span aria-hidden> / </span>
+            <span aria-current="page" className="text-gold">
+              {v.name}
+            </span>
+          </nav>
+        </div>
 
         <div className="poster-frame mt-5 bg-card">
           <VenuePhoto venue={v} tall />
