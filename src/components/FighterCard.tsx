@@ -13,20 +13,13 @@ import {
 } from "../lib/derived";
 import FactBadge from "./FactBadge";
 import { PhotoCredit } from "./Photo";
-
-function Bar({ label, value, color }: { label: string; value: number; color: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="w-20 shrink-0 font-mono text-[11px] uppercase tracking-wider text-faded">
-        {label}
-      </div>
-      <div className="stat-bar flex-1">
-        <div style={{ width: `${value}%`, background: color }} />
-      </div>
-      <div className="w-8 text-right font-mono text-sm font-bold text-bone">{value}</div>
-    </div>
-  );
-}
+import Badge from "./ui/Badge";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+import Stat from "./ui/Stat";
+import Tooltip from "./ui/Tooltip";
+import SegmentedControl from "./ui/SegmentedControl";
+import { RatingBars } from "./ui/RatingBar";
 
 const METHOD_LABEL: Record<string, string> = {
   KO: "Knockout",
@@ -48,10 +41,10 @@ function boutMethod(b: Bout): string {
   return b.rounds ? `${label}, ${b.rounds} rounds` : label;
 }
 
-const RESULT_STYLE: Record<Bout["result"], string> = {
-  W: "border-gold text-goldbright",
-  L: "border-crimson text-blood",
-  D: "border-line text-faded",
+const RESULT_TONE: Record<Bout["result"], "gold" | "red" | "neutral"> = {
+  W: "gold",
+  L: "red",
+  D: "neutral",
 };
 
 export default function FighterCard({
@@ -74,7 +67,7 @@ export default function FighterCard({
   const photo = cardPhotoFor(fighter.name);
   const record = `${fighter.wins}-${fighter.losses}-${fighter.draws}`;
   return (
-    <div className="border border-line bg-card p-5 shadow-2xl">
+    <Card elevation="overlay" className="p-5">
       {photo && (
         <figure className="-mx-5 -mt-5 mb-4 border-b border-line">
           <img
@@ -103,64 +96,54 @@ export default function FighterCard({
         </div>
         <button
           onClick={onClose}
-          className="border border-line px-2 py-1 font-mono text-xs text-faded hover:border-gold hover:text-gold"
+          className="flex min-h-11 w-11 shrink-0 items-center justify-center border border-line font-mono text-xs text-faded transition-colors hover:border-gold hover:text-gold"
           aria-label="Close fighter card"
         >
           X
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+      <div className="mt-4 grid grid-cols-4 gap-2">
         {[
           { k: "Record", v: record },
           { k: "KOs", v: String(fighter.kos) },
           { k: "KO rate", v: `${Math.round(d.koRate * 100)}%` },
           { k: "Defenses", v: String(fighter.titleDefenses) },
         ].map((s) => (
-          <div key={s.k} className="border border-line bg-coal px-1 py-2">
-            <div className="font-mono text-base font-bold text-bone">{s.v}</div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-faded">{s.k}</div>
-          </div>
+          <Stat key={s.k} value={s.v} label={s.k} size="sm" boxed />
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between">
-        <div className="flex gap-1">
-          {(
-            [
-              ["raw", "Raw"],
-              ["era", "Era-adjusted"],
-            ] as [RatingMode, string][]
-          ).map(([m, label]) => (
-            <button
-              key={m}
-              onClick={() => setMode(m)}
-              className={`border px-2 py-1 font-mono text-[10px] uppercase tracking-wider ${
-                mode === m
-                  ? "border-gold bg-gold font-bold text-night"
-                  : "border-line text-faded hover:border-gold hover:text-gold"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-faded">
-          Overall {r.overall}
-        </span>
+      <div className="mt-5 flex items-center justify-between gap-2">
+        <SegmentedControl
+          size="sm"
+          ariaLabel="Rating mode"
+          options={[
+            { value: "raw", label: "Raw" },
+            { value: "era", label: "Era-adjusted" },
+          ]}
+          value={mode}
+          onChange={(m) => setMode(m)}
+        />
+        <Tooltip text="Overall: the five derived ratings averaged, 1 to 99.">
+          <span
+            tabIndex={0}
+            className="tnum font-mono text-[10px] uppercase tracking-wider text-faded"
+          >
+            Overall {r.overall}
+          </span>
+        </Tooltip>
       </div>
-      <div className="mt-2 space-y-2">
-        <Bar label="Power" value={r.power} color="#e02644" />
-        <Bar label="Chin" value={r.chin} color="#c9a227" />
-        <Bar label="Ring IQ" value={r.ringIQ} color="#7fb2d9" />
-        <Bar label="Heart" value={r.heart} color="#e07840" />
-        <Bar label="Prestige" value={r.prestige} color="#e8c766" />
+      <div className="mt-3">
+        <RatingBars
+          ratings={r}
+          caption={
+            mode === "raw"
+              ? "Derived ratings, 1 to 99. Formulas on the Methodology page."
+              : `Era-adjusted: scored against the ${cohort.label} cohort (${cohort.from} to ${cohort.to}). 50 is that era's average.`
+          }
+        />
       </div>
-      <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-faded">
-        {mode === "raw"
-          ? "Derived ratings, 1 to 99. Formulas on the Methodology page."
-          : `Era-adjusted: scored against the ${cohort.label} cohort (${cohort.from} to ${cohort.to}). 50 is that era's average.`}
-      </p>
 
       <dl className="mt-4 space-y-1 text-sm">
         <div className="flex gap-2">
@@ -205,11 +188,9 @@ export default function FighterCard({
                 <span className="w-10 shrink-0 font-mono text-xs font-bold text-faded">
                   {b.year}
                 </span>
-                <span
-                  className={`w-5 shrink-0 border px-0.5 text-center font-mono text-[10px] font-bold ${RESULT_STYLE[b.result]}`}
-                >
+                <Badge tone={RESULT_TONE[b.result]} className="w-6 shrink-0 justify-center">
                   {b.result}
-                </span>
+                </Badge>
                 <span className="min-w-0">
                   <span className="font-semibold text-bone">{b.opponent}</span>
                   {boutMethod(b) && <span className="text-faded"> · {boutMethod(b)}</span>}
@@ -257,20 +238,22 @@ export default function FighterCard({
       )}
 
       {onOpenProfile && (
-        <button
+        <Button
+          variant="primary"
           onClick={() => onOpenProfile(fighter)}
-          className="mt-5 w-full border border-gold bg-gold/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-goldbright transition-colors hover:bg-gold hover:text-night"
+          className="mt-5 w-full"
         >
           Full profile: quotes, fights, rooms
-        </button>
+        </Button>
       )}
 
-      <button
+      <Button
+        variant="danger"
         onClick={() => onSimulate(fighter)}
-        className="mt-3 w-full border border-crimson bg-crimson/15 px-4 py-2 font-mono text-xs font-bold uppercase tracking-widest text-blood transition-colors hover:bg-crimson hover:text-white"
+        className="mt-3 w-full"
       >
         Send to the Simulator
-      </button>
-    </div>
+      </Button>
+    </Card>
   );
 }
