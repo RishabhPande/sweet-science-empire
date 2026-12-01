@@ -21,6 +21,16 @@
    "watch": "DAZN and Prime Video PPV"
   },
   {
+   "city": "Bayamon",
+   "date": "2026-12-05",
+   "fighterA": "Litzy Vazquez",
+   "fighterB": "Stephanie Pineiro",
+   "note": null,
+   "stakes": "Vacant WBA and WBC women's junior welterweight titles",
+   "venue": "Coliseo Ruben Rodriguez",
+   "watch": "Wynn Records Network"
+  },
+  {
    "city": "Cardiff",
    "date": "2026-12-11",
    "fighterA": "Tyson Fury",
@@ -157,7 +167,7 @@
    "fighterB": "Stephanie Han",
    "note": "Three-belt women's lightweight unification.",
    "stakes": "WBC, WBO and WBA women's lightweight titles",
-   "venue": "TBA",
+   "venue": "GECU Arena at the Don Haskins Center",
    "watch": "ESPN"
   },
   {
@@ -167,9 +177,9 @@
    "fighterB": "Josh Kelly",
    "note": "Three-belt junior middleweight unification.",
    "stakes": "WBO, WBA and IBF junior middleweight titles",
-   "venue": "TBA",
+   "venue": "State Farm Arena",
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-11-30"
+ "lastUpdated": "2026-12-01"
 }
