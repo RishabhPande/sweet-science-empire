@@ -151,7 +151,7 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
                           e.stopPropagation();
                           onSelect(r.fighter);
                         }}
-                        className="text-left font-semibold text-bone transition-colors duration-fast hover:text-goldbright"
+                        className="inline-block py-3 -my-3 text-left font-semibold text-bone transition-colors duration-fast hover:text-goldbright"
                       >
                         {r.fighter.name}
                       </button>

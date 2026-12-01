@@ -90,7 +90,7 @@ export default function Venues({
           <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-widest text-faded">
             <button
               onClick={() => setSelected(null)}
-              className="transition-colors duration-fast hover:text-gold"
+              className="inline-block py-[14px] -my-[14px] transition-colors duration-fast hover:text-gold"
             >
               The Rooms
             </button>

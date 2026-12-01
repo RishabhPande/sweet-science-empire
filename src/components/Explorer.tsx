@@ -222,7 +222,7 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
 
   const sortHeader = (key: string, label: string) => (
     <button
-      className="uppercase tracking-wider transition-colors duration-fast hover:text-gold"
+      className="inline-block px-1 py-[14px] -mx-1 -my-[14px] uppercase tracking-wider transition-colors duration-fast hover:text-gold"
       aria-label={`Sort by ${label}${sortKey === key ? (sortDir === -1 ? ", currently descending" : ", currently ascending") : ""}`}
       onClick={() => {
         if (sortKey === key) setSortDir(-sortDir);
@@ -258,7 +258,7 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
             e.stopPropagation();
             onSelect(f);
           }}
-          className="text-left font-semibold text-bone transition-colors duration-fast hover:text-goldbright"
+          className="inline-block py-3 -my-3 text-left font-semibold text-bone transition-colors duration-fast hover:text-goldbright"
         >
           {f.name}
         </button>

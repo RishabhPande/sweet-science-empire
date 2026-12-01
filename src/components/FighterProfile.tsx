@@ -207,13 +207,13 @@ export default function FighterProfile({
         )}
         <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-widest text-faded">
           {onHome && (
-            <button onClick={onHome} className="transition-colors duration-fast hover:text-gold">
+            <button onClick={onHome} className="inline-block py-[14px] -my-[14px] transition-colors duration-fast hover:text-gold">
               Atlas
             </button>
           )}
           {onHome && <span aria-hidden> / </span>}
           {onBack && (
-            <button onClick={onBack} className="transition-colors duration-fast hover:text-gold">
+            <button onClick={onBack} className="inline-block py-[14px] -my-[14px] transition-colors duration-fast hover:text-gold">
               Fighters
             </button>
           )}
