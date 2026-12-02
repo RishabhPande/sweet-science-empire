@@ -26,7 +26,7 @@
    "fighterA": "Litzy Vazquez",
    "fighterB": "Stephanie Pineiro",
    "note": null,
-   "stakes": "Vacant WBA and WBC women's junior welterweight titles",
+   "stakes": "Vacant WBA, WBC and WBO women's junior welterweight titles",
    "venue": "Coliseo Ruben Rodriguez",
    "watch": "Wynn Records Network"
   },
@@ -111,6 +111,16 @@
    "watch": "TBA"
   },
   {
+   "city": "Tokyo",
+   "date": "2026-12-31",
+   "fighterA": "Daiya Kira",
+   "fighterB": "Jean Vargas",
+   "note": "Chief support on the Kazuto Ioka New Year's Eve card in Tokyo.",
+   "stakes": "Vacant WBA flyweight title",
+   "venue": "Ota City General Gymnasium",
+   "watch": "U-NEXT"
+  },
+  {
    "city": "San Juan",
    "date": "2027-01-09",
    "fighterA": "Amanda Serrano",
@@ -139,6 +149,26 @@
    "stakes": "WBC, WBA and WBO light flyweight titles",
    "venue": "Toyota Arena",
    "watch": "TBA"
+  },
+  {
+   "city": "Anaheim, California",
+   "date": "2027-01-23",
+   "fighterA": "Arnold Barboza Jr.",
+   "fighterB": "Oscar Duarte",
+   "note": "Welterweight headliner in Anaheim; Duarte moves up to 147 pounds for the first time.",
+   "stakes": null,
+   "venue": "Honda Center",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Anaheim, California",
+   "date": "2027-01-23",
+   "fighterA": "Brandon Adams",
+   "fighterB": "Ermal Hadribeaj",
+   "note": "WBC final eliminator on the Barboza Jr. vs. Duarte card in Anaheim, reported by The Ring on December 1.",
+   "stakes": "WBC interim junior middleweight title",
+   "venue": "Honda Center",
+   "watch": "DAZN"
   },
   {
    "city": "Horsens, Denmark",
@@ -181,5 +211,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-01"
+ "lastUpdated": "2026-12-02"
 }
