@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import {
-  Bout,
   DERIVED,
   FIGHTERS,
   Fighter,
   RatingMode,
   RatingSet,
-  boutsFor,
   cohortOf,
   ratingsFor,
 } from "../lib/derived";
+import {
+  Bout,
+  boutsFor,
+} from "../lib/details";
 import Button from "./ui/Button";
 import SegmentedControl from "./ui/SegmentedControl";
 import ViewHeader from "./ui/ViewHeader";

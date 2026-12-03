@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import {
-  CAREER_FACT_COUNT,
-  FUN_FACTS,
   Fighter,
   byName,
-  imageById,
 } from "../lib/derived";
+import {
+  CAREER_FACT_COUNT,
+  FUN_FACTS,
+  imageById,
+} from "../lib/details";
 import FactBadge from "./FactBadge";
 import { SectionBackdrop } from "./Photo";
 

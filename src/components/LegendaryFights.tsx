@@ -1,4 +1,10 @@
-import { FIGHTS, fightPhotoFor, imageById } from "../lib/derived";
+import {
+  FIGHTS,
+} from "../lib/derived";
+import {
+  fightPhotoFor,
+  imageById,
+} from "../lib/details";
 import { PhotoCredit, SectionBackdrop } from "./Photo";
 
 /* The Legendary Fights view. This markup lived inline in App.tsx    */

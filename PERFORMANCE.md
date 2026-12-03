@@ -38,6 +38,27 @@ then renders the page, exactly as it did before the split.
   not exceeding the original (Wikimedia only generates standard
   widths: 250, 330, 500, 960, 1280, 1920 and up).
 
+## The v15 dataset split
+
+By December 2026 the atlas had grown to 974 fighters and the initial
+load sat at 342,589 bytes gzipped, within 2,500 bytes of the budget,
+with a 50 fighter expansion still to land. The fix was a second
+split, this time by dataset rather than by view. The detail datasets
+(images, key bouts and fun facts) moved out of the entry into a lazy
+details chunk (src/lib/details.ts) that loads with the first view
+that needs photographs, timelines or facts. The home view never
+touches it: the hero photograph and the headline counts it renders
+live in two small files of their own (src/data/hero.json, an exact
+copy of the hero record in images.json, and src/data/fact-index.json,
+a count index the validator recomputes from the detail datasets on
+every run, so the two can never drift apart). The home page's daily
+panel also moved into the lazy set.
+
+Measured initial load after the split, before the expansion:
+256,969 bytes gzipped. After the v15 expansion (1,024 fighters, 53
+venues, 282 images): 262,612 bytes gzipped, leaving about 82,000
+bytes of headroom under the unchanged budget.
+
 ## The shipping gate
 
 ```

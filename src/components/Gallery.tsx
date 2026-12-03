@@ -1,5 +1,12 @@
 import { useMemo, useState } from "react";
-import { Fighter, IMAGES, ImageCategory, byName } from "../lib/derived";
+import {
+  Fighter,
+  byName,
+} from "../lib/derived";
+import {
+  IMAGES,
+  ImageCategory,
+} from "../lib/details";
 import { PhotoFigure } from "./Photo";
 
 // Iconic Images (v9, expanded in v11): the whole verified Commons

@@ -1,30 +1,30 @@
 [
  {
   "country": "United States",
-  "fighters": 240,
-  "wins": 12486,
-  "kos": 7084,
-  "titleDefenses": 937,
-  "southpaws": 34,
-  "koRate": 0.567
+  "fighters": 254,
+  "wins": 13039,
+  "kos": 7476,
+  "titleDefenses": 984,
+  "southpaws": 38,
+  "koRate": 0.573
  },
  {
   "country": "United Kingdom",
-  "fighters": 71,
-  "wins": 2620,
-  "kos": 1623,
-  "titleDefenses": 212,
-  "southpaws": 13,
-  "koRate": 0.619
+  "fighters": 86,
+  "wins": 3193,
+  "kos": 1980,
+  "titleDefenses": 251,
+  "southpaws": 15,
+  "koRate": 0.62
  },
  {
   "country": "Mexico",
-  "fighters": 69,
-  "wins": 3197,
-  "kos": 1873,
-  "titleDefenses": 436,
-  "southpaws": 10,
-  "koRate": 0.586
+  "fighters": 75,
+  "wins": 3455,
+  "kos": 2041,
+  "titleDefenses": 453,
+  "southpaws": 12,
+  "koRate": 0.591
  },
  {
   "country": "Japan",
@@ -63,6 +63,24 @@
   "koRate": 0.608
  },
  {
+  "country": "South Africa",
+  "fighters": 21,
+  "wins": 695,
+  "kos": 390,
+  "titleDefenses": 70,
+  "southpaws": 7,
+  "koRate": 0.561
+ },
+ {
+  "country": "Germany",
+  "fighters": 20,
+  "wins": 719,
+  "kos": 339,
+  "titleDefenses": 145,
+  "southpaws": 5,
+  "koRate": 0.471
+ },
+ {
   "country": "Cuba",
   "fighters": 20,
   "wins": 922,
@@ -81,15 +99,6 @@
   "koRate": 0.606
  },
  {
-  "country": "South Africa",
-  "fighters": 20,
-  "wins": 672,
-  "kos": 377,
-  "titleDefenses": 70,
-  "southpaws": 6,
-  "koRate": 0.561
- },
- {
   "country": "France",
   "fighters": 19,
   "wins": 741,
@@ -97,15 +106,6 @@
   "titleDefenses": 52,
   "southpaws": 1,
   "koRate": 0.588
- },
- {
-  "country": "Germany",
-  "fighters": 18,
-  "wins": 612,
-  "kos": 268,
-  "titleDefenses": 139,
-  "southpaws": 4,
-  "koRate": 0.438
  },
  {
   "country": "Philippines",
@@ -142,6 +142,15 @@
   "titleDefenses": 77,
   "southpaws": 2,
   "koRate": 0.559
+ },
+ {
+  "country": "Russia",
+  "fighters": 13,
+  "wins": 398,
+  "kos": 286,
+  "titleDefenses": 62,
+  "southpaws": 2,
+  "koRate": 0.719
  },
  {
   "country": "South Korea",
@@ -189,13 +198,31 @@
   "koRate": 0.658
  },
  {
-  "country": "Russia",
-  "fighters": 9,
-  "wins": 265,
-  "kos": 190,
-  "titleDefenses": 53,
-  "southpaws": 0,
-  "koRate": 0.717
+  "country": "Sweden",
+  "fighters": 8,
+  "wins": 190,
+  "kos": 97,
+  "titleDefenses": 14,
+  "southpaws": 1,
+  "koRate": 0.511
+ },
+ {
+  "country": "Jamaica",
+  "fighters": 8,
+  "wins": 321,
+  "kos": 213,
+  "titleDefenses": 23,
+  "southpaws": 1,
+  "koRate": 0.664
+ },
+ {
+  "country": "Poland",
+  "fighters": 8,
+  "wins": 296,
+  "kos": 189,
+  "titleDefenses": 39,
+  "southpaws": 1,
+  "koRate": 0.639
  },
  {
   "country": "Dominican Republic",
@@ -207,13 +234,13 @@
   "koRate": 0.51
  },
  {
-  "country": "Sweden",
+  "country": "Ukraine",
   "fighters": 7,
-  "wins": 162,
-  "kos": 81,
-  "titleDefenses": 14,
-  "southpaws": 0,
-  "koRate": 0.5
+  "wins": 213,
+  "kos": 165,
+  "titleDefenses": 51,
+  "southpaws": 2,
+  "koRate": 0.775
  },
  {
   "country": "China",
@@ -243,13 +270,13 @@
   "koRate": 0.739
  },
  {
-  "country": "Jamaica",
+  "country": "Kazakhstan",
   "fighters": 7,
-  "wins": 294,
-  "kos": 188,
-  "titleDefenses": 21,
-  "southpaws": 1,
-  "koRate": 0.639
+  "wins": 176,
+  "kos": 130,
+  "titleDefenses": 36,
+  "southpaws": 3,
+  "koRate": 0.739
  },
  {
   "country": "Colombia",
@@ -259,33 +286,6 @@
   "titleDefenses": 30,
   "southpaws": 1,
   "koRate": 0.614
- },
- {
-  "country": "Ukraine",
-  "fighters": 6,
-  "wins": 197,
-  "kos": 154,
-  "titleDefenses": 51,
-  "southpaws": 2,
-  "koRate": 0.782
- },
- {
-  "country": "Kazakhstan",
-  "fighters": 6,
-  "wins": 159,
-  "kos": 118,
-  "titleDefenses": 31,
-  "southpaws": 2,
-  "koRate": 0.742
- },
- {
-  "country": "Poland",
-  "fighters": 6,
-  "wins": 209,
-  "kos": 128,
-  "titleDefenses": 33,
-  "southpaws": 1,
-  "koRate": 0.612
  },
  {
   "country": "Uzbekistan",
@@ -331,6 +331,15 @@
   "titleDefenses": 19,
   "southpaws": 0,
   "koRate": 0.574
+ },
+ {
+  "country": "Ireland",
+  "fighters": 5,
+  "wins": 183,
+  "kos": 91,
+  "titleDefenses": 23,
+  "southpaws": 0,
+  "koRate": 0.497
  },
  {
   "country": "Netherlands",
@@ -387,6 +396,15 @@
   "koRate": 0.464
  },
  {
+  "country": "Croatia",
+  "fighters": 5,
+  "wins": 125,
+  "kos": 65,
+  "titleDefenses": 1,
+  "southpaws": 2,
+  "koRate": 0.52
+ },
+ {
   "country": "Guyana",
   "fighters": 5,
   "wins": 169,
@@ -412,15 +430,6 @@
   "titleDefenses": 0,
   "southpaws": 2,
   "koRate": 0.541
- },
- {
-  "country": "Ireland",
-  "fighters": 4,
-  "wins": 155,
-  "kos": 75,
-  "titleDefenses": 20,
-  "southpaws": 0,
-  "koRate": 0.484
  },
  {
   "country": "Romania",
@@ -484,15 +493,6 @@
   "titleDefenses": 3,
   "southpaws": 0,
   "koRate": 0.532
- },
- {
-  "country": "Croatia",
-  "fighters": 4,
-  "wins": 104,
-  "kos": 49,
-  "titleDefenses": 1,
-  "southpaws": 2,
-  "koRate": 0.471
  },
  {
   "country": "Bulgaria",

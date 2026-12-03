@@ -1,16 +1,18 @@
 import { useState } from "react";
 import {
-  Bout,
-  CAREER_FACT_COUNT,
   DERIVED,
   Fighter,
   RatingMode,
-  boutsFor,
-  cardPhotoFor,
   cohortOf,
-  funFactsFor,
   ratingsFor,
 } from "../lib/derived";
+import {
+  Bout,
+  CAREER_FACT_COUNT,
+  boutsFor,
+  cardPhotoFor,
+  funFactsFor,
+} from "../lib/details";
 import FactBadge from "./FactBadge";
 import { PhotoCredit } from "./Photo";
 import Badge from "./ui/Badge";

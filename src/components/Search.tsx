@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import {
   FIGHTERS,
-  FUN_FACTS,
   Fighter,
   VENUES,
   Venue,
   byName,
 } from "../lib/derived";
+import {
+  FUN_FACTS,
+} from "../lib/details";
 import FactBadge from "./FactBadge";
 
 // Search across the whole atlas (v8): fighters by name, nickname,

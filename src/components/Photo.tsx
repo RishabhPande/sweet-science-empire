@@ -1,4 +1,4 @@
-import { IconicImage } from "../lib/derived";
+import type { IconicImage } from "../lib/details";
 
 // Shared rendering for the v9 Commons photography layer: the photo,
 // treated with the house duotone, plus the discreet credit line with

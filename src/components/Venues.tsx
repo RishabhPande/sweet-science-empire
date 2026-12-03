@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { Fighter, VENUES, Venue, byName, imageById } from "../lib/derived";
+import {
+  Fighter,
+  VENUES,
+  Venue,
+  byName,
+} from "../lib/derived";
+import {
+  imageById,
+} from "../lib/details";
 import { SectionBackdrop } from "./Photo";
 
 // The 30 rooms (v8): an index of poster cards with Commons photographs

@@ -6,8 +6,10 @@ import {
   GoatComponentKey,
   RatingMode,
   goatRanking,
-  imageById,
 } from "../lib/derived";
+import {
+  imageById,
+} from "../lib/details";
 import FactBadge from "./FactBadge";
 import { SectionBackdrop } from "./Photo";
 import Button from "./ui/Button";

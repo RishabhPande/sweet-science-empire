@@ -1,4 +1,5 @@
-import { BOUTS, Bout } from "./derived";
+import {  } from "./derived";
+import { BOUTS, Bout } from "./details";
 
 /* --------------------------- rivalry web -------------------------- */
 /* Derived at load from the career timelines in bouts.json. A meeting  */

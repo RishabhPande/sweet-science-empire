@@ -1,24 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  Bout,
-  CAREER_FACT_COUNT,
   DERIVED,
   FIGHTERS,
   FIGHTS,
   Fighter,
   RatingMode,
   Venue,
-  boutsFor,
   byName,
-  cardPhotoFor,
   cohortOf,
-  funFactsFor,
-  imagesForFighter,
   ratingsFor,
   topByPrestige,
   venueByName,
   venuesForFighter,
 } from "../lib/derived";
+import {
+  Bout,
+  CAREER_FACT_COUNT,
+  boutsFor,
+  cardPhotoFor,
+  funFactsFor,
+  imagesForFighter,
+} from "../lib/details";
 import { quotesFor } from "../lib/quotes";
 import { RIVALRIES, seriesLine } from "../lib/rivalries";
 import FactBadge from "./FactBadge";

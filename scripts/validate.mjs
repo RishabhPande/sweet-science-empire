@@ -393,8 +393,8 @@ if (Array.isArray(recent.fights)) {
 // set (image URL on upload.wikimedia.org or thumb.wikimedia.org, a
 // photographer credit naming a free license, and the Commons file
 // page) or carries all three as null and renders a poster placeholder.
-if (!Array.isArray(venues) || venues.length !== 43)
-  fail(`venues: expected exactly 43 venues, found ${Array.isArray(venues) ? venues.length : "none"}`);
+if (!Array.isArray(venues) || venues.length !== 53)
+  fail(`venues: expected exactly 53 venues after the v15 expansion, found ${Array.isArray(venues) ? venues.length : "none"}`);
 const venueNames = new Set();
 let venueFightCount = 0;
 let venuePhotoCount = 0;
@@ -487,8 +487,8 @@ for (const v of venues ?? []) {
 // A linked fighter must be in the roster and a linked fight must be
 // in fights.json, so the gallery and card lookups can never dangle.
 const IMAGE_CATEGORIES = ["fight", "portrait", "training", "gloves", "ring", "weigh-in", "crowd", "poster"];
-if (!Array.isArray(images) || images.length < 200 || images.length > 280)
-  fail(`images: expected 200 to 280 curated images after the v11 expansion, found ${Array.isArray(images) ? images.length : "none"}`);
+if (!Array.isArray(images) || images.length < 200 || images.length > 400)
+  fail(`images: expected 200 to 400 curated images after the v15 expansion, found ${Array.isArray(images) ? images.length : "none"}`);
 const imageIds = new Set();
 const fightNames = new Set(fights.map((f) => f.name));
 for (const im of images ?? []) {
@@ -559,6 +559,49 @@ for (const [name, list] of Object.entries(quotes)) {
 if (Object.keys(quotes).length < 25)
   fail(`quotes: expected at least 25 fighters with quotes, found ${Object.keys(quotes).length}`);
 if (quoteCount < 100) fail(`quotes: expected at least 100 quotes, found ${quoteCount}`);
+
+// Dataset split locks (v15). The detail datasets (images, bouts, fun
+// facts) load as a lazy chunk through src/lib/details.ts. Two small
+// files stay with the core data because the shell renders them before
+// any lazy chunk arrives, and both are locked to the detail datasets
+// here so they can never drift:
+//   hero.json       the landing hero photograph record; must be an
+//                   exact copy of its record in images.json.
+//   fact-index.json the counts the shell prints (timelines, total
+//                   facts, photograph count) and the per-fighter fact
+//                   counts the FactBadge shows; recomputed from the
+//                   detail datasets on every run.
+const hero = JSON.parse(readFileSync(join(root, "src/data/hero.json"), "utf8"));
+const heroInImages = (images ?? []).find((i) => i.id === hero.id);
+if (!heroInImages)
+  fail(`split: hero.json record ${hero.id} is not in images.json`);
+else if (JSON.stringify(heroInImages) !== JSON.stringify(hero))
+  fail(`split: hero.json has drifted from the ${hero.id} record in images.json`);
+const factIndex = JSON.parse(
+  readFileSync(join(root, "src/data/fact-index.json"), "utf8")
+);
+if (factIndex.timelines !== Object.keys(bouts).length)
+  fail(
+    `split: fact-index timelines is ${factIndex.timelines}, bouts.json holds ${Object.keys(bouts).length}`
+  );
+if (factIndex.funFactTotal !== funFactCount)
+  fail(
+    `split: fact-index funFactTotal is ${factIndex.funFactTotal}, funfacts.json holds ${funFactCount}`
+  );
+if (factIndex.imageCount !== (images ?? []).length)
+  fail(
+    `split: fact-index imageCount is ${factIndex.imageCount}, images.json holds ${(images ?? []).length}`
+  );
+const indexNames = Object.keys(factIndex.funFactCounts ?? {}).sort();
+const factNames = Object.keys(funfacts).sort();
+if (JSON.stringify(indexNames) !== JSON.stringify(factNames))
+  fail(`split: fact-index funFactCounts fighters do not match funfacts.json`);
+else
+  for (const name of factNames)
+    if (factIndex.funFactCounts[name] !== funfacts[name].length)
+      fail(
+        `split: fact-index count for ${name} is ${factIndex.funFactCounts[name]}, funfacts.json holds ${funfacts[name].length}`
+      );
 
 // Performance budget (v13). Two rules, both enforced here so a future
 // update cannot quietly make the site slow again:

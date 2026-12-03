@@ -1350,5 +1350,289 @@
     "note": "Munguia stopped Ali in round four to win the WBO super welterweight title."
    }
   ]
+ },
+ {
+  "name": "Thomas & Mack Center",
+  "city": "Las Vegas",
+  "country": "United States",
+  "capacity": 18645,
+  "opened": 1983,
+  "closed": null,
+  "note": "The Thomas & Mack Center was Las Vegas's main big fight arena through the 1980s and 1990s, hosting heavyweight title fights including Holyfield vs Bowe in 1992 and Holyfield vs Lewis II in 1999. It later staged major cards headlined by Manny Pacquiao and Floyd Mayweather Jr. before the city's biggest fights moved to newer Strip arenas.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Thomas_%26_Mack_Center_by_Gage_Skidmore.jpg/1280px-Thomas_%26_Mack_Center_by_Gage_Skidmore.jpg",
+  "imageCredit": "Photo by Gage Skidmore, CC BY-SA 3.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Thomas_%26_Mack_Center_by_Gage_Skidmore.jpg",
+  "fights": [
+   {
+    "fighterA": "Evander Holyfield",
+    "fighterB": "Riddick Bowe",
+    "note": "Bowe outpointed Holyfield on 13 November 1992 to become undisputed heavyweight champion.",
+    "year": 1992
+   },
+   {
+    "fighterA": "Pernell Whitaker",
+    "fighterB": "Oscar De La Hoya",
+    "note": "De La Hoya won a close decision on 12 April 1997 to take the WBC welterweight title from Whitaker.",
+    "year": 1997
+   },
+   {
+    "fighterA": "Evander Holyfield",
+    "fighterB": "Lennox Lewis",
+    "note": "Lewis beat Holyfield on points in their 13 November 1999 rematch to become undisputed heavyweight champion.",
+    "year": 1999
+   },
+   {
+    "fighterA": "Julio Cesar Chavez Jr.",
+    "fighterB": "Sergio Martinez",
+    "note": "Martinez outboxed Chavez Jr. but survived a dramatic final round knockdown to keep his middleweight title.",
+    "year": 2012
+   }
+  ]
+ },
+ {
+  "name": "Cotai Arena",
+  "city": "Macau",
+  "country": "China",
+  "capacity": 14000,
+  "opened": 2007,
+  "closed": null,
+  "note": "The Cotai Arena at The Venetian Macao became China's showcase boxing venue in the 2010s, built around Manny Pacquiao's Macau appearances. Pacquiao headlined there in 2013 against Brandon Rios and again in 2014 against Chris Algieri, as major American promoters took big cards to the Cotai Strip.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/55672-The-Rolling-Stones-14-On-Fire_(13063245954).jpg/1280px-55672-The-Rolling-Stones-14-On-Fire_(13063245954).jpg",
+  "imageCredit": "Photo by xiquinhosilva, CC BY 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:55672-The-Rolling-Stones-14-On-Fire_(13063245954).jpg",
+  "fights": [
+   {
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Brandon Rios",
+    "note": "Pacquiao won a wide unanimous decision over Rios on 23 November 2013 in Macau.",
+    "year": 2013
+   },
+   {
+    "fighterA": "Manny Pacquiao",
+    "fighterB": "Chris Algieri",
+    "note": "Pacquiao knocked Algieri down six times and won a lopsided decision to keep his WBO welterweight title.",
+    "year": 2014
+   }
+  ]
+ },
+ {
+  "name": "Suncorp Stadium",
+  "city": "Brisbane",
+  "country": "Australia",
+  "capacity": 52500,
+  "opened": 1914,
+  "closed": null,
+  "note": "Suncorp Stadium, built on the historic Lang Park site, hosted one of the biggest boxing crowds in Australian history when 51,052 fans watched Jeff Horn upset Manny Pacquiao there in 2017. Horn returned to the same ground in 2018 and stopped Anthony Mundine in the first round.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Suncorp_Stadium,_April_2024_(Reds_v_Blues).jpg/1280px-Suncorp_Stadium,_April_2024_(Reds_v_Blues).jpg",
+  "imageCredit": "Photo by MarioBayo, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Suncorp_Stadium,_April_2024_(Reds_v_Blues).jpg",
+  "fights": [
+   {
+    "fighterA": "Jeff Horn",
+    "fighterB": "Manny Pacquiao",
+    "note": "Horn won a unanimous decision and the WBO welterweight title before 51,052 fans on 2 July 2017.",
+    "year": 2017
+   },
+   {
+    "fighterA": "Jeff Horn",
+    "fighterB": "Anthony Mundine",
+    "note": "Horn knocked Mundine out in the first round, at 1 minute 36 seconds, on 30 November 2018.",
+    "year": 2018
+   }
+  ]
+ },
+ {
+  "name": "Marvel Stadium",
+  "city": "Melbourne",
+  "country": "Australia",
+  "capacity": 56347,
+  "opened": 2000,
+  "closed": null,
+  "note": "Marvel Stadium set its boxing attendance record in June 2022, when 41,129 fans watched Devin Haney outpoint George Kambosos Jr. for the undisputed lightweight title. The retractable roof Docklands stadium gave Melbourne a weatherproof home for the biggest fight staged in the city in decades.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Marvel_Stadium_during_curtain_raiser.jpg/1280px-Marvel_Stadium_during_curtain_raiser.jpg",
+  "imageCredit": "Photo by Aspirex, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Marvel_Stadium_during_curtain_raiser.jpg",
+  "fights": [
+   {
+    "fighterA": "George Kambosos Jr.",
+    "fighterB": "Devin Haney",
+    "note": "Haney won a unanimous decision on 5 June 2022 to become undisputed lightweight champion before a stadium boxing record crowd of 41,129.",
+    "year": 2022
+   },
+   {
+    "fighterA": "Lucas Browne",
+    "fighterB": "Junior Fa",
+    "note": "Browne knocked Fa out in the first round on the Kambosos vs Haney undercard at Marvel Stadium.",
+    "year": 2022
+   }
+  ]
+ },
+ {
+  "name": "Bell Centre",
+  "city": "Montreal",
+  "country": "Canada",
+  "capacity": 20962,
+  "opened": 1996,
+  "closed": null,
+  "note": "The Bell Centre became Montreal's big fight home after it replaced the Montreal Forum in 1996. It hosted Bernard Hopkins's record setting title win over Jean Pascal in 2011 and Adonis Stevenson's first round knockout of Chad Dawson in 2013.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Bell_Centre_Montreal_April_2016.JPG/1280px-Bell_Centre_Montreal_April_2016.JPG",
+  "imageCredit": "Photo by Danclahane, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Bell_Centre_Montreal_April_2016.JPG",
+  "fights": [
+   {
+    "fighterA": "Jean Pascal",
+    "fighterB": "Bernard Hopkins",
+    "note": "Hopkins won by unanimous decision on 21 May 2011 and, at 46, became the oldest fighter to win a major world title.",
+    "year": 2011
+   },
+   {
+    "fighterA": "Adonis Stevenson",
+    "fighterB": "Chad Dawson",
+    "note": "Stevenson knocked Dawson out in the first round on 8 June 2013 to win the WBC light heavyweight title.",
+    "year": 2013
+   }
+  ]
+ },
+ {
+  "name": "Spark Arena",
+  "city": "Auckland",
+  "country": "New Zealand",
+  "capacity": 12000,
+  "opened": 2007,
+  "closed": null,
+  "note": "Spark Arena, known as Vector Arena when it opened, staged its first boxing event in December 2016, when Joseph Parker beat Andy Ruiz for the vacant WBO heavyweight title in the first heavyweight world title fight held in New Zealand. Parker returned to the arena in 2021 and outpointed Junior Fa in an all New Zealand heavyweight clash.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Spark_Arena_20220220_131032.jpg/1280px-Spark_Arena_20220220_131032.jpg",
+  "imageCredit": "Photo by Prosperosity, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Spark_Arena_20220220_131032.jpg",
+  "fights": [
+   {
+    "fighterA": "Joseph Parker",
+    "fighterB": "Andy Ruiz",
+    "note": "Parker won a majority decision on 10 December 2016 to claim the vacant WBO heavyweight title in the arena's first boxing event.",
+    "year": 2016
+   },
+   {
+    "fighterA": "Joseph Parker",
+    "fighterB": "Junior Fa",
+    "note": "Parker beat Fa by unanimous decision in their long awaited all New Zealand heavyweight fight on 27 February 2021.",
+    "year": 2021
+   }
+  ]
+ },
+ {
+  "name": "Arena Roberto Duran",
+  "city": "Panama City",
+  "country": "Panama",
+  "capacity": 18000,
+  "opened": 1970,
+  "closed": null,
+  "note": "The arena opened in 1970 as the Gimnasio Nuevo Panama and was later renamed for Roberto Duran, Panama's greatest boxer. It has been the home of Panamanian world title boxing for decades, including Anselmo Moreno's WBA bantamweight title defenses in 2010 and 2011.",
+  "image": null,
+  "imageCredit": null,
+  "imageSource": null,
+  "fights": [
+   {
+    "fighterA": "Anselmo Moreno",
+    "fighterB": "Nehomar Cermeno",
+    "note": "Moreno won a split decision in their rematch on 14 August 2010 to keep the WBA bantamweight title.",
+    "year": 2010
+   },
+   {
+    "fighterA": "Anselmo Moreno",
+    "fighterB": "Lorenzo Parra",
+    "note": "Moreno stopped Parra after round eight on 17 June 2011 to retain the WBA bantamweight title.",
+    "year": 2011
+   },
+   {
+    "fighterA": "Luis Concepcion",
+    "fighterB": "Rober Barrera",
+    "note": "Concepcion stopped Barrera in round 11 on 7 February 2020 at the Arena Roberto Duran.",
+    "year": 2020
+   }
+  ]
+ },
+ {
+  "name": "Olimpiyskiy",
+  "city": "Moscow",
+  "country": "Russia",
+  "capacity": 35000,
+  "opened": 1980,
+  "closed": 2019,
+  "note": "Olimpiyskiy, built for the 1980 Moscow Olympics, hosted Teofilo Stevenson's third Olympic heavyweight gold medal win that summer. In its later years it staged two of the biggest fights held in Russia, Klitschko vs Povetkin in 2013 and the Usyk vs Gassiev cruiserweight unification final in 2018, before closing in 2019.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Olimpiysky_(2014-11-16).jpg/1280px-Olimpiysky_(2014-11-16).jpg",
+  "imageCredit": "Photo by Mos.ru, CC BY 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Olimpiysky_(2014-11-16).jpg",
+  "fights": [
+   {
+    "fighterA": "Teofilo Stevenson",
+    "fighterB": "Pyotr Zayev",
+    "note": "Stevenson beat Zayev in the 1980 Olympic heavyweight final to win his third straight Olympic gold medal.",
+    "year": 1980
+   },
+   {
+    "fighterA": "Wladimir Klitschko",
+    "fighterB": "Alexander Povetkin",
+    "note": "Klitschko won a wide unanimous decision, scored 119-104 on all three cards, on 5 October 2013.",
+    "year": 2013
+   },
+   {
+    "fighterA": "Oleksandr Usyk",
+    "fighterB": "Murat Gassiev",
+    "note": "Usyk outpointed Gassiev in the World Boxing Super Series final to unify all four cruiserweight belts before 24,000 fans.",
+    "year": 2018
+   }
+  ]
+ },
+ {
+  "name": "M&S Bank Arena",
+  "city": "Liverpool",
+  "country": "United Kingdom",
+  "capacity": 11000,
+  "opened": 2008,
+  "closed": null,
+  "note": "The Liverpool Arena, opened as the Echo Arena in 2008 and now the M&S Bank Arena, is the city's main indoor boxing venue. It hosted Tony Bellew's WBC cruiserweight title defense against BJ Flores in 2016 and Callum Smith's first round stoppage of Rocky Fielding in 2015.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/M%26S_Bank_Arena_1.jpg/1280px-M%26S_Bank_Arena_1.jpg",
+  "imageCredit": "Photo by Rodhullandemu, CC BY-SA 4.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:M%26S_Bank_Arena_1.jpg",
+  "fights": [
+   {
+    "fighterA": "Callum Smith",
+    "fighterB": "Rocky Fielding",
+    "note": "Smith stopped Fielding in the first round on 7 November 2015 to win the vacant British super middleweight title.",
+    "year": 2015
+   },
+   {
+    "fighterA": "Tony Bellew",
+    "fighterB": "BJ Flores",
+    "note": "Bellew stopped Flores in round three on 15 October 2016 to retain the WBC cruiserweight title.",
+    "year": 2016
+   }
+  ]
+ },
+ {
+  "name": "Goodison Park",
+  "city": "Liverpool",
+  "country": "United Kingdom",
+  "capacity": 39414,
+  "opened": 1892,
+  "closed": null,
+  "note": "Goodison Park, Everton's home since 1892, staged Liverpool's first outdoor boxing event since 1949 when Tony Bellew fought Ilunga Makabu there in May 2016. Bellew, an Everton supporter, won the vacant WBC cruiserweight title in front of his home crowd.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/2023_07_31_arne_mueseler_00023-Verbessert-RR_(53105680992).jpg/1280px-2023_07_31_arne_mueseler_00023-Verbessert-RR_(53105680992).jpg",
+  "imageCredit": "Photo by Arne Müseler, CC BY-SA 2.0",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00023-Verbessert-RR_(53105680992).jpg",
+  "fights": [
+   {
+    "fighterA": "Tony Bellew",
+    "fighterB": "Ilunga Makabu",
+    "note": "Bellew got up from a first round knockdown to knock Makabu out in round three and win the vacant WBC cruiserweight title.",
+    "year": 2016
+   },
+   {
+    "fighterA": "David Price",
+    "fighterB": "Vaclav Pejsar",
+    "note": "Price stopped Pejsar in the second round on the Bellew vs Makabu undercard at Goodison Park.",
+    "year": 2016
+   }
+  ]
  }
 ]

@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
-import { byName, BOUTS, Fighter } from "../lib/derived";
+import {
+  byName,
+  Fighter,
+} from "../lib/derived";
+import {
+  BOUTS,
+} from "../lib/details";
 import { RIVALRIES, RIVALRY_PARTNERS, Rivalry, seriesLine } from "../lib/rivalries";
 import SegmentedControl from "./ui/SegmentedControl";
 import ViewHeader from "./ui/ViewHeader";

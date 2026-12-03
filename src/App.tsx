@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { HomeDaily, HomeHero, HomePath } from "./components/HomeBand";
+import { HomeHero, HomePath } from "./components/HomeBand";
 import WorldMap from "./components/WorldMap";
-import FighterCard from "./components/FighterCard";
 import FactBadge from "./components/FactBadge";
 import Header, { NAV_KEYS, NAV_LABELS, NavKey } from "./components/Header";
 import CommandPalette from "./components/CommandPalette";
@@ -51,6 +50,22 @@ const Methodology = lazy(() =>
 const Sources = lazy(() =>
   import("./components/InfoPages").then((m) => ({ default: m.Sources }))
 );
+
+/* The v15 dataset split: the fighter card and the home daily band
+   render from the detail datasets (photographs, timelines, fun
+   facts), so they load with that lazy data chunk instead of the
+   entry. Both appear only after a reader acts (selecting a fighter)
+   or below the map, and render exactly as before once loaded. */
+const FighterCard = lazy(() => import("./components/FighterCard"));
+const HomeDaily = lazy(() => import("./components/HomeDaily"));
+
+const CardLoading = () => (
+  <Card className="p-4">
+    <p className="font-mono text-[11px] text-faded">Loading the fighter card...</p>
+  </Card>
+);
+
+const DailyLoading = () => <div className="mt-8 min-h-[480px]" aria-hidden="true" />;
 
 const ViewLoading = () => <SkeletonView />;
 
@@ -262,7 +277,7 @@ export default function App() {
               />
               <div className="space-y-4">
                 {selected ? (
-                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
+                  <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
                 ) : (
                   <Card className="p-4">
                     <h3 className="poster-title text-lg text-gold">Country rankings</h3>
@@ -323,11 +338,13 @@ export default function App() {
               </div>
             </div>
             </div>
+            <Suspense fallback={<DailyLoading />}>
             <HomeDaily
               onOpenFighter={openProfile}
               onOpenVenue={openVenue}
               onNavigate={(p: HomePath) => goView(p)}
             />
+            </Suspense>
           </div>
         )}
 
@@ -342,7 +359,7 @@ export default function App() {
             {selected && (
               <div className="min-w-0">
                 <div className="xl:sticky xl:top-32">
-                  <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
+                  <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
                 </div>
               </div>
             )}
@@ -418,7 +435,7 @@ export default function App() {
         {view === "advisors" && (
           <Drawer open={!!selected} onClose={() => setSelected(null)} label="Fighter card">
             {selected && (
-              <FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} />
+              <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
             )}
           </Drawer>
         )}
