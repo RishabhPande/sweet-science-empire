@@ -1,16 +1,6 @@
 {
  "fights": [
   {
-   "city": "Riyadh",
-   "date": "2026-12-04",
-   "fighterA": "Aaron McKenna",
-   "fighterB": "Jevgenijs Aleksejevs",
-   "note": null,
-   "stakes": "IBF middleweight title",
-   "venue": "The Venue",
-   "watch": "Paramount+"
-  },
-  {
    "city": "Glendale, Arizona",
    "date": "2026-12-05",
    "fighterA": "David Benavidez",
@@ -211,5 +201,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-04"
+ "lastUpdated": "2026-12-05"
 }

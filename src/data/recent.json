@@ -1,6 +1,23 @@
 {
  "fights": [
   {
+   "city": "Riyadh",
+   "date": "2026-12-04",
+   "fighterA": "Aaron McKenna",
+   "fighterB": "Jevgenijs Aleksejevs",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "120-108",
+    "120-108",
+    "120-108"
+   ],
+   "stakes": "IBF middleweight title",
+   "summary": "McKenna made the first defense of his IBF middleweight title, winning every round as Aleksejevs fought on after hurting his left shoulder early in the second round. All three judges scored it 120-108, and McKenna called for fights with Carlos Adames and Denzel Bentley afterwards.",
+   "venue": "The Venue",
+   "winner": "Aaron McKenna"
+  },
+  {
    "city": "Tokyo",
    "date": "2026-11-29",
    "fighterA": "Kenshiro Teraji",
@@ -286,24 +303,7 @@
    "summary": "Opetaia stopped Mikaelian on the Garcia-Benn card in Las Vegas to keep his cruiserweight crown.",
    "venue": "T-Mobile Arena",
    "winner": "Jai Opetaia"
-  },
-  {
-   "city": "Dublin",
-   "date": "2026-09-05",
-   "fighterA": "Katie Taylor",
-   "fighterB": "Flora Pili",
-   "method": "UD",
-   "round": null,
-   "scorecards": [
-    "100-90",
-    "100-90",
-    "98-91"
-   ],
-   "stakes": "Undisputed women's super lightweight championship",
-   "summary": "In the first boxing match to headline Croke Park since Muhammad Ali fought there in 1972, Taylor outpointed the previously unbeaten Pili before some 83,000 fans to become undisputed champion for the third time, then left her gloves and belts in the ring and retired.",
-   "venue": "Croke Park",
-   "winner": "Katie Taylor"
   }
  ],
- "lastUpdated": "2026-11-29"
+ "lastUpdated": "2026-12-05"
 }
