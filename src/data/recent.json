@@ -1,6 +1,36 @@
 {
  "fights": [
   {
+   "city": "Glendale, Arizona",
+   "date": "2026-12-05",
+   "fighterA": "David Benavidez",
+   "fighterB": "Michal Cieslak",
+   "method": "TKO",
+   "round": 3,
+   "scorecards": null,
+   "stakes": "WBA, WBO and WBC cruiserweight titles",
+   "summary": "Benavidez unified three cruiserweight titles in his Arizona homecoming, dropping Cieslak twice in the third round before a finishing flurry forced referee Chris Flores to stop the fight at 2:19 of the round. He improved to 33-0 and called for a fight with Jai Opetaia afterwards.",
+   "venue": "Desert Diamond Arena",
+   "winner": "David Benavidez"
+  },
+  {
+   "city": "Bayamon",
+   "date": "2026-12-05",
+   "fighterA": "Litzy Vazquez",
+   "fighterB": "Stephanie Pineiro",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "97-93",
+    "98-92",
+    "97-93"
+   ],
+   "stakes": "Vacant WBA, WBC and WBO women's junior welterweight titles",
+   "summary": "Pineiro won the three vacant titles Katie Taylor left behind, outpointing the previously unbeaten Vazquez over 10 rounds in Bayamon. All three judges scored it for Pineiro, 97-93, 98-92 and 97-93.",
+   "venue": "Coliseo Ruben Rodriguez",
+   "winner": "Stephanie Pineiro"
+  },
+  {
    "city": "Riyadh",
    "date": "2026-12-04",
    "fighterA": "Aaron McKenna",
@@ -305,5 +335,5 @@
    "winner": "Jai Opetaia"
   }
  ],
- "lastUpdated": "2026-12-05"
+ "lastUpdated": "2026-12-06"
 }

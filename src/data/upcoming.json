@@ -1,26 +1,6 @@
 {
  "fights": [
   {
-   "city": "Glendale, Arizona",
-   "date": "2026-12-05",
-   "fighterA": "David Benavidez",
-   "fighterB": "Michal Cieslak",
-   "note": "Three-belt cruiserweight unification; Vergil Ortiz Jr. faces Brian Mendoza on the card.",
-   "stakes": "WBA, WBO and WBC cruiserweight titles",
-   "venue": "Desert Diamond Arena",
-   "watch": "DAZN and Prime Video PPV"
-  },
-  {
-   "city": "Bayamon",
-   "date": "2026-12-05",
-   "fighterA": "Litzy Vazquez",
-   "fighterB": "Stephanie Pineiro",
-   "note": null,
-   "stakes": "Vacant WBA, WBC and WBO women's junior welterweight titles",
-   "venue": "Coliseo Ruben Rodriguez",
-   "watch": "Wynn Records Network"
-  },
-  {
    "city": "Cardiff",
    "date": "2026-12-11",
    "fighterA": "Tyson Fury",
@@ -99,6 +79,16 @@
    "stakes": "WBO, WBA and WBC women's junior middleweight titles",
    "venue": "Coca-Cola Arena",
    "watch": "Prime Video and DAZN PPV"
+  },
+  {
+   "city": "Tokyo",
+   "date": "2026-12-31",
+   "fighterA": "Kazuto Ioka",
+   "fighterB": "Reymart Gaballo",
+   "note": "Headliner of the New Year's Eve card in Tokyo, Ioka's 14th appearance on the date; Daiya Kira fights Jean Vargas for the vacant WBA flyweight title on the card.",
+   "stakes": null,
+   "venue": "EBARA WAVE Arena Ota",
+   "watch": "U-NEXT"
   },
   {
    "city": "Tokyo",
@@ -201,5 +191,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-05"
+ "lastUpdated": "2026-12-06"
 }
