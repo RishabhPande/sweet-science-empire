@@ -42,9 +42,9 @@ export default function Upcoming() {
                 {countdownLabel(f.date)}
               </span>
             </div>
-            <h3 className="poster-title mt-2 text-2xl leading-tight text-bone">
+            <h2 className="poster-title mt-2 text-2xl leading-tight text-bone">
               {f.fighterA} <span className="text-crimson">vs</span> {f.fighterB}
-            </h3>
+            </h2>
             {f.stakes && (
               <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-gold">
                 {f.stakes}

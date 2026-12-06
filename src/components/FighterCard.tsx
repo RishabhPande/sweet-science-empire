@@ -88,10 +88,10 @@ export default function FighterCard({
           <div className="font-mono text-[11px] uppercase tracking-widest text-gold">
             {fighter.division} · {fighter.country} · {fighter.stance}
           </div>
-          <h3 className="poster-title mt-1 text-3xl text-bone">
+          <h2 className="poster-title mt-1 text-3xl text-bone">
             {fighter.name}
             <FactBadge name={fighter.name} />
-          </h3>
+          </h2>
           {fighter.nickname && (
             <div className="mt-0.5 text-sm italic text-faded">"{fighter.nickname}"</div>
           )}
@@ -180,7 +180,7 @@ export default function FighterCard({
 
       {timeline && (
         <div className="mt-5 border-t border-line pt-4">
-          <h4 className="poster-title text-base text-gold">Career timeline</h4>
+          <h3 className="poster-title text-base text-gold">Career timeline</h3>
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">
             Key bouts only, not the complete record
           </p>
@@ -206,7 +206,7 @@ export default function FighterCard({
 
       {funFacts && (
         <div className="mt-5 border-t border-line pt-4">
-          <h4 className="poster-title text-base text-gold">Fun facts</h4>
+          <h3 className="poster-title text-base text-gold">Fun facts</h3>
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">
             The career first, then the stories fans trade
           </p>

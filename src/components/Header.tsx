@@ -1,6 +1,6 @@
 import { FormEvent } from "react";
 
-/* The site header (Phase 2). The 21 views are grouped into five
+/* The site header (Phase 2). The views are grouped into five
    families; the labels themselves are unchanged. Every target is
    at least 44px tall. On phones the nav is one scroll strip with a
    fading right edge to hint that more sits off screen. The search
@@ -28,7 +28,10 @@ export type NavKey =
   | "upcoming"
   | "results"
   | "methodology"
-  | "sources";
+  | "sources"
+  | "gauntlet"
+  | "records"
+  | "onthisday";
 
 export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[] }[] = [
   {
@@ -55,6 +58,7 @@ export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[
       { key: "simulator", label: "Simulator" },
       { key: "tournament", label: "Tournament" },
       { key: "dreamcard", label: "Dream Card" },
+      { key: "gauntlet", label: "The Gauntlet" },
       { key: "advisors", label: "Advisors" },
     ],
   },
@@ -71,6 +75,8 @@ export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[
   {
     label: "The record",
     items: [
+      { key: "records", label: "Record Book" },
+      { key: "onthisday", label: "On This Day" },
       { key: "upcoming", label: "Upcoming" },
       { key: "results", label: "Results" },
       { key: "methodology", label: "Methodology" },

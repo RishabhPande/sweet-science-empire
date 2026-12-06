@@ -74,7 +74,7 @@ interface IconicFightRow {
 function SectionTitle({ children, sub }: { children: string; sub?: string }) {
   return (
     <div className="mt-10">
-      <h3 className="poster-title text-2xl text-gold">{children}</h3>
+      <h2 className="poster-title text-2xl text-gold">{children}</h2>
       {sub && (
         <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">{sub}</p>
       )}
@@ -252,10 +252,10 @@ export default function FighterProfile({
             {fighter.division} · {fighter.country} · {fighter.stance} · {cohort.label} (
             {cohort.from} to {cohort.to})
           </div>
-          <h2 className="poster-title mt-1 text-4xl text-bone md:text-6xl">
+          <h1 className="poster-title mt-1 text-4xl text-bone md:text-6xl">
             {fighter.name}
             <FactBadge name={fighter.name} />
-          </h2>
+          </h1>
           {fighter.nickname && (
             <div className="mt-1 text-base italic text-faded">"{fighter.nickname}"</div>
           )}
@@ -467,9 +467,9 @@ export default function FighterProfile({
                   </div>
                 )}
                 <div className="p-4">
-                  <h4 className="poster-title text-xl text-bone transition-colors group-hover:text-goldbright">
+                  <h3 className="poster-title text-xl text-bone transition-colors group-hover:text-goldbright">
                     {v.name}
-                  </h4>
+                  </h3>
                   <div className="font-mono text-[11px] uppercase tracking-wider text-faded">
                     {v.city}, {v.country} ·{" "}
                     {v.fights.filter(

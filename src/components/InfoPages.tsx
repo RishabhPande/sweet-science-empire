@@ -1,6 +1,7 @@
 export function Methodology() {
   return (
     <div className="max-w-3xl space-y-5 text-[15px] leading-relaxed text-bone/90">
+      <h1 className="sr-only">Methodology</h1>
       <p>
         Every number in this app comes in two kinds. Recorded numbers are the real record: wins, losses,
         draws, knockouts, times stopped, title defenses, career years. Derived ratings are game-style
@@ -10,7 +11,7 @@ export function Methodology() {
       </p>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Power</h4>
+        <h2 className="poster-title text-lg text-gold">Power</h2>
         <p className="mt-1">
           Power = 88 x KO rate x (0.55 + 0.45 x opposition quality) + a small bonus for career knockout
           total (career KOs divided by 12, capped at 10). Opposition quality is itself a proxy: title
@@ -21,7 +22,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Chin</h4>
+        <h2 className="poster-title text-lg text-gold">Chin</h2>
         <p className="mt-1">
           Chin = 100 x (1 - 2.4 x stoppage rate), where stoppage rate is times stopped divided by total
           bouts, minus a small sample penalty for unbeaten-chinned fighters with short careers. A fighter
@@ -30,7 +31,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Ring IQ</h4>
+        <h2 className="poster-title text-lg text-gold">Ring IQ</h2>
         <p className="mt-1">
           Ring IQ = 58 x win rate + 34 x decision share + championship experience (title defenses times
           0.5, capped at 10). Decision share is the fraction of wins that came on the cards rather than by
@@ -39,7 +40,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Heart</h4>
+        <h2 className="poster-title text-lg text-gold">Heart</h2>
         <p className="mt-1">
           Heart = 34 + total bouts (0.28 each, capped at 26) + title defenses (1.1 each, capped at 22) +
           career years (0.55 each, capped at 14). This is honestly the softest rating here. There is no
@@ -49,7 +50,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Prestige</h4>
+        <h2 className="poster-title text-lg text-gold">Prestige</h2>
         <p className="mt-1">
           Prestige = title defenses x 2.1 + wins over other dataset fighters x 7 + total wins x 0.22 + an
           unbeaten bonus of 12 for fighters with no losses in at least 15 fights + a longevity term
@@ -59,7 +60,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Resume</h4>
+        <h2 className="poster-title text-lg text-gold">Resume</h2>
         <p className="mt-1">
           Resume = title defenses x 2.4 + total wins x 0.28 + wins over other dataset fighters x 4,
           clamped to 1 to 99. It prices the championship body of work on its own: how long a man held
@@ -70,7 +71,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The simulator</h4>
+        <h2 className="poster-title text-lg text-gold">The simulator</h2>
         <p className="mt-1">
           Win probability is a logistic curve on the gap between composite ratings (Power 24 percent, Ring
           IQ 24 percent, Prestige 20 percent, Chin 18 percent, Heart 14 percent). Stoppage probability
@@ -81,7 +82,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Era-adjusted ratings (new in v2)</h4>
+        <h2 className="poster-title text-lg text-gold">Era-adjusted ratings (new in v2)</h2>
         <p className="mt-1">
           Raw ratings judge every fighter against the whole century at once. The era-adjusted view asks
           how far a fighter stood above or below his own time. Each fighter belongs to a cohort: one of
@@ -104,7 +105,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Career timelines (new in v2)</h4>
+        <h2 className="poster-title text-lg text-gold">Career timelines (new in v2)</h2>
         <p className="mt-1">
           Sixty-two fighters carry a career timeline on their cards: the debut, title wins and losses,
           the famous nights, and the final bout, roughly ten key bouts each, taken from widely
@@ -120,7 +121,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Compare mode (new in v3)</h4>
+        <h2 className="poster-title text-lg text-gold">Compare mode (new in v3)</h2>
         <p className="mt-1">
           Compare mode puts any two fighters side by side: a radar chart of the six ratings (Power,
           Chin, Ring IQ, Heart, Prestige, and the Overall mean of the five), the recorded numbers in a
@@ -133,7 +134,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The GOAT index (new in v3)</h4>
+        <h2 className="poster-title text-lg text-gold">The GOAT index (new in v3)</h2>
         <p className="mt-1">
           The GOAT index ranks the whole roster by one composite: a weighted mean of six components,
           Prestige, Power, Chin, Ring IQ, Heart, and Resume, with the weights normalized by their sum
@@ -148,7 +149,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The roster (expanded in v3 and v5)</h4>
+        <h2 className="poster-title text-lg text-gold">The roster (expanded in v3 and v5)</h2>
         <p className="mt-1">
           Version 3 grew the roster from 147 to 268 fighters. The additions fill the gaps the first
           roster admitted to: champions a division at a time rather than only the stars, a women's
@@ -199,7 +200,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The tournament (new in v2)</h4>
+        <h2 className="poster-title text-lg text-gold">The tournament (new in v2)</h2>
         <p className="mt-1">
           The fantasy tournament seeds sixteen fighters by Prestige in a standard bracket (1 against 16,
           8 against 9, and so on) and plays every match with the same simulator model described above.
@@ -210,7 +211,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The lineal lineage (new in v4)</h4>
+        <h2 className="poster-title text-lg text-gold">The lineal lineage (new in v4)</h2>
         <p className="mt-1">
           The Lineage view traces the heavyweight crown as the man who beat the man, from Gene Tunney
           in 1926 to Oleksandr Usyk, following the commonly published lineal lists. Where a champion
@@ -235,7 +236,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h4>
+        <h2 className="poster-title text-lg text-gold">The rivalry web (new in v4)</h2>
         <p className="mt-1">
           The Rivalries view is derived, not written: it is computed at load from the 78 career
           timelines. A meeting appears only when the fight is in at least one man's key-bout
@@ -253,7 +254,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Dream cards (new in v4)</h4>
+        <h2 className="poster-title text-lg text-gold">Dream cards (new in v4)</h2>
         <p className="mt-1">
           The Dream Card books up to six fantasy bouts, a main event and five beneath it, and plays
           the night with the same simulator described above. The generator seed for each bout is
@@ -268,7 +269,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Upcoming fights (new in v4.1)</h4>
+        <h2 className="poster-title text-lg text-gold">Upcoming fights (new in v4.1)</h2>
         <p className="mt-1">
           The Upcoming view is the one live corner of the app: the significant fights ahead,
           title fights and major headliners only, compiled from public broadcaster and
@@ -282,7 +283,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Recent results (new in v4.1)</h4>
+        <h2 className="poster-title text-lg text-gold">Recent results (new in v4.1)</h2>
         <p className="mt-1">
           The Results view covers roughly the last ninety days of title fights and major
           headliners, compiled from published reports and refreshed daily alongside the
@@ -294,7 +295,7 @@ export function Methodology() {
       </section>
 
       <section>
-        <h4 className="poster-title text-lg text-gold">Known limits</h4>
+        <h2 className="poster-title text-lg text-gold">Known limits</h2>
         <p className="mt-1">
           Records for early era fighters vary slightly between sources; the dataset uses the most widely
           published figures. Title defense counts combine a fighter's reigns across divisions. Punch
@@ -363,6 +364,7 @@ export function Sources() {
   ];
   return (
     <div className="max-w-3xl">
+      <h1 className="sr-only">Sources</h1>
       <p className="text-[15px] leading-relaxed text-bone/90">
         The dataset in this app is curated by hand from open, published sources and cross-checked between
         them. Where sources disagree on an old record, the most widely published figure is used. Nothing

@@ -154,6 +154,7 @@ export default function DreamCard() {
 
   return (
     <div>
+      <h1 className="sr-only">Dream Card</h1>
       <div className="border border-crimson/50 bg-crimson/10 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-blood">
         Simulation. Every bout is played by the same model as the Simulator, seeded by the card
         itself, so the same card always produces the same night.
@@ -217,14 +218,14 @@ export default function DreamCard() {
                     className={`border p-4 ${i === 0 ? "border-gold/60 bg-card" : "border-line bg-card"}`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <h4 className="poster-title text-base text-gold">
+                    <h3 className="poster-title text-base text-gold">
                       {SLOT_LABELS[i]}
                       {i === 0 && (
                         <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-crimson">
                           Fight 1
                         </span>
                       )}
-                    </h4>
+                    </h3>
                     {s.started && (
                       <button
                         onClick={() => setSlot(i, { a: "", b: "" })}
@@ -306,9 +307,9 @@ export default function DreamCard() {
             <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold">
               Fight night · official simulation report
             </div>
-            <h3 className="poster-title mt-2 text-4xl text-goldbright md:text-5xl">
+            <h2 className="poster-title mt-2 text-4xl text-goldbright md:text-5xl">
               {cardName.trim() || "The Dream Card"}
-            </h3>
+            </h2>
             <div className="mt-2 font-mono text-xs text-faded">
               {venueGym
                 ? `${venueGym.name} · ${venueGym.city}, ${venueGym.country}`

@@ -44,6 +44,9 @@ const Wonders = lazy(() => import("./components/Wonders"));
 const LegendaryFights = lazy(() => import("./components/LegendaryFights"));
 const Upcoming = lazy(() => import("./components/Upcoming"));
 const Results = lazy(() => import("./components/Results"));
+const Gauntlet = lazy(() => import("./components/Gauntlet"));
+const RecordBook = lazy(() => import("./components/RecordBook"));
+const OnThisDay = lazy(() => import("./components/OnThisDay"));
 const Methodology = lazy(() =>
   import("./components/InfoPages").then((m) => ({ default: m.Methodology }))
 );
@@ -280,7 +283,7 @@ export default function App() {
                   <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
                 ) : (
                   <Card className="p-4">
-                    <h3 className="poster-title text-lg text-gold">Country rankings</h3>
+                    <h2 className="poster-title text-lg text-gold">Country rankings</h2>
                     <p className="mb-2 font-mono text-[11px] text-faded">Under the {lens.label} lens. Click a row or a country.</p>
                     <ol className="divide-y divide-line">
                       {rankings.slice(0, 12).map((r, i) => (
@@ -304,7 +307,7 @@ export default function App() {
                 {country && (
                   <Card className="p-4">
                     <div className="flex items-baseline justify-between">
-                      <h3 className="poster-title text-lg text-gold">{country}</h3>
+                      <h2 className="poster-title text-lg text-gold">{country}</h2>
                       <button
                         onClick={() => setCountry(null)}
                         className="inline-flex min-h-11 items-center font-mono text-[11px] text-faded transition-colors duration-fast hover:text-gold"
@@ -427,6 +430,12 @@ export default function App() {
         {view === "upcoming" && <Upcoming />}
 
         {view === "results" && <Results />}
+
+        {view === "gauntlet" && <Gauntlet onSelect={openProfile} />}
+
+        {view === "records" && <RecordBook onSelect={openProfile} />}
+
+        {view === "onthisday" && <OnThisDay onSelect={openProfile} />}
 
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}

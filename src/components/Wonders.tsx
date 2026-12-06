@@ -6,9 +6,10 @@ export default function Wonders({ onSelect }: { onSelect: (f: Fighter) => void }
   const fights = legendaryFights();
   return (
     <div>
+      <h1 className="sr-only">Wonders</h1>
       <div className="grid gap-6 lg:grid-cols-2">
         <section>
-          <h3 className="poster-title text-2xl text-gold">Seven immortal boxers</h3>
+          <h2 className="poster-title text-2xl text-gold">Seven immortal boxers</h2>
           <p className="mt-1 text-sm text-faded">
             The rule: the seven highest Prestige ratings among fighters with at least 9 career title defenses,
             or an unbeaten record of 20 or more fights. No voting, no nostalgia points. The formula picks them.
@@ -41,7 +42,7 @@ export default function Wonders({ onSelect }: { onSelect: (f: Fighter) => void }
         </section>
 
         <section>
-          <h3 className="poster-title text-2xl text-gold">Seven legendary fights</h3>
+          <h2 className="poster-title text-2xl text-gold">Seven legendary fights</h2>
           <p className="mt-1 text-sm text-faded">
             The rule: the seven highest significance scores in the fights table. Significance is an editorial
             score, stated openly: cultural weight, what was at stake, and whether people still argue about it.

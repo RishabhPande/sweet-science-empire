@@ -38,7 +38,7 @@ export default function Timeline({
   return (
     <div>
       <div className="flex flex-wrap items-center gap-4">
-        <div className="poster-title text-5xl text-gold">{year}</div>
+        <h1 className="poster-title text-5xl text-gold">{year}</h1>
         <div>
           <div className="font-mono text-xs uppercase tracking-widest text-blood">{era.label}</div>
           <div className="text-sm text-faded">
@@ -88,7 +88,7 @@ export default function Timeline({
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div className="border border-line bg-card p-4">
-          <h4 className="poster-title text-lg text-gold">Champions in the ring, {year}</h4>
+          <h2 className="poster-title text-lg text-gold">Champions in the ring, {year}</h2>
           {debuts.length > 0 && (
             <p className="mt-1 text-sm text-blood">
               New champion{debuts.length > 1 ? "s" : ""} crowned: {debuts.map((f) => f.name).join(", ")}
@@ -113,7 +113,7 @@ export default function Timeline({
         </div>
 
         <div className="border border-line bg-card p-4">
-          <h4 className="poster-title text-lg text-gold">Legendary nights near {year}</h4>
+          <h2 className="poster-title text-lg text-gold">Legendary nights near {year}</h2>
           <ul className="mt-2 space-y-3">
             {fightsNear.map((f) => (
               <li key={f.name} className="border-l-2 border-crimson pl-3">

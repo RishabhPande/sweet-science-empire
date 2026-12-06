@@ -15,6 +15,7 @@ export default function Advisors({
   const lines = advisorLines({ lens, rankings, year, selected });
   return (
     <div>
+      <h1 className="sr-only">The Advisors</h1>
       <p className="mb-3 text-sm text-faded">
         Six corners of the sport, reading the same numbers you are looking at. Their lines change with the
         lens, the year, and the fighter you select.

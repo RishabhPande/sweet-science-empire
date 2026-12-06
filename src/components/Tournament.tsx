@@ -244,7 +244,7 @@ export default function Tournament() {
           <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {rounds.map((matches, r) => (
               <div key={r}>
-                <h4 className="poster-title text-lg text-gold">{ROUND_NAMES[r]}</h4>
+                <h2 className="poster-title text-lg text-gold">{ROUND_NAMES[r]}</h2>
                 <div className="mt-2 space-y-2">
                   {r < revealed
                     ? matches.map((m) => (
@@ -333,9 +333,9 @@ export default function Tournament() {
 
           {selected && (
             <div className="mt-5 border border-line bg-coal p-5">
-              <h4 className="poster-title text-lg text-gold">
+              <h2 className="poster-title text-lg text-gold">
                 {selected.a.name} vs {selected.b.name}
-              </h4>
+              </h2>
               <div className="mt-1 font-mono text-xs text-faded">
                 {ROUND_NAMES[selected.round]} · simulation · {selected.winner.name} wins by{" "}
                 {methodLabel(selected).toLowerCase()} · win probability{" "}

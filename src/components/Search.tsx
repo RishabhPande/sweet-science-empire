@@ -111,9 +111,9 @@ export default function Search({
   return (
     <div>
       <div className="max-w-3xl">
-        <h2 className="poster-title text-4xl text-bone md:text-5xl">
+        <h1 className="poster-title text-4xl text-bone md:text-5xl">
           Search the <span className="text-crimson">Empire</span>
-        </h2>
+        </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-bone/85">
           Every fighter, story and room in the atlas, one box. Try a name, a nickname like
           "Canelo" or "Hitman", a country, a division, or a place like Wembley. Press Escape to
@@ -168,7 +168,7 @@ export default function Search({
 
       {active && fighterHits.length > 0 && (
         <section className="mt-8">
-          <h3 className="poster-title text-2xl text-gold">Fighters</h3>
+          <h2 className="poster-title text-2xl text-gold">Fighters</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {fighterHits.map((f) => (
               <button
@@ -194,7 +194,7 @@ export default function Search({
 
       {active && venueHits.length > 0 && (
         <section className="mt-8">
-          <h3 className="poster-title text-2xl text-gold">Venues</h3>
+          <h2 className="poster-title text-2xl text-gold">Venues</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {venueHits.map((v) => (
               <button
@@ -215,7 +215,7 @@ export default function Search({
 
       {active && factHits.length > 0 && (
         <section className="mt-8">
-          <h3 className="poster-title text-2xl text-gold">Fun facts</h3>
+          <h2 className="poster-title text-2xl text-gold">Fun facts</h2>
           <div className="mt-3 grid gap-2 md:grid-cols-2">
             {factHits.map((hit) => (
               <button

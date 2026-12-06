@@ -40,9 +40,9 @@ export default function Results() {
                 {f.city}
               </span>
             </div>
-            <h3 className="poster-title mt-2 text-2xl leading-tight text-bone">
+            <h2 className="poster-title mt-2 text-2xl leading-tight text-bone">
               {f.fighterA} <span className="text-crimson">vs</span> {f.fighterB}
-            </h3>
+            </h2>
             <p className="mt-2 text-[15px] text-bone">
               <span className="font-semibold text-gold">{f.winner}</span> won by{" "}
               {METHOD_LABEL[f.method] ?? f.method}

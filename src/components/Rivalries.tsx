@@ -323,9 +323,9 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
       {selected ? (
         <div className="mt-4 border border-gold/60 bg-card p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 className="poster-title text-xl text-gold">
+            <h2 className="poster-title text-xl text-gold">
               {selected.a} vs {selected.b}
-            </h4>
+            </h2>
             <button
               onClick={() => setSelected(null)}
               className="inline-flex min-h-11 items-center font-mono text-[11px] text-faded transition-colors duration-fast hover:text-gold"
@@ -372,7 +372,7 @@ export default function Rivalries({ onSelect }: { onSelect: (f: Fighter) => void
         </div>
       )}
 
-      <h4 className="poster-title mt-6 text-lg text-gold">The deepest series</h4>
+      <h2 className="poster-title mt-6 text-lg text-gold">The deepest series</h2>
       <div className="mt-2 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
         {RIVALRIES.slice(0, 12).map((r) => (
           <button

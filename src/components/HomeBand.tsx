@@ -24,7 +24,7 @@ import Stat from "./ui/Stat";
 // entry: it needs only the roster, the hero photograph record and
 // the validator-locked counts in DETAIL_STATS.
 
-export type HomePath = "explorer" | "funfacts" | "venues" | "gallery" | "goat";
+export type HomePath = "explorer" | "funfacts" | "venues" | "gallery" | "goat" | "onthisday";
 
 export function HomeHero({ onExploreMap }: { onExploreMap: () => void }) {
   const totalKOs = FIGHTERS.reduce((s, f) => s + f.kos, 0);

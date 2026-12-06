@@ -8,6 +8,7 @@ import {
 } from "../lib/derived";
 import { FUN_FACTS, IMAGES, cardPhotoFor } from "../lib/details";
 import { PhotoCredit } from "./Photo";
+import { OnThisDayBand } from "./OnThisDay";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
 import type { HomePath } from "./HomeBand";
@@ -58,7 +59,8 @@ export default function HomeDaily({
 
   return (
     <div className="mt-8">
-      <div className="grid gap-4 lg:grid-cols-3">
+      <OnThisDayBand onSelect={onOpenFighter} onOpen={() => onNavigate("onthisday")} />
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <figure className="poster-frame bg-card p-5">
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-crimson">
             Fact of the day
@@ -94,7 +96,7 @@ export default function HomeDaily({
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-crimson">
               Featured fighter
             </div>
-            <h3 className="poster-title mt-1 text-2xl text-bone">{daily.fighter.name}</h3>
+            <h2 className="poster-title mt-1 text-2xl text-bone">{daily.fighter.name}</h2>
             <div className="tnum font-mono text-xs text-faded">
               {daily.fighter.wins}-{daily.fighter.losses}-{daily.fighter.draws} ·{" "}
               {daily.fighter.division} · {daily.fighter.country}
@@ -122,7 +124,7 @@ export default function HomeDaily({
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-crimson">
               Featured room
             </div>
-            <h3 className="poster-title mt-1 text-2xl text-bone">{daily.venue.name}</h3>
+            <h2 className="poster-title mt-1 text-2xl text-bone">{daily.venue.name}</h2>
             <div className="font-mono text-xs text-faded">
               {daily.venue.city}, {daily.venue.country} · {daily.venue.fights.length} iconic
               fights

@@ -113,7 +113,7 @@ export default function Venues({
           <VenuePhoto venue={v} tall />
           <div className="p-6 md:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="poster-title text-4xl text-bone md:text-5xl">{v.name}</h2>
+              <h1 className="poster-title text-4xl text-bone md:text-5xl">{v.name}</h1>
               <span className="font-mono text-[11px] uppercase tracking-widest text-crimson">
                 {v.city}, {v.country}
               </span>
@@ -141,7 +141,7 @@ export default function Venues({
         </div>
 
         <section className="mt-8">
-          <h3 className="poster-title text-2xl text-gold">The nights that made it</h3>
+          <h2 className="poster-title text-2xl text-gold">The nights that made it</h2>
           <ol className="mt-4 space-y-3">
             {[...v.fights]
               .sort((a, b) => a.year - b.year)
@@ -194,9 +194,9 @@ export default function Venues({
       <div className="relative overflow-hidden border border-line bg-card">
         {imageById("mgm-ring-2008") && <SectionBackdrop image={imageById("mgm-ring-2008")!} />}
         <div className="relative max-w-3xl p-6">
-          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+          <h1 className="poster-title text-4xl text-bone md:text-5xl">
             The <span className="text-crimson">Rooms</span>
-          </h2>
+          </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
             {VENUES.length} stadiums and arenas where boxing history was made, from the Garden to
             Korakuen Hall. {withPhotos} carry a Wikimedia Commons photograph, credited under each picture;
@@ -227,9 +227,9 @@ export default function Venues({
                   {v.closed ? ` to ${v.closed}` : " to now"}
                 </span>
               </div>
-              <h3 className="poster-title mt-1 text-2xl text-bone transition-colors group-hover:text-goldbright">
+              <h2 className="poster-title mt-1 text-2xl text-bone transition-colors group-hover:text-goldbright">
                 {v.name}
-              </h3>
+              </h2>
               <div className="font-mono text-[11px] uppercase tracking-wider text-faded">
                 {v.city}, {v.country} · {v.capacity.toLocaleString()} seats · {v.fights.length}{" "}
                 iconic fights

@@ -19,9 +19,9 @@ export default function LegendaryFights() {
           <SectionBackdrop image={imageById("soldier-field-1927")!} />
         )}
         <div className="relative max-w-3xl p-6">
-          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+          <h1 className="poster-title text-4xl text-bone md:text-5xl">
             Legendary <span className="text-crimson">Fights</span>
-          </h2>
+          </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
             The nights the sport still talks about. Significance is an editorial score from 1 to 100:
             cultural weight, what was at stake, and how long the argument has lasted. Where Wikimedia

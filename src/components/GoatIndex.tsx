@@ -38,9 +38,9 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
       <div className="relative overflow-hidden border border-line bg-card">
         {imageById("armstrong-wraps") && <SectionBackdrop image={imageById("armstrong-wraps")!} />}
         <div className="relative max-w-3xl p-6">
-          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+          <h1 className="poster-title text-4xl text-bone md:text-5xl">
             The GOAT <span className="text-crimson">Index</span>
-          </h2>
+          </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
             One ranking of the whole roster, built from six components: Prestige, Power, Chin, Ring IQ,
             Heart, and Resume, the championship body of work. The composite is a weighted mean of the six.
@@ -57,7 +57,7 @@ export default function GoatIndex({ onSelect }: { onSelect: (f: Fighter) => void
       <div className="mt-4 grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <div className="min-w-0 border border-line bg-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="poster-title text-lg text-gold">The weights</h4>
+            <h2 className="poster-title text-lg text-gold">The weights</h2>
             <SegmentedControl
               size="sm"
               ariaLabel="Rating mode"

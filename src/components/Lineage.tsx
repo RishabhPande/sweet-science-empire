@@ -26,6 +26,7 @@ export default function Lineage({ onSelect }: { onSelect: (f: Fighter) => void }
   const inRoster = LINEAGE.filter((l) => lineageFighter(l)).length;
   return (
     <div>
+      <h1 className="sr-only">The Lineage</h1>
       <p className="max-w-3xl text-[15px] text-bone/85">
         The heavyweight crown as one unbroken argument: the man who beat the man, from Gene Tunney in
         1926 to Oleksandr Usyk. Belts split, sanction, and multiply; the lineal crown only changes

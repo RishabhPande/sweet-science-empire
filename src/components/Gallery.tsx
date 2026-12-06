@@ -69,9 +69,9 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
   return (
     <div>
       <div className="max-w-3xl">
-        <h2 className="poster-title text-4xl text-bone md:text-5xl">
+        <h1 className="poster-title text-4xl text-bone md:text-5xl">
           Iconic <span className="text-crimson">Images</span>
-        </h2>
+        </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-bone/85">
           {IMAGES.length} photographs, posters and paintings, every one of them free: public domain
           or openly licensed on Wikimedia Commons, verified file by file before it was admitted.
@@ -141,7 +141,7 @@ export default function Gallery({ onSelect }: { onSelect: (f: Fighter) => void }
                     <span className="poster-title text-lg text-gold">{img.year}</span>
                   )}
                 </div>
-                <h3 className="poster-title mt-1 text-xl text-bone">{img.title}</h3>
+                <h2 className="poster-title mt-1 text-xl text-bone">{img.title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-bone/85">{img.caption}</p>
                 {fighter && (
                   <button

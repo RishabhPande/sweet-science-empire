@@ -56,9 +56,9 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
           <SectionBackdrop image={imageById("tunney-gloves-1927")!} />
         )}
         <div className="relative max-w-3xl p-6">
-          <h2 className="poster-title text-4xl text-bone md:text-5xl">
+          <h1 className="poster-title text-4xl text-bone md:text-5xl">
             Fun <span className="text-crimson">Facts</span>
-          </h2>
+          </h1>
           <p className="mt-3 text-[15px] leading-relaxed text-bone/90">
             {FLAT.length} stories from {FACT_FIGHTERS.length} careers, gathered from the fighters' own
             histories. The record books hold the numbers; these are the tales fans trade. Draw one at
@@ -110,7 +110,7 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
 
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h3 className="poster-title text-2xl text-gold">Browse by fighter</h3>
+          <h2 className="poster-title text-2xl text-gold">Browse by fighter</h2>
           <input
             type="text"
             value={query}
@@ -148,7 +148,7 @@ export default function FunFacts({ onSelect }: { onSelect: (f: Fighter) => void 
           <div className="fact-swap mt-6 border border-line bg-card p-5 md:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h4 className="poster-title text-3xl text-bone">{browseFighter.name}</h4>
+                <h3 className="poster-title text-3xl text-bone">{browseFighter.name}</h3>
                 <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-gold">
                   {browseFighter.division} · {browseFighter.country} · {browseFighter.wins}-
                   {browseFighter.losses}-{browseFighter.draws} · {browseFacts.length} facts

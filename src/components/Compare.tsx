@@ -244,7 +244,7 @@ export default function Compare({
         </div>
 
         <div className="border border-line bg-card p-4">
-          <h4 className="poster-title text-lg text-gold">The recorded numbers</h4>
+          <h2 className="poster-title text-lg text-gold">The recorded numbers</h2>
           <table className="mt-2 w-full text-sm">
             <thead>
               <tr className="border-b border-line text-left font-mono text-[11px] uppercase tracking-wider">
@@ -274,7 +274,7 @@ export default function Compare({
 
       {timelineA && timelineB ? (
         <div className="mt-4 border border-line bg-card p-4">
-          <h4 className="poster-title text-lg text-gold">Two careers, interleaved</h4>
+          <h2 className="poster-title text-lg text-gold">Two careers, interleaved</h2>
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faded">
             Key bouts only, from each man's career timeline, merged by year
           </p>
@@ -308,7 +308,7 @@ export default function Compare({
         </div>
       ) : (
         <div className="mt-4 border border-line bg-card p-4">
-          <h4 className="poster-title text-lg text-gold">Two careers, interleaved</h4>
+          <h2 className="poster-title text-lg text-gold">Two careers, interleaved</h2>
           <p className="mt-1 text-sm text-faded">
             {!timelineA && !timelineB
               ? `Neither ${a.name} nor ${b.name} carries a career timeline yet. Timelines cover the current Prestige top 50.`

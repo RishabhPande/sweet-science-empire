@@ -116,14 +116,14 @@ export default function Simulator({ preset }: { preset: { a: Fighter; b: Fighter
 
       {result && (
         <div className="mt-5 border border-line bg-coal p-5">
-          <h4 className="poster-title text-lg text-gold">The model's numbers</h4>
+          <h2 className="poster-title text-lg text-gold">The model's numbers</h2>
           <div className="mt-3 grid gap-4 md:grid-cols-2">
             <ProbBar label={`${a.name} wins`} value={result.probA} color={COLOR_A} />
             <ProbBar label={`${b.name} wins`} value={result.probB} color={COLOR_B} />
             <ProbBar label={`${a.name} by stoppage`} value={result.koProbA} color={COLOR_A} />
             <ProbBar label={`${b.name} by stoppage`} value={result.koProbB} color={COLOR_B} />
           </div>
-          <h4 className="poster-title mt-6 text-lg text-gold">Round by round</h4>
+          <h2 className="poster-title mt-6 text-lg text-gold">Round by round</h2>
           <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-bone/90">
             {result.rounds.map((r, i) => (
               <p key={i}>{r}</p>
