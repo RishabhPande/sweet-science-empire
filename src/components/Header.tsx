@@ -20,6 +20,7 @@ export type NavKey =
   | "compare"
   | "goat"
   | "divisions"
+  | "p4p"
   | "draw"
   | "advisors"
   | "timeline"
@@ -50,6 +51,7 @@ export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[
     items: [
       { key: "goat", label: "GOAT Index" },
       { key: "divisions", label: "Divisions" },
+      { key: "p4p", label: "Pound for Pound" },
       { key: "compare", label: "Compare" },
       { key: "lineage", label: "Lineage" },
       { key: "rivalries", label: "Rivalries" },

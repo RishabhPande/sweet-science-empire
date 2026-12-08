@@ -37,6 +37,7 @@ const DreamCard = lazy(() => import("./components/DreamCard"));
 const Compare = lazy(() => import("./components/Compare"));
 const GoatIndex = lazy(() => import("./components/GoatIndex"));
 const Divisions = lazy(() => import("./components/Divisions"));
+const PoundForPound = lazy(() => import("./components/PoundForPound"));
 const TheDraw = lazy(() => import("./components/TheDraw"));
 const Advisors = lazy(() => import("./components/Advisors"));
 const Timeline = lazy(() => import("./components/Timeline"));
@@ -414,6 +415,8 @@ export default function App() {
         {view === "goat" && <GoatIndex onSelect={openProfile} />}
 
         {view === "divisions" && <Divisions onSelect={openProfile} />}
+
+        {view === "p4p" && <PoundForPound onSelect={openProfile} />}
 
         {view === "draw" && <TheDraw onSelect={openProfile} onSimulatePair={goSimulatePair} />}
 

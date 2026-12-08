@@ -91,6 +91,18 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **Depth for the thin countries**: the one and two fighter nations of v6 get reinforcements. The Bahamas add Elisha Obed, the first Bahamian world champion, plus Sherman Williams and Jermain Mackey. Panama add two champions of the seventies, Alfonso Frazer and Enrique Pinder, and Vicente Mosquera. Guyana add Howard Eastman, Andre Purlette and former WBA welterweight champion Andrew Lewis. Nicaragua add Eddie Gazo, who held the WBA and lineal light middleweight titles and defended them three times. The Netherlands go from one fighter to five, led by WBO super featherweight champion Regilio Tuur and his five title defenses. Twelve women join, among them Hanna Gabriels of Costa Rica, a champion in four weight classes with nine title defenses, Bulgaria's Galina Ivanova and Daisy Lang, and Peru's Linda Laura Lecca.
 - **Same standards, stated plainly**: every record was verified on the fighter's Wikipedia page, infobox checked against the record table, and BoxRec is still deliberately not used. Fighters whose pages could not settle their own numbers were left out, among them Kamel Bou Ali of Tunisia, whose infobox and record summary disagree, and Ecuador's Carlos Gongora and Erick Bone, whose infoboxes run ahead of their published tables. No new fighter cracks the Prestige top 50, so the 78 timelines carry over unchanged. The bigger roster does push Antonio Cervantes into the Prestige top 25, because his old title win over Alfonso Frazer now counts against a roster fighter, so Cervantes gains a fun facts entry and the file grows to 494 facts for 28 fighters.
 
+## What is new in v19
+
+- **Pound for Pound**: the editorial all-time top 50, argued rather than computed. One fixed
+  order with a written case for every name, weighing resume, dominance, longevity, titles won
+  across divisions, quality of opposition and era context. It sits beside the GOAT Index, not
+  on top of it: the Index ranks by formula and this page is the judgment call, and the two are
+  meant to disagree in places. Each row shows the divisions the man conquered, his record and
+  career span from the dataset, and his derived Overall rating for reference, with a name click
+  through to the full profile. A footnote owns the honest gap: Sam Langford, Bob Fitzsimmons
+  and Jack Johnson are not yet in the atlas, because their careers began before 1906, the
+  dataset's current floor, and are omitted by data coverage rather than by merit.
+
 ## What is new in v18
 
 - **Divisions**: every weight class argued on its own page. Pick one of the 17 divisions and the
