@@ -77,11 +77,7 @@ export default function PoundForPound({
                   {fighter.losses}-{fighter.draws}, {fighter.kos} KO ·{" "}
                   {fighter.careerStart} to {fighter.careerEnd}
                 </div>
-                <p
-                  className={`mt-2 max-w-3xl leading-relaxed text-bone/85 ${
-                    top ? "text-[15px]" : "text-sm"
-                  }`}
-                >
+                <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-bone/85">
                   {entry.note}
                 </p>
               </div>

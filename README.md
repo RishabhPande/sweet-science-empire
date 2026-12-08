@@ -91,6 +91,15 @@ It started with a simple idea: boxing fans argue about everything and settle alm
 - **Depth for the thin countries**: the one and two fighter nations of v6 get reinforcements. The Bahamas add Elisha Obed, the first Bahamian world champion, plus Sherman Williams and Jermain Mackey. Panama add two champions of the seventies, Alfonso Frazer and Enrique Pinder, and Vicente Mosquera. Guyana add Howard Eastman, Andre Purlette and former WBA welterweight champion Andrew Lewis. Nicaragua add Eddie Gazo, who held the WBA and lineal light middleweight titles and defended them three times. The Netherlands go from one fighter to five, led by WBO super featherweight champion Regilio Tuur and his five title defenses. Twelve women join, among them Hanna Gabriels of Costa Rica, a champion in four weight classes with nine title defenses, Bulgaria's Galina Ivanova and Daisy Lang, and Peru's Linda Laura Lecca.
 - **Same standards, stated plainly**: every record was verified on the fighter's Wikipedia page, infobox checked against the record table, and BoxRec is still deliberately not used. Fighters whose pages could not settle their own numbers were left out, among them Kamel Bou Ali of Tunisia, whose infobox and record summary disagree, and Ecuador's Carlos Gongora and Erick Bone, whose infoboxes run ahead of their published tables. No new fighter cracks the Prestige top 50, so the 78 timelines carry over unchanged. The bigger roster does push Antonio Cervantes into the Prestige top 25, because his old title win over Alfonso Frazer now counts against a roster fighter, so Cervantes gains a fun facts entry and the file grows to 494 facts for 28 fighters.
 
+## What is new in v20
+
+- **Pound for Pound, the full argument**: every one of the 50 entries on the editorial all-time
+  list now carries the complete case for its place, four to six lines each. The biggest wins,
+  the titles and the length of the reigns, what made the man special in his era, and the honest
+  clause on why he sits at that slot rather than the one above or below it: the short prime, the
+  thin division, the one man he could never solve. The order itself is unchanged from v19, and
+  every name was re-verified against the roster, all 50 links resolving to the right profile.
+
 ## What is new in v19
 
 - **Pound for Pound**: the editorial all-time top 50, argued rather than computed. One fixed
