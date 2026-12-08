@@ -4,7 +4,7 @@ import { NAV_GROUPS, NavKey } from "./Header";
 
 /* The command palette (Phase 3). Ctrl K or Cmd K from anywhere
    opens one box that jumps to a fighter, a room, or a view: the
-   atlas has 874 fighters and 21 views, and the grouped nav alone
+   atlas has 1,075 fighters and 26 views, and the grouped nav alone
    cannot get a reader to a name. Built on the Phase 2 primitives
    and the existing data only, no new dependency. Matching folds
    accents and is token based, the same rules as the Search view.

@@ -19,6 +19,8 @@ export type NavKey =
   | "dreamcard"
   | "compare"
   | "goat"
+  | "divisions"
+  | "draw"
   | "advisors"
   | "timeline"
   | "lineage"
@@ -47,6 +49,7 @@ export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[
     label: "Fighters",
     items: [
       { key: "goat", label: "GOAT Index" },
+      { key: "divisions", label: "Divisions" },
       { key: "compare", label: "Compare" },
       { key: "lineage", label: "Lineage" },
       { key: "rivalries", label: "Rivalries" },
@@ -58,6 +61,7 @@ export const NAV_GROUPS: { label: string; items: { key: NavKey; label: string }[
       { key: "simulator", label: "Simulator" },
       { key: "tournament", label: "Tournament" },
       { key: "dreamcard", label: "Dream Card" },
+      { key: "draw", label: "The Draw" },
       { key: "gauntlet", label: "The Gauntlet" },
       { key: "advisors", label: "Advisors" },
     ],

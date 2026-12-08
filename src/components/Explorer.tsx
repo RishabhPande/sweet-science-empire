@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
-import { DERIVED, FIGHTERS, Fighter, RatingMode, ratingsFor } from "../lib/derived";
+import { DERIVED, ERAS, FIGHTERS, Fighter, RatingMode, cohortOf, ratingsFor } from "../lib/derived";
 import FactBadge from "./FactBadge";
 import DataTable, { DataColumn } from "./ui/DataTable";
 import SegmentedControl from "./ui/SegmentedControl";
@@ -23,6 +23,7 @@ const statsFor = (mode: RatingMode): { key: string; label: string; get: (f: Figh
 ];
 
 const DIVISIONS = ["All divisions", ...Array.from(new Set(FIGHTERS.map((f) => f.division))).sort()];
+const COUNTRIES = ["All countries", ...Array.from(new Set(FIGHTERS.map((f) => f.country))).sort()];
 
 /* Stance colors, the Phase 2 data tokens: blood for orthodox,
    steel for southpaw. The pair stays distinguishable under the
@@ -39,6 +40,17 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
   const [sortKey, setSortKey] = useState("prestige");
   const [sortDir, setSortDir] = useState(-1);
   const [mode, setMode] = useState<RatingMode>("raw");
+  /* The advanced filters (v18): stance, status, era cohort, country,
+     and the two record shapes fans actually ask for, unbeaten men and
+     champions. They narrow the chart and the table together; the
+     name search narrows the table only, so typing never redraws the
+     scatter mid-word. */
+  const [stance, setStance] = useState("all");
+  const [status, setStatus] = useState("all");
+  const [eraKey, setEraKey] = useState("all");
+  const [country, setCountry] = useState("All countries");
+  const [unbeaten, setUnbeaten] = useState(false);
+  const [championsOnly, setChampionsOnly] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const chartWrapRef = useRef<HTMLDivElement>(null);
   const [chartW, setChartW] = useState(720);
@@ -64,15 +76,46 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
   const yStat = STATS.find((s) => s.key === yKey)!;
   const sortStat = STATS.find((s) => s.key === sortKey) ?? STATS[11];
 
+  const cohort = useMemo(
+    () =>
+      FIGHTERS.filter(
+        (f) =>
+          (division === "All divisions" || f.division === division) &&
+          (stance === "all" || f.stance === stance) &&
+          (status === "all" || f.status === status) &&
+          (eraKey === "all" || cohortOf(f).key === eraKey) &&
+          (country === "All countries" || f.country === country) &&
+          (!unbeaten || f.losses === 0) &&
+          (!championsOnly || f.firstTitleYear !== null)
+      ),
+    [division, stance, status, eraKey, country, unbeaten, championsOnly]
+  );
+
+  const filtersActive =
+    stance !== "all" ||
+    status !== "all" ||
+    eraKey !== "all" ||
+    country !== "All countries" ||
+    unbeaten ||
+    championsOnly ||
+    division !== "All divisions";
+
+  const clearFilters = () => {
+    setDivision("All divisions");
+    setStance("all");
+    setStatus("all");
+    setEraKey("all");
+    setCountry("All countries");
+    setUnbeaten(false);
+    setChampionsOnly(false);
+  };
+
   const rows = useMemo(() => {
-    let list = FIGHTERS.filter(
-      (f) =>
-        (division === "All divisions" || f.division === division) &&
-        f.name.toLowerCase().includes(query.toLowerCase())
+    const list = cohort.filter((f) =>
+      f.name.toLowerCase().includes(query.toLowerCase())
     );
-    list = [...list].sort((a, b) => sortDir * (sortStat.get(a) - sortStat.get(b)));
-    return list;
-  }, [division, query, sortStat, sortDir]);
+    return [...list].sort((a, b) => sortDir * (sortStat.get(a) - sortStat.get(b)));
+  }, [cohort, query, sortStat, sortDir]);
 
   useEffect(() => {
     const svg = d3.select(svgRef.current);
@@ -80,15 +123,21 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
     const W = chartW;
     const H = Math.max(260, Math.min(440, Math.round(W * 0.56)));
     const M = { t: 16, r: 16, b: 42, l: 48 };
-    const data = FIGHTERS.filter((f) => division === "All divisions" || f.division === division);
+    const data = cohort;
+    /* A tight filter can leave a handful of men, or none. An empty
+       cohort draws an empty room, and a one-value extent gets a
+       padded domain so the scale never collapses to a line. */
+    if (data.length === 0) return;
+    const pad = (extent: [number, number]): [number, number] =>
+      extent[0] === extent[1] ? [extent[0] - 1, extent[1] + 1] : extent;
     const x = d3
       .scaleLinear()
-      .domain(d3.extent(data, (f) => xStat.get(f)) as [number, number])
+      .domain(pad(d3.extent(data, (f) => xStat.get(f)) as [number, number]))
       .nice()
       .range([M.l, W - M.r]);
     const y = d3
       .scaleLinear()
-      .domain(d3.extent(data, (f) => yStat.get(f)) as [number, number])
+      .domain(pad(d3.extent(data, (f) => yStat.get(f)) as [number, number]))
       .nice()
       .range([H - M.b, M.t]);
 
@@ -214,7 +263,7 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
       it.n.setAttribute("y", String(y));
       placed.push({ x1: it.x1, x2: it.x2, y });
     }
-  }, [xStat, yStat, division, onSelect, chartW]);
+  }, [xStat, yStat, cohort, onSelect, chartW]);
 
   const selectCls =
     "min-h-11 border border-line bg-coal px-2 py-2 font-mono text-xs text-bone focus:border-gold";
@@ -285,7 +334,7 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
       <ViewHeader
         eyebrow="Explore"
         title="The Explorer"
-        intro="Every fighter in the atlas on two axes of your choosing, then the same men as a table you can sort. Pick the axes, narrow the division, and click a dot or a name to open the card."
+        intro="Every fighter in the atlas on two axes of your choosing, then the same men as a table you can sort. Pick the axes, narrow by division, era, stance, country or record shape, and click a dot or a name to open the card."
       />
       <div className="flex flex-wrap items-end gap-3">
         <label className="block">
@@ -345,6 +394,74 @@ export default function Explorer({ onSelect }: { onSelect: (f: Fighter) => void 
           {mode === "era" && " · derived stats are era-adjusted: 50 is the fighter's era average"}
         </span>
       </div>
+
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        <label className="block">
+          <span className={labelCls}>Stance</span>
+          <select className={selectCls} value={stance} onChange={(e) => setStance(e.target.value)}>
+            <option value="all">Both stances</option>
+            <option value="orthodox">Orthodox</option>
+            <option value="southpaw">Southpaw</option>
+          </select>
+        </label>
+        <label className="block">
+          <span className={labelCls}>Status</span>
+          <select className={selectCls} value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option value="all">All statuses</option>
+            <option value="legend">Legends</option>
+            <option value="active">Active</option>
+            <option value="recent">Recent</option>
+          </select>
+        </label>
+        <label className="block">
+          <span className={labelCls}>Era of his prime</span>
+          <select className={selectCls} value={eraKey} onChange={(e) => setEraKey(e.target.value)}>
+            <option value="all">All eras</option>
+            {ERAS.map((e) => (
+              <option key={e.key} value={e.key}>
+                {e.label} ({e.from} to {e.to})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className={labelCls}>Country</span>
+          <select className={selectCls} value={country} onChange={(e) => setCountry(e.target.value)}>
+            {COUNTRIES.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 pb-1 font-mono text-[11px] uppercase tracking-wider text-faded">
+          <input type="checkbox" checked={unbeaten} onChange={(e) => setUnbeaten(e.target.checked)} />
+          Unbeaten only
+        </label>
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 pb-1 font-mono text-[11px] uppercase tracking-wider text-faded">
+          <input
+            type="checkbox"
+            checked={championsOnly}
+            onChange={(e) => setChampionsOnly(e.target.checked)}
+          />
+          Champions only
+        </label>
+        <span className="pb-2 font-mono text-[11px] text-faded" role="status">
+          {rows.length} of {FIGHTERS.length} fighters in the table
+          {cohort.length !== rows.length && ` · ${cohort.length} on the chart before the name search`}
+        </span>
+        {filtersActive && (
+          <button
+            onClick={clearFilters}
+            className="inline-flex min-h-11 items-center pb-1 font-mono text-[11px] uppercase tracking-wider text-gold transition-colors duration-fast hover:text-goldbright"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+      {cohort.length === 0 && (
+        <p className="mt-3 border border-line bg-coal px-4 py-3 text-sm text-faded">
+          No fighter matches that combination. Loosen a filter and the room fills again.
+        </p>
+      )}
 
       <div ref={chartWrapRef} className="mt-4 border border-line bg-coal">
         <svg

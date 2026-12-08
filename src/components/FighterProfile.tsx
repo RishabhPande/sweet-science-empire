@@ -101,6 +101,7 @@ export default function FighterProfile({
 }) {
   const [mode, setMode] = useState<RatingMode>("raw");
   const [quoteIdx, setQuoteIdx] = useState(0);
+  const [shareNote, setShareNote] = useState("");
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -358,13 +359,48 @@ export default function FighterProfile({
             </dl>
           </div>
 
-          <Button
-            variant="danger"
-            onClick={() => onSimulate(fighter)}
-            className="mt-6"
-          >
-            Send to the Simulator
-          </Button>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Button variant="danger" onClick={() => onSimulate(fighter)}>
+              Send to the Simulator
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={async () => {
+                /* Share this fighter (v18): one line with the record
+                   and the rating, plus the profile's own deep link.
+                   The system share sheet where the browser offers
+                   one, the clipboard everywhere else. */
+                const slug = fighter.name
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/^-+|-+$/g, "");
+                const url = `${window.location.origin}${window.location.pathname}#/fighter/${slug}`;
+                const text = `${fighter.name} on Sweet Science Empire: ${fighter.wins}-${fighter.losses}-${fighter.draws} with ${fighter.kos} knockouts, ${fighter.division}, ${fighter.country}, career ${fighter.careerStart} to ${fighter.careerEnd}. Overall rating ${d.overall}.`;
+                if (navigator.share) {
+                  try {
+                    await navigator.share({ title: fighter.name, text, url });
+                    setShareNote("");
+                  } catch {
+                    setShareNote("");
+                  }
+                  return;
+                }
+                try {
+                  await navigator.clipboard.writeText(`${text} ${url}`);
+                  setShareNote("Copied. The line and the link are on your clipboard.");
+                } catch {
+                  setShareNote(url);
+                }
+              }}
+            >
+              Share this fighter
+            </Button>
+            {shareNote && (
+              <span className="font-mono text-[11px] text-faded" role="status">
+                {shareNote}
+              </span>
+            )}
+          </div>
           </div>
         </div>
       </div>

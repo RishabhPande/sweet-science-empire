@@ -36,6 +36,8 @@ const Tournament = lazy(() => import("./components/Tournament"));
 const DreamCard = lazy(() => import("./components/DreamCard"));
 const Compare = lazy(() => import("./components/Compare"));
 const GoatIndex = lazy(() => import("./components/GoatIndex"));
+const Divisions = lazy(() => import("./components/Divisions"));
+const TheDraw = lazy(() => import("./components/TheDraw"));
 const Advisors = lazy(() => import("./components/Advisors"));
 const Timeline = lazy(() => import("./components/Timeline"));
 const Lineage = lazy(() => import("./components/Lineage"));
@@ -410,6 +412,10 @@ export default function App() {
         {view === "compare" && <Compare onSimulatePair={goSimulatePair} />}
 
         {view === "goat" && <GoatIndex onSelect={openProfile} />}
+
+        {view === "divisions" && <Divisions onSelect={openProfile} />}
+
+        {view === "draw" && <TheDraw onSelect={openProfile} onSimulatePair={goSimulatePair} />}
 
         {view === "advisors" && (
           <Advisors lens={lens} rankings={rankings} year={year} selected={selected} />
