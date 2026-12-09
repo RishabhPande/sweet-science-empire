@@ -81,6 +81,46 @@
    "watch": "Prime Video and DAZN PPV"
   },
   {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Tamm Thibeault",
+   "fighterB": "Melinda Watpool",
+   "note": "Thibeault makes the first defense of her unified middleweight titles on the Jake Paul card in Dubai, in an all-Canadian matchup announced by MVP on December 9.",
+   "stakes": "WBO and IBF women's middleweight titles",
+   "venue": "Coca-Cola Arena",
+   "watch": "Prime Video and DAZN PPV"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Skye Nicolson",
+   "fighterB": "Narymane Benloucif Berche",
+   "note": "Nicolson defends her WBC title on the preliminary card of the Jake Paul event in Dubai, announced by MVP on December 9.",
+   "stakes": "WBC women's junior featherweight title",
+   "venue": "Coca-Cola Arena",
+   "watch": "Prime Video and DAZN PPV"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Mizuki Hiruta",
+   "fighterB": "Stephanie Silva",
+   "note": "Hiruta defends her WBO title on the Jake Paul card in Dubai, announced by MVP on December 9.",
+   "stakes": "WBO women's junior bantamweight title",
+   "venue": "Coca-Cola Arena",
+   "watch": "Prime Video and DAZN PPV"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Yokasta Valle",
+   "fighterB": "Brook Sibrian",
+   "note": "Valle defends her WBC title on the Jake Paul card in Dubai, announced by MVP on December 9.",
+   "stakes": "WBC women's strawweight title",
+   "venue": "Coca-Cola Arena",
+   "watch": "Prime Video and DAZN PPV"
+  },
+  {
    "city": "Tokyo",
    "date": "2026-12-31",
    "fighterA": "Kazuto Ioka",
@@ -191,5 +231,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-06"
+ "lastUpdated": "2026-12-09"
 }
