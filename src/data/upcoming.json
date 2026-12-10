@@ -211,6 +211,16 @@
    "watch": "DAZN"
   },
   {
+   "city": "Las Vegas, Nevada",
+   "date": "2027-02-06",
+   "fighterA": "Ryan Garcia",
+   "fighterB": "Teofimo Lopez",
+   "note": "Welterweight unification announced by Golden Boy on December 10.",
+   "stakes": "WBC and WBA welterweight titles",
+   "venue": "MGM Grand Garden Arena",
+   "watch": "DAZN PPV"
+  },
+  {
    "city": "El Paso, Texas",
    "date": "2027-02-20",
    "fighterA": "Caroline Dubois",
@@ -231,5 +241,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-09"
+ "lastUpdated": "2026-12-10"
 }
