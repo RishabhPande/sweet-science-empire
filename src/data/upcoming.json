@@ -221,6 +221,16 @@
    "watch": "DAZN PPV"
   },
   {
+   "city": "Tokyo",
+   "date": "2027-02-14",
+   "fighterA": "Junto Nakatani",
+   "fighterB": "Ramon Cardenas",
+   "note": "Nakatani's first fight since his loss to Naoya Inoue in May; Cardenas also fought Inoue, dropping him in 2025 before losing in eight rounds.",
+   "stakes": "Vacant WBC interim junior featherweight title",
+   "venue": "Ryogoku Kokugikan",
+   "watch": "DAZN"
+  },
+  {
    "city": "El Paso, Texas",
    "date": "2027-02-20",
    "fighterA": "Caroline Dubois",
@@ -241,5 +251,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-10"
+ "lastUpdated": "2026-12-11"
 }
