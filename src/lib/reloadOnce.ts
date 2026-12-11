@@ -19,7 +19,20 @@ const WINDOW_MS = 30000;
 
 /* True when an error smells like a failed lazy-chunk load rather
    than a bug inside a view: the fetch and module wording differs
-   per browser, so match the known phrases. */
+   per browser, so match the known phrases. The Dec 11, 2026 HF
+   Space incident widened this list: the daily band's chunk chain
+   failed to load there (a file missing or not yet propagated
+   after a manual upload, so the host answered with an HTML error
+   page), and Chrome reported it as "Failed to load module script:
+   Expected a JavaScript-or-Wasm module script but the server
+   responded with a MIME type of text/html", which matched none of
+   the original phrases. The failure was misread as a render bug,
+   no reload was attempted, and the band sat on the wrong recovery
+   card. Every phrase below is a load failure, never a render bug:
+   a module that arrives as HTML, a module refused over its MIME
+   type, a module whose named exports do not match the entry that
+   asked for it (version skew between two builds), or the plain
+   fetch failures the first version already knew. */
 export function isChunkLoadError(err: unknown): boolean {
   const text =
     err instanceof Error ? `${err.name}: ${err.message}` : String(err ?? "");
@@ -28,9 +41,13 @@ export function isChunkLoadError(err: unknown): boolean {
     /dynamically imported module/i.test(text) ||
     /Importing a module script failed/i.test(text) ||
     /module script failed/i.test(text) ||
+    /Failed to load module script/i.test(text) ||
+    /Expected a JavaScript.*module script/i.test(text) ||
+    /responded with a MIME type/i.test(text) ||
+    /not a valid JavaScript MIME type/i.test(text) ||
+    /does not provide an export/i.test(text) ||
     /Failed to fetch/i.test(text) ||
-    /error loading dynamically/i.test(text) ||
-    /not a valid JavaScript MIME type/i.test(text)
+    /error loading dynamically/i.test(text)
   );
 }
 

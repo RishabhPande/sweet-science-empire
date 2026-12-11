@@ -40,7 +40,17 @@ export default class ViewErrorBoundary extends Component<Props, State> {
     return { error };
   }
 
-  componentDidCatch(error: Error, _info: ErrorInfo) {
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    /* Keep the real exception in the console. The Dec 11, 2026
+       daily band incident was undiagnosable from the card alone:
+       the boundary swallowed the error and the card named no
+       cause, so a chunk load failure and a render bug looked
+       identical from outside. */
+    console.error(
+      `[atlas] ${this.props.label ?? "a view"} failed to render:`,
+      error,
+      info.componentStack
+    );
     /* A stale chunk gets one automatic reload. If the reload was
        already spent inside the guard window, reloadOnce says no
        and the recovery card below stays on screen. */
