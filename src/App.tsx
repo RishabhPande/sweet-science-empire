@@ -4,6 +4,7 @@ import WorldMap from "./components/WorldMap";
 import FactBadge from "./components/FactBadge";
 import Header, { NAV_KEYS, NAV_LABELS, NavKey } from "./components/Header";
 import CommandPalette from "./components/CommandPalette";
+import ViewErrorBoundary from "./components/ViewErrorBoundary";
 import Card from "./components/ui/Card";
 import SegmentedControl from "./components/ui/SegmentedControl";
 import Drawer from "./components/ui/Drawer";
@@ -283,7 +284,7 @@ export default function App() {
               />
               <div className="space-y-4">
                 {selected ? (
-                  <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
+                  <ViewErrorBoundary compact label="the fighter card" onHome={() => goView("map")}><Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense></ViewErrorBoundary>
                 ) : (
                   <Card className="p-4">
                     <h2 className="poster-title text-lg text-gold">Country rankings</h2>
@@ -344,6 +345,7 @@ export default function App() {
               </div>
             </div>
             </div>
+            <ViewErrorBoundary label="the daily band" onHome={() => goView("map")}>
             <Suspense fallback={<DailyLoading />}>
             <HomeDaily
               onOpenFighter={openProfile}
@@ -351,9 +353,15 @@ export default function App() {
               onNavigate={(p: HomePath) => goView(p)}
             />
             </Suspense>
+            </ViewErrorBoundary>
           </div>
         )}
 
+        <ViewErrorBoundary
+          key={view}
+          label={view === "profile" ? "this profile" : `the ${NAV_LABELS[view] ?? view} view`}
+          onHome={() => goView("map")}
+        >
         <Suspense fallback={<ViewLoading />}>
         {view === "explorer" && (
           <div
@@ -365,7 +373,7 @@ export default function App() {
             {selected && (
               <div className="min-w-0">
                 <div className="xl:sticky xl:top-32">
-                  <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
+                  <ViewErrorBoundary compact label="the fighter card" onHome={() => goView("map")}><Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense></ViewErrorBoundary>
                 </div>
               </div>
             )}
@@ -449,11 +457,12 @@ export default function App() {
         {view === "methodology" && <Methodology />}
         {view === "sources" && <Sources />}
         </Suspense>
+        </ViewErrorBoundary>
 
         {view === "advisors" && (
           <Drawer open={!!selected} onClose={() => setSelected(null)} label="Fighter card">
             {selected && (
-              <Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense>
+              <ViewErrorBoundary compact label="the fighter card" onHome={() => goView("map")}><Suspense fallback={<CardLoading />}><FighterCard fighter={selected} onClose={() => setSelected(null)} onSimulate={goSimulate} onOpenProfile={openProfile} /></Suspense></ViewErrorBoundary>
             )}
           </Drawer>
         )}
