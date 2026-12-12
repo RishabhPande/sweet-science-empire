@@ -1,6 +1,23 @@
 {
  "fights": [
   {
+   "city": "Cardiff",
+   "date": "2026-12-11",
+   "fighterA": "Tyson Fury",
+   "fighterB": "Anthony Joshua",
+   "method": "MD",
+   "round": null,
+   "scorecards": [
+    "114-114",
+    "116-112",
+    "116-112"
+   ],
+   "stakes": "Vacant WBA super heavyweight title",
+   "summary": "Joshua became a three-time heavyweight champion, outpointing Fury by majority decision in a clinch-heavy fight that drew boos from the crowd of more than 74,000 at Principality Stadium. Two judges scored it 116-112 for Joshua and the third had it 114-114.",
+   "venue": "Principality Stadium",
+   "winner": "Anthony Joshua"
+  },
+  {
    "city": "Glendale, Arizona",
    "date": "2026-12-05",
    "fighterA": "David Benavidez",
@@ -307,33 +324,7 @@
    "summary": "Pitbull Cruz knocked out Bravo in the sixth round with a picture-perfect left hook to retain his WBC interim title.",
    "venue": "Pechanga Arena",
    "winner": "Isaac Cruz"
-  },
-  {
-   "city": "Las Vegas, Nevada",
-   "date": "2026-09-12",
-   "fighterA": "Ryan Garcia",
-   "fighterB": "Conor Benn",
-   "method": "TKO",
-   "round": 2,
-   "scorecards": null,
-   "stakes": "WBC welterweight title",
-   "summary": "Garcia retained his WBC welterweight crown in a mismatch, dropping Benn with a right hand in the second round and finishing him with a flurry from both hands in his first title defense.",
-   "venue": "T-Mobile Arena",
-   "winner": "Ryan Garcia"
-  },
-  {
-   "city": "Las Vegas, Nevada",
-   "date": "2026-09-12",
-   "fighterA": "Jai Opetaia",
-   "fighterB": "Noel Mikaelian",
-   "method": "TKO",
-   "round": null,
-   "scorecards": null,
-   "stakes": "World cruiserweight championship",
-   "summary": "Opetaia stopped Mikaelian on the Garcia-Benn card in Las Vegas to keep his cruiserweight crown.",
-   "venue": "T-Mobile Arena",
-   "winner": "Jai Opetaia"
   }
  ],
- "lastUpdated": "2026-12-06"
+ "lastUpdated": "2026-12-12"
 }

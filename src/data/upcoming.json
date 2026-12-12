@@ -1,16 +1,6 @@
 {
  "fights": [
   {
-   "city": "Cardiff",
-   "date": "2026-12-11",
-   "fighterA": "Tyson Fury",
-   "fighterB": "Anthony Joshua",
-   "note": "The all-British heavyweight fight a decade in the making, streamed on Netflix at no extra cost. Deontay Wilder faces Martin Bakole on the card.",
-   "stakes": "Vacant WBA super heavyweight title",
-   "venue": "Principality Stadium",
-   "watch": "Netflix"
-  },
-  {
    "city": "Yekaterinburg",
    "date": "2026-12-12",
    "fighterA": "Dmitry Bivol",
@@ -251,5 +241,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-11"
+ "lastUpdated": "2026-12-12"
 }
