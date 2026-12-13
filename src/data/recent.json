@@ -1,6 +1,36 @@
 {
  "fights": [
   {
+   "city": "Yekaterinburg",
+   "date": "2026-12-12",
+   "fighterA": "Dmitry Bivol",
+   "fighterB": "Callum Smith",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "119-109",
+    "119-109",
+    "118-110"
+   ],
+   "stakes": "WBA, IBF and WBO light heavyweight titles",
+   "summary": "Bivol retained his WBA, IBF and WBO light heavyweight titles, outboxing Smith from the opening bell behind his jab and straight right hand. Smith, cut by a clash of heads in the fifth round, had pockets of success on the ropes but lost widely, 119-109 twice and 118-110.",
+   "venue": "UMMC Arena",
+   "winner": "Dmitry Bivol"
+  },
+  {
+   "city": "Gold Coast",
+   "date": "2026-12-12",
+   "fighterA": "Erislandy Lara",
+   "fighterB": "Tim Tszyu",
+   "method": "KO",
+   "round": 10,
+   "scorecards": null,
+   "stakes": "WBA middleweight title",
+   "summary": "Lara, 43, retained his WBA middleweight title, dropping Tszyu in the seventh round and again in the 10th before a follow-up left hand left him out cold at 2:48 of the round. Tszyu, fighting at home in 90-degree heat, had been ahead 86-84 on the cards before the finish.",
+   "venue": "Cbus Super Stadium",
+   "winner": "Erislandy Lara"
+  },
+  {
    "city": "Cardiff",
    "date": "2026-12-11",
    "fighterA": "Tyson Fury",
@@ -326,5 +356,5 @@
    "winner": "Isaac Cruz"
   }
  ],
- "lastUpdated": "2026-12-12"
+ "lastUpdated": "2026-12-13"
 }

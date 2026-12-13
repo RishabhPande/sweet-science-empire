@@ -1,26 +1,6 @@
 {
  "fights": [
   {
-   "city": "Yekaterinburg",
-   "date": "2026-12-12",
-   "fighterA": "Dmitry Bivol",
-   "fighterB": "Callum Smith",
-   "note": null,
-   "stakes": "WBA, IBF and WBO light heavyweight titles",
-   "venue": "UMMC Arena",
-   "watch": "DAZN"
-  },
-  {
-   "city": "Gold Coast",
-   "date": "2026-12-12",
-   "fighterA": "Erislandy Lara",
-   "fighterB": "Tim Tszyu",
-   "note": "Tszyu challenges at home in Australia; Lara fights outside the United States for the first time in almost 20 years.",
-   "stakes": "WBA middleweight title",
-   "venue": "Cbus Super Stadium",
-   "watch": "DAZN"
-  },
-  {
    "city": "San Francisco",
    "date": "2026-12-19",
    "fighterA": "Devin Haney",
@@ -241,5 +221,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-12"
+ "lastUpdated": "2026-12-13"
 }
