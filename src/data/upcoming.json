@@ -8,7 +8,17 @@
    "note": "Welterweight unification in Haney's home Bay Area.",
    "stakes": "WBO and IBF welterweight titles",
    "venue": "Chase Center",
-   "watch": "DAZN"
+   "watch": "DAZN PPV"
+  },
+  {
+   "city": "San Francisco",
+   "date": "2026-12-19",
+   "fighterA": "Jesus Ramos Jr.",
+   "fighterB": "Francis Hogan",
+   "note": "Ramos defends his WBC interim middleweight title against Hogan on the Haney vs. Paro card in San Francisco.",
+   "stakes": "WBC interim middleweight title",
+   "venue": "Chase Center",
+   "watch": "DAZN PPV"
   },
   {
    "city": "Belfast",
@@ -118,7 +128,7 @@
    "note": null,
    "stakes": "WBA and WBO women's featherweight titles",
    "venue": "Coliseo de Puerto Rico",
-   "watch": "TNT and DAZN"
+   "watch": "TNT, truTV and DAZN"
   },
   {
    "city": "San Juan",
@@ -128,7 +138,27 @@
    "note": "Co-main event on the Serrano card; Collazo defends his minimumweight title at home in Puerto Rico.",
    "stakes": "WBA minimumweight title",
    "venue": "Coliseo de Puerto Rico",
-   "watch": "TNT and DAZN"
+   "watch": "TNT, truTV and DAZN"
+  },
+  {
+   "city": "San Juan",
+   "date": "2027-01-09",
+   "fighterA": "Adelaida Ruiz",
+   "fighterB": "LeAnna Cruz",
+   "note": "Ruiz defends her WBC title against the unbeaten Cruz on the Serrano farewell card in San Juan, announced by MVP on December 9.",
+   "stakes": "WBC women's junior bantamweight title",
+   "venue": "Coliseo de Puerto Rico",
+   "watch": "TNT, truTV and DAZN"
+  },
+  {
+   "city": "San Juan",
+   "date": "2027-01-09",
+   "fighterA": "Elise Soto",
+   "fighterB": "Mia Ellis",
+   "note": "Soto, managed by Serrano, makes her first world title appearance on the Serrano farewell card in San Juan, announced by MVP on December 9.",
+   "stakes": "Vacant WBO women's super featherweight title",
+   "venue": "Coliseo de Puerto Rico",
+   "watch": "TNT, truTV and DAZN"
   },
   {
    "city": "Tokyo",
@@ -178,7 +208,7 @@
    "note": "Parker, a former WBO champion, challenges Dubois in a fight first set for February 2025 and called off when Dubois fell ill.",
    "stakes": "WBO heavyweight title",
    "venue": "Co-op Live",
-   "watch": "DAZN"
+   "watch": "DAZN PPV"
   },
   {
    "city": "Las Vegas, Nevada",
@@ -221,5 +251,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-13"
+ "lastUpdated": "2026-12-14"
 }
