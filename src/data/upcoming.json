@@ -27,7 +27,7 @@
    "fighterB": "Nick Ball",
    "note": "Ball, a former featherweight champion, moves up to challenge Cacace in his home city.",
    "stakes": "WBA super featherweight title",
-   "venue": "SSE Arena",
+   "venue": "The O2",
    "watch": "DAZN"
   },
   {
@@ -105,7 +105,7 @@
    "date": "2026-12-31",
    "fighterA": "Kazuto Ioka",
    "fighterB": "Reymart Gaballo",
-   "note": "Headliner of the New Year's Eve card in Tokyo, Ioka's 14th appearance on the date; Daiya Kira fights Jean Vargas for the vacant WBA flyweight title on the card.",
+   "note": "Headliner of the New Year's Eve card in Tokyo, Ioka's 14th appearance on the date; Daiya Kira fights Jean Carlos Vargas for the vacant WBA flyweight title on the card.",
    "stakes": null,
    "venue": "EBARA WAVE Arena Ota",
    "watch": "U-NEXT"
@@ -114,7 +114,7 @@
    "city": "Tokyo",
    "date": "2026-12-31",
    "fighterA": "Daiya Kira",
-   "fighterB": "Jean Vargas",
+   "fighterB": "Jean Carlos Vargas",
    "note": "Chief support on the Kazuto Ioka New Year's Eve card in Tokyo.",
    "stakes": "Vacant WBA flyweight title",
    "venue": "EBARA WAVE Arena Ota",
@@ -231,6 +231,26 @@
    "watch": "DAZN"
   },
   {
+   "city": "Tokyo",
+   "date": "2027-02-14",
+   "fighterA": "Andrew Moloney",
+   "fighterB": "Kyosuke Takami",
+   "note": "Moloney defends his IBF super flyweight title against Takami on the Nakatani vs. Cardenas card in Tokyo.",
+   "stakes": "IBF super flyweight title",
+   "venue": "Ryogoku Kokugikan",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Tokyo",
+   "date": "2027-02-14",
+   "fighterA": "Anthony Olascuaga",
+   "fighterB": "Kosuke Tomioka",
+   "note": "Olascuaga defends his WBO flyweight title against Tomioka on the Nakatani vs. Cardenas card in Tokyo.",
+   "stakes": "WBO flyweight title",
+   "venue": "Ryogoku Kokugikan",
+   "watch": "DAZN"
+  },
+  {
    "city": "El Paso, Texas",
    "date": "2027-02-20",
    "fighterA": "Caroline Dubois",
@@ -251,5 +271,5 @@
    "watch": "TNT and DAZN"
   }
  ],
- "lastUpdated": "2026-12-14"
+ "lastUpdated": "2026-12-15"
 }
