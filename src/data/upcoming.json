@@ -221,6 +221,26 @@
    "watch": "DAZN PPV"
   },
   {
+   "city": "London",
+   "date": "2027-02-06",
+   "fighterA": "Moses Itauma",
+   "fighterB": "Arslanbek Makhmudov",
+   "note": "Itauma returns after his first professional loss, to Filip Hrgovic in August, against the durable Makhmudov, who went 12 rounds with Tyson Fury in April.",
+   "stakes": null,
+   "venue": "The O2",
+   "watch": "TBA"
+  },
+  {
+   "city": "Las Vegas, Nevada",
+   "date": "2027-02-13",
+   "fighterA": "Charly Suarez",
+   "fighterB": "Vasiliy Lomachenko",
+   "note": "Lomachenko returns from retirement and a back injury to face the unbeaten Suarez, the WBO's top-ranked contender, with the winner in line for O'Shaquie Foster.",
+   "stakes": "WBO interim super featherweight title",
+   "venue": "Resorts World Las Vegas",
+   "watch": "TBA"
+  },
+  {
    "city": "Tokyo",
    "date": "2027-02-14",
    "fighterA": "Junto Nakatani",
@@ -269,7 +289,37 @@
    "stakes": "WBO, WBA and IBF junior middleweight titles",
    "venue": "State Farm Arena",
    "watch": "TNT and DAZN"
+  },
+  {
+   "city": "Johannesburg",
+   "date": "2027-02-27",
+   "fighterA": "Siyakholwa Kuse",
+   "fighterB": "Ian Abne",
+   "note": "Kuse makes the first defense of his WBC title, returning to the venue where he beat Melvin Jerusalem in their May rematch.",
+   "stakes": "WBC minimumweight title",
+   "venue": "Emperors Palace",
+   "watch": "TBA"
+  },
+  {
+   "city": "Tokyo",
+   "date": "2027-03-09",
+   "fighterA": "Naoya Inoue",
+   "fighterB": "Bruce Carrington",
+   "note": "Inoue, the undisputed junior featherweight champion, moves up to challenge Carrington for a world title in a fifth weight division.",
+   "stakes": "WBC featherweight title",
+   "venue": "Tokyo Dome",
+   "watch": "TBA"
+  },
+  {
+   "city": "Mexico",
+   "date": "2027-03-13",
+   "fighterA": "William Zepeda",
+   "fighterB": "Jadier Herrera",
+   "note": "Zepeda makes a mandatory defense against interim champion Herrera; terms were agreed at the WBC convention, with the venue still to be confirmed.",
+   "stakes": "WBC lightweight title",
+   "venue": "TBA",
+   "watch": "TBA"
   }
  ],
- "lastUpdated": "2026-12-15"
+ "lastUpdated": "2026-12-16"
 }
