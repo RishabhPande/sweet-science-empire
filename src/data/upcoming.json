@@ -215,8 +215,8 @@
    "date": "2027-02-06",
    "fighterA": "Ryan Garcia",
    "fighterB": "Teofimo Lopez",
-   "note": "Welterweight unification announced by Golden Boy on December 10.",
-   "stakes": "WBC and WBA welterweight titles",
+   "note": "Garcia defends his WBC title against Lopez, the WBA champion; whether Lopez's WBA title is also on the line was still unresolved in mid-December.",
+   "stakes": "WBC welterweight title",
    "venue": "MGM Grand Garden Arena",
    "watch": "DAZN PPV"
   },
@@ -228,7 +228,7 @@
    "note": "Itauma returns after his first professional loss, to Filip Hrgovic in August, against the durable Makhmudov, who went 12 rounds with Tyson Fury in April.",
    "stakes": null,
    "venue": "The O2",
-   "watch": "TBA"
+   "watch": "DAZN"
   },
   {
    "city": "Las Vegas, Nevada",
@@ -238,7 +238,7 @@
    "note": "Lomachenko returns from retirement and a back injury to face the unbeaten Suarez, the WBO's top-ranked contender, with the winner in line for O'Shaquie Foster.",
    "stakes": "WBO interim super featherweight title",
    "venue": "Resorts World Las Vegas",
-   "watch": "TBA"
+   "watch": "DAZN"
   },
   {
    "city": "Tokyo",
@@ -271,6 +271,16 @@
    "watch": "DAZN"
   },
   {
+   "city": "Tokyo",
+   "date": "2027-02-14",
+   "fighterA": "Ryusei Matsumoto",
+   "fighterB": "Junior Leandro Zarate",
+   "note": "Matsumoto makes the first defense of his WBO title on the Nakatani vs. Cardenas card in Tokyo, announced by DAZN on December 17.",
+   "stakes": "WBO strawweight title",
+   "venue": "Ryogoku Kokugikan",
+   "watch": "DAZN"
+  },
+  {
    "city": "El Paso, Texas",
    "date": "2027-02-20",
    "fighterA": "Caroline Dubois",
@@ -279,6 +289,16 @@
    "stakes": "WBC, WBO and WBA women's lightweight titles",
    "venue": "GECU Arena at the Don Haskins Center",
    "watch": "ESPN"
+  },
+  {
+   "city": "Las Vegas, Nevada",
+   "date": "2027-02-26",
+   "fighterA": "Yoenli Hernandez",
+   "fighterB": "Michael Zerafa",
+   "note": "Hernandez, the WBO's No. 1 middleweight, meets Zerafa for the vacant title; the date and Las Vegas were announced at the WBO convention, with the venue still to be confirmed.",
+   "stakes": "Vacant WBO middleweight title",
+   "venue": "TBA",
+   "watch": "TBA"
   },
   {
    "city": "Atlanta, Georgia",
@@ -308,18 +328,18 @@
    "note": "Inoue, the undisputed junior featherweight champion, moves up to challenge Carrington for a world title in a fifth weight division.",
    "stakes": "WBC featherweight title",
    "venue": "Tokyo Dome",
-   "watch": "TBA"
+   "watch": "Netflix"
   },
   {
-   "city": "Mexico",
+   "city": "Mexico City",
    "date": "2027-03-13",
    "fighterA": "William Zepeda",
    "fighterB": "Jadier Herrera",
    "note": "Zepeda makes a mandatory defense against interim champion Herrera; terms were agreed at the WBC convention, with the venue still to be confirmed.",
    "stakes": "WBC lightweight title",
    "venue": "TBA",
-   "watch": "TBA"
+   "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-16"
+ "lastUpdated": "2026-12-17"
 }
