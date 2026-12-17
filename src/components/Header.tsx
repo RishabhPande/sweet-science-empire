@@ -162,12 +162,14 @@ export default function Header({
         >
           {NAV_GROUPS.map((g) => (
             <div key={g.label} className="flex items-center gap-1">
-              <span
-                aria-hidden
-                className="whitespace-nowrap pr-1 font-mono text-[10px] uppercase tracking-[0.25em] text-faded"
+              <button
+                onClick={() => onNavigate(g.items[0].key)}
+                aria-label={`${g.label} section, open ${g.items[0].label}`}
+                title={`Open ${g.items[0].label}`}
+                className="inline-flex min-h-11 items-center whitespace-nowrap pr-1 font-mono text-[10px] uppercase tracking-[0.25em] text-faded transition-colors duration-fast hover:text-gold"
               >
                 {g.label}
-              </span>
+              </button>
               {g.items.map((n) => (
                 <button
                   key={n.key}
