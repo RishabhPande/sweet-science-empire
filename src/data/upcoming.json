@@ -212,6 +212,16 @@
   },
   {
    "city": "Las Vegas, Nevada",
+   "date": "2027-01-30",
+   "fighterA": "Lindolfo Delgado",
+   "fighterB": "Arthur Biyarslanov",
+   "note": "Two unbeaten former Olympians meet for the vacant title, rescheduled from October, when they were due to fight on the Canelo Alvarez vs. Christian Mbilli card in Riyadh.",
+   "stakes": "Vacant IBF junior welterweight title",
+   "venue": "BleauLive Theater at Fontainebleau Las Vegas",
+   "watch": "DAZN"
+  },
+  {
+   "city": "Las Vegas, Nevada",
    "date": "2027-02-06",
    "fighterA": "Ryan Garcia",
    "fighterB": "Teofimo Lopez",
@@ -341,5 +351,5 @@
    "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-17"
+ "lastUpdated": "2026-12-18"
 }
