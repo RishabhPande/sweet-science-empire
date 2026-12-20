@@ -1,6 +1,53 @@
 {
  "fights": [
   {
+   "city": "San Francisco",
+   "date": "2026-12-19",
+   "fighterA": "Devin Haney",
+   "fighterB": "Liam Paro",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "118-109",
+    "117-110",
+    "119-108"
+   ],
+   "stakes": "WBO and IBF welterweight titles",
+   "summary": "Haney unified the WBO and IBF welterweight titles in his San Francisco homecoming, dropping Paro with a right uppercut in the fifth round and winning widely on all three cards. Paro went down again in the tenth, but that knockdown was ruled out after their feet tangled.",
+   "venue": "Chase Center",
+   "winner": "Devin Haney"
+  },
+  {
+   "city": "San Francisco",
+   "date": "2026-12-19",
+   "fighterA": "Jesus Ramos Jr.",
+   "fighterB": "Francis Hogan",
+   "method": "TKO",
+   "round": 12,
+   "scorecards": null,
+   "stakes": "WBC interim middleweight title",
+   "summary": "Ramos retained his WBC interim middleweight title, dropping the previously unbeaten Hogan twice with body shots in the 11th round and a third time with a right hook 17 seconds into the 12th, when referee Michael Margado stopped the fight.",
+   "venue": "Chase Center",
+   "winner": "Jesus Ramos Jr."
+  },
+  {
+   "city": "Belfast",
+   "date": "2026-12-19",
+   "fighterA": "Anthony Cacace",
+   "fighterB": "Nick Ball",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "116-114",
+    "116-112",
+    "115-113"
+   ],
+   "stakes": "WBA super featherweight title",
+   "summary": "Cacace retained his WBA super featherweight title in a close, hard fight in Belfast, with Ball pressing on the inside throughout but Cacace doing enough on all three cards. After the win, Cacace called for an undisputed fight with O'Shaquie Foster.",
+   "venue": "The O2",
+   "winner": "Anthony Cacace"
+  },
+  {
    "city": "Yekaterinburg",
    "date": "2026-12-12",
    "fighterA": "Dmitry Bivol",
@@ -343,5 +390,5 @@
    "winner": "Ricardo Malajika"
   }
  ],
- "lastUpdated": "2026-12-19"
+ "lastUpdated": "2026-12-20"
 }

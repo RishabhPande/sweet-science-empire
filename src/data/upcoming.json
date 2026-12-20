@@ -1,43 +1,13 @@
 {
  "fights": [
   {
-   "city": "San Francisco",
-   "date": "2026-12-19",
-   "fighterA": "Devin Haney",
-   "fighterB": "Liam Paro",
-   "note": "Welterweight unification in Haney's home Bay Area.",
-   "stakes": "WBO and IBF welterweight titles",
-   "venue": "Chase Center",
-   "watch": "DAZN PPV"
-  },
-  {
-   "city": "San Francisco",
-   "date": "2026-12-19",
-   "fighterA": "Jesus Ramos Jr.",
-   "fighterB": "Francis Hogan",
-   "note": "Ramos defends his WBC interim middleweight title against Hogan on the Haney vs. Paro card in San Francisco.",
-   "stakes": "WBC interim middleweight title",
-   "venue": "Chase Center",
-   "watch": "DAZN PPV"
-  },
-  {
-   "city": "Belfast",
-   "date": "2026-12-19",
-   "fighterA": "Anthony Cacace",
-   "fighterB": "Nick Ball",
-   "note": "Ball, a former featherweight champion, moves up to challenge Cacace in his home city.",
-   "stakes": "WBA super featherweight title",
-   "venue": "The O2",
-   "watch": "DAZN"
-  },
-  {
    "city": "Accra",
    "date": "2026-12-20",
    "fighterA": "Jarrell Miller",
    "fighterB": "Tony Yoka",
    "note": "Miller, the WBA's No. 1 heavyweight, faces the 2016 Olympic gold medallist in the main event of Matchroom's second show in Accra.",
    "stakes": null,
-   "venue": "The Grand Arena",
+   "venue": "Statehouse Forecourt",
    "watch": "DAZN"
   },
   {
@@ -351,5 +321,5 @@
    "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-19"
+ "lastUpdated": "2026-12-20"
 }
