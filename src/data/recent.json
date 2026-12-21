@@ -1,6 +1,19 @@
 {
  "fights": [
   {
+   "city": "Accra",
+   "date": "2026-12-20",
+   "fighterA": "Jarrell Miller",
+   "fighterB": "Tony Yoka",
+   "method": "KO",
+   "round": 4,
+   "scorecards": null,
+   "stakes": null,
+   "summary": "Miller climbed off the canvas after a first-round knockdown and knocked out Yoka with a right uppercut at 2:13 of the fourth round in Accra. Yoka, the 2016 Olympic gold medallist, had never been stopped before, and the win kept Miller in place as the WBA's No. 1 heavyweight contender.",
+   "venue": "Statehouse Forecourt",
+   "winner": "Jarrell Miller"
+  },
+  {
    "city": "San Francisco",
    "date": "2026-12-19",
    "fighterA": "Devin Haney",
@@ -390,5 +403,5 @@
    "winner": "Ricardo Malajika"
   }
  ],
- "lastUpdated": "2026-12-20"
+ "lastUpdated": "2026-12-21"
 }

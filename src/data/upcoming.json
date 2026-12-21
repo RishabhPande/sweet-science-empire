@@ -1,16 +1,6 @@
 {
  "fights": [
   {
-   "city": "Accra",
-   "date": "2026-12-20",
-   "fighterA": "Jarrell Miller",
-   "fighterB": "Tony Yoka",
-   "note": "Miller, the WBA's No. 1 heavyweight, faces the 2016 Olympic gold medallist in the main event of Matchroom's second show in Accra.",
-   "stakes": null,
-   "venue": "Statehouse Forecourt",
-   "watch": "DAZN"
-  },
-  {
    "city": "Dubai",
    "date": "2026-12-24",
    "fighterA": "Jake Paul",
@@ -311,6 +301,16 @@
    "watch": "Netflix"
   },
   {
+   "city": "Tokyo",
+   "date": "2027-03-09",
+   "fighterA": "Takuma Inoue",
+   "fighterB": "Andrew Cain",
+   "note": "Co-feature on the Naoya Inoue vs. Bruce Carrington card in Tokyo, announced by The Ring on December 21. Cain, the mandatory challenger, makes his first world title challenge.",
+   "stakes": "WBC bantamweight title",
+   "venue": "Tokyo Dome",
+   "watch": "Netflix"
+  },
+  {
    "city": "Mexico City",
    "date": "2027-03-13",
    "fighterA": "William Zepeda",
@@ -321,5 +321,5 @@
    "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-20"
+ "lastUpdated": "2026-12-21"
 }
