@@ -161,6 +161,16 @@
    "watch": "DAZN"
   },
   {
+   "city": "Las Vegas, Nevada",
+   "date": "2027-01-29",
+   "fighterA": "Edgar Berlanga",
+   "fighterB": "Connor Coyle",
+   "note": "Headliner of Zuffa Boxing 15, Zuffa's first card of 2027. Berlanga, a former world title challenger, faces the unbeaten Coyle in a 10-round super middleweight bout, announced on December 21.",
+   "stakes": null,
+   "venue": "The Chelsea at The Cosmopolitan of Las Vegas",
+   "watch": "Paramount+"
+  },
+  {
    "city": "Manchester",
    "date": "2027-01-30",
    "fighterA": "Daniel Dubois",
@@ -179,6 +189,26 @@
    "stakes": "Vacant IBF junior welterweight title",
    "venue": "BleauLive Theater at Fontainebleau Las Vegas",
    "watch": "DAZN"
+  },
+  {
+   "city": "Tucson, Arizona",
+   "date": "2027-02-05",
+   "fighterA": "Oshae Jones",
+   "fighterB": "Femke Hermans",
+   "note": "Rematch of their November 2024 fight, which Jones won by split decision. Jones, a US Olympic bronze medallist, headlines MVPW-08 in Tucson, announced by MVP on December 16.",
+   "stakes": "IBF and vacant WBC women's junior middleweight titles",
+   "venue": "AVA Amphitheater at Casino Del Sol",
+   "watch": "ESPN"
+  },
+  {
+   "city": "Tucson, Arizona",
+   "date": "2027-02-05",
+   "fighterA": "Melissa Mortensen",
+   "fighterB": "Reina Tellez",
+   "note": "Co-main event in Tucson. Mortensen makes the first defense of her WBA title against Tellez, announced by MVP on December 16.",
+   "stakes": "WBA women's junior featherweight title",
+   "venue": "AVA Amphitheater at Casino Del Sol",
+   "watch": "ESPN"
   },
   {
    "city": "Las Vegas, Nevada",
@@ -291,6 +321,16 @@
    "watch": "TBA"
   },
   {
+   "city": "Manchester",
+   "date": "2027-03-06",
+   "fighterA": "Chris Eubank Jr.",
+   "fighterB": "Kell Brook",
+   "note": "Brook ends a five-year retirement to settle a rivalry dating back to 2016. The super middleweight fight was confirmed by BOXXER on December 22.",
+   "stakes": null,
+   "venue": "AO Arena",
+   "watch": "DAZN PPV"
+  },
+  {
    "city": "Tokyo",
    "date": "2027-03-09",
    "fighterA": "Naoya Inoue",
@@ -321,5 +361,5 @@
    "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-21"
+ "lastUpdated": "2026-12-23"
 }
