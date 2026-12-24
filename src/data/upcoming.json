@@ -211,6 +211,16 @@
    "watch": "ESPN"
   },
   {
+   "city": "Atlantic City, New Jersey",
+   "date": "2027-02-05",
+   "fighterA": "Richardson Hitchins",
+   "fighterB": "Julian Rodriguez",
+   "note": "Headliner of Zuffa Boxing 16, announced on December 23. Hitchins, a former IBF junior welterweight champion, faces Rodriguez in a 10-round welterweight bout.",
+   "stakes": null,
+   "venue": "Borgata Hotel Casino & Spa",
+   "watch": "Paramount+"
+  },
+  {
    "city": "Las Vegas, Nevada",
    "date": "2027-02-06",
    "fighterA": "Ryan Garcia",
@@ -361,5 +371,5 @@
    "watch": "DAZN"
   }
  ],
- "lastUpdated": "2026-12-23"
+ "lastUpdated": "2026-12-24"
 }
