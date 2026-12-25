@@ -1,6 +1,96 @@
 {
  "fights": [
   {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Jake Paul",
+   "fighterB": "Cedric Doumbe",
+   "method": "KO",
+   "round": 6,
+   "scorecards": null,
+   "stakes": null,
+   "summary": "Doumbe knocked out Paul with a left hook at 2:59 of the sixth round at Coca-Cola Arena, one second before the bell. Paul, fighting for the first time since Anthony Joshua broke his jaw a year earlier, tired as the fight went on and could not beat the count.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Cedric Doumbe"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Chantelle Cameron",
+   "fighterB": "Mikaela Mayer",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "97-93",
+    "96-94",
+    "96-94"
+   ],
+   "stakes": "WBO and WBA women's junior middleweight titles",
+   "summary": "Cameron retained her WBO and WBA junior middleweight titles by unanimous decision in the rematch, outlanding Mayer 331 punches to 261 over ten three-minute rounds. She fought through a cut over her left eye from the sixth round and won 97-93, 96-94 and 96-94.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Chantelle Cameron"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Tamm Thibeault",
+   "fighterB": "Melinda Watpool",
+   "method": "TKO",
+   "round": 2,
+   "scorecards": null,
+   "stakes": "WBO and IBF women's middleweight titles",
+   "summary": "Thibeault made the first defense of her WBO and IBF middleweight titles in an all-Canadian fight, dropping Watpool three times and stopping her 28 seconds into the second round. She bloodied Watpool's nose in the first round and finished the job early in the second.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Tamm Thibeault"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Skye Nicolson",
+   "fighterB": "Narymane Benloucif Berche",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "100-89",
+    "100-89",
+    "100-89"
+   ],
+   "stakes": "WBC women's junior featherweight title",
+   "summary": "Nicolson defended her WBC junior featherweight title with a shutout unanimous decision, winning 100-89 on all three cards. She dropped Berche in the third round and held her to 11 percent landed punches in a defensive master class.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Skye Nicolson"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Mizuki Hiruta",
+   "fighterB": "Stephanie Silva",
+   "method": "TKO",
+   "round": 9,
+   "scorecards": null,
+   "stakes": "WBO women's junior bantamweight title",
+   "summary": "Hiruta retained her WBO junior bantamweight title with a ninth-round TKO over Silva, dropping the challenger three times on the way to the stoppage at 1:21 of the round.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Mizuki Hiruta"
+  },
+  {
+   "city": "Dubai",
+   "date": "2026-12-24",
+   "fighterA": "Yokasta Valle",
+   "fighterB": "Brook Sibrian",
+   "method": "UD",
+   "round": null,
+   "scorecards": [
+    "100-90",
+    "100-90",
+    "99-91"
+   ],
+   "stakes": "WBC women's strawweight title",
+   "summary": "Valle retained her WBC strawweight title by unanimous decision over Sibrian, winning 100-90 on two cards and 99-91 on the third.",
+   "venue": "Coca-Cola Arena",
+   "winner": "Yokasta Valle"
+  },
+  {
    "city": "Accra",
    "date": "2026-12-20",
    "fighterA": "Jarrell Miller",
@@ -403,5 +493,5 @@
    "winner": "Ricardo Malajika"
   }
  ],
- "lastUpdated": "2026-12-21"
+ "lastUpdated": "2026-12-25"
 }
